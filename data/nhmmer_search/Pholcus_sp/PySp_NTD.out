@@ -1,0 +1,65 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/PySp_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pholcus_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pholcus_sp/PySp_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       PySp_NTD_trimmed  [M=441]
+Scores for complete hits:
+    E-value  score  bias  Sequence    start      end  Description
+    ------- ------ -----  --------    -----    -----  -----------
+  ------ inclusion threshold ------
+        5.8   13.3   0.0  chr11    30381476 30381527 
+        6.3   13.2   2.9  ctg144      46138    46049 
+
+
+Annotation for each hit  (and alignments):
+>> chr11  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   13.3   0.0       5.8        78       129 ..  30381476  30381527 ..  30381456  30381545 ..  47562427    0.86
+
+  Alignment:
+  score: 13.3 bits
+  PySp_NTD_trimmed       78 tttgtttcAggatgaaggaatgaccgtttattTcttggatcgtgtcgttgag 129     
+                             ttgt +cA gatgaagg atgacc t+ta+tTc+   a  g +t  t+gag
+             chr11 30381476 GTTGTCCCATGATGAAGGCATGACCCTGTACTTCCGCCAATGGTTACTGGAG 30381527
+                            46899******************************99999999999888876 PP
+
+>> ctg144  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   13.2   2.9       6.3       108       197 ..     46138     46049 ..     46151     46029 ..     60783    0.82
+
+  Alignment:
+  score: 13.2 bits
+  PySp_NTD_trimmed   108 ttTcttggatcgtgtcgttgagtaccTgagagaatgcggcgTtcTgAaaactgaccaggaaaga...GAtgccatcgactctttgtttg 193  
+                         ttT+ tg a+cgt tc  tga tac Tg  + a+ g+ +c T cTgAaaa  g c a ga +     GAt ccatcga    tt     
+            ctg144 46138 TTTTCTGCAGCGTATCTCTGAATACATGGAGTATAGTTACCTCCTGAAAAAAGCCAACGACGCCgacGATCCCATCGAAAGATT---AC 46053
+                         799**************************************************9999998776511155668999999888888...44 PP
+
+  PySp_NTD_trimmed   194 aaat 197  
+                         aa+t
+            ctg144 46052 AAGT 46049
+                         5544 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (441 nodes)
+Target sequences:                        289  (1927965654 residues searched)
+Residues passing SSV filter:       280840548  (0.146); expected (0.02)
+Residues passing bias filter:       91552299  (0.0475); expected (0.02)
+Residues passing Vit filter:         6200896  (0.00322); expected (0.003)
+Residues passing Fwd filter:           55715  (2.89e-05); expected (3e-05)
+Total number of hits:                      2  (7.37e-08)
+# CPU time: 215.06u 3.28s 00:03:38.34 Elapsed: 00:00:05.91
+# Mc/sec: 143803.31
+//
+[ok]

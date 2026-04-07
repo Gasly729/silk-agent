@@ -1,0 +1,52 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp2_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Evarcha_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Evarcha_sp/AgSp2_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp2_CTD_trimmed  [M=351]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        6.2   16.4   2.4  chr10    208379343 208379441 
+
+
+Annotation for each hit  (and alignments):
+>> chr10  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   16.4   2.4       6.2       124       207 .. 208379343 208379441 .. 208379323 208379445 .. 419518550    0.82
+
+  Alignment:
+  score: 16.4 bits
+  AgSp2_CTD_trimmed       124 gatacttTcaAtttaagagaatTtgtcaagaatcTgTC...................tgcagtttTtggtgttaTgcgat 184      
+                               ++ac tT+ Attt+ag g      t aa aa  TgTC                   tgca tttTtgg+gtt Tgc + 
+              chr10 208379343 AGCACATTGCATTTGAGCGT----ATAAAAAAGATGTCcaagggaatcagaaaatatTGCAATTTTTGGCGTTTTGCAGA 208379418
+                              46889999999999999995....5788888889998866666666666666666667********************** PP
+
+  AgSp2_CTD_trimmed       185 atgaaAaccctaatttgacatat 207      
+                              a+g aA cc t at+tgac+ta+
+              chr10 208379419 ACGCAACCCTTTATCTGACGTAC 208379441
+                              ********************986 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (351 nodes)
+Target sequences:                       2894  (14394976318 residues searched)
+Residues passing SSV filter:      3258225741  (0.226); expected (0.02)
+Residues passing bias filter:      194205931  (0.0135); expected (0.02)
+Residues passing Vit filter:         7172945  (0.000498); expected (0.003)
+Residues passing Fwd filter:         1694566  (0.000118); expected (3e-05)
+Total number of hits:                      1  (6.88e-09)
+# CPU time: 1530.66u 28.10s 00:25:58.76 Elapsed: 00:00:44.25
+# Mc/sec: 114166.06
+//
+[ok]

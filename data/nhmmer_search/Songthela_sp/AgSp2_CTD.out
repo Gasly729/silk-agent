@@ -1,0 +1,47 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp2_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Songthela_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Songthela_sp/AgSp2_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp2_CTD_trimmed  [M=351]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+          1   17.8   7.7  chr36      2826690   2826624 
+
+
+Annotation for each hit  (and alignments):
+>> chr36  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   17.8   7.7         1       188       259 ..   2826690   2826624 ..   2826702   2826618 ..  48830446    0.92
+
+  Alignment:
+  score: 17.8 bits
+  AgSp2_CTD_trimmed     188 aaAaccctaatttgacatattcagAactgTacatagAacTtaTgatgGAaaCatTaaTtgctgCacTtGAaa 259    
+                            aaAac c   + t a ata +c+gAact Ta++     cT +T at GAaaC+tTaaT  + gC+cT+GAaa
+              chr36 2826690 AAAACACATCCATCATATAAGCTGAACTATATG-----CTATTAATAGAAACTTTAATATGGGCTCTGGAAA 2826624
+                            56778888888899999999***********95.....9******************************986 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (351 nodes)
+Target sequences:                        264  (6312905074 residues searched)
+Residues passing SSV filter:       726369461  (0.115); expected (0.02)
+Residues passing bias filter:      134237538  (0.0213); expected (0.02)
+Residues passing Vit filter:         7606667  (0.0012); expected (0.003)
+Residues passing Fwd filter:          312249  (4.95e-05); expected (3e-05)
+Total number of hits:                      1  (1.06e-08)
+# CPU time: 632.26u 12.43s 00:10:44.68 Elapsed: 00:00:18.89
+# Mc/sec: 117268.73
+//
+[ok]

@@ -1,0 +1,99 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp2_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Scorpiops_zhui.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Scorpiops_zhui/AgSp2_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp2_CTD_trimmed  [M=351]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        0.6   19.7   8.6  chr05    149014018 149014086 
+          1   18.9   3.7  chr23     15418031  15417952 
+        2.2   17.8   1.5  chr01    116086994 116086930 
+          6   16.4   9.6  chr11     65046629  65046708 
+        6.1   16.3   1.3  chr11    148338811 148338766 
+
+
+Annotation for each hit  (and alignments):
+>> chr05  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   19.7   8.6       0.6       153       220 .. 149014018 149014086 .. 149013998 149014106 .. 303487177    0.86
+
+  Alignment:
+  score: 19.7 bits
+  AgSp2_CTD_trimmed       153 gaatcTgTCtgcagtttTtggtgttaTgc.gatatgaaAaccctaatttgacatattcagAactgTaca 220      
+                              gaa  T TCtgcagtttTtggtg+taT   g t tga A c+c  attt  + tat+cagAa tgT  +
+              chr05 149014018 GAAAGTTTCTGCAGTTTTTGGTGGTATCTgGCTTTGACACCACATATTTTTGTTATGCAGAATTGTTTG 149014086
+                              6888999*******************98625799******************************99654 PP
+
+>> chr23  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   18.9   3.7         1       263       342 ..  15418031  15417952 ..  15418045  15417943 .. 171783222    0.89
+
+  Alignment:
+  score: 18.9 bits
+  AgSp2_CTD_trimmed      263 TtagagcttctgattcttctTgtcTagctgaaccaaccacactcggtggtattcctaagTAtgttaAtgcttTctatgat 342     
+                             T+a  ++t+c+gat c + tTgt T+g     cca c ac +  g  g t+tt c aa+TAt tt Atgc tT   tga 
+              chr23 15418031 TCACCAATGCCGATACCGATTGTTTGGACATTCCATCGACCGATGCCGATGTTTCCAAATATTTTCATGCGTTTATTGAC 15417952
+                             556667899***************************************************************99888875 PP
+
+>> chr01  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   17.8   1.5       2.2       263       327 .. 116086994 116086930 .. 116087003 116086923 .. 340256268    0.93
+
+  Alignment:
+  score: 17.8 bits
+  AgSp2_CTD_trimmed       263 TtagagcttctgattcttctTgtcTagctgaaccaaccacactcggtggtattcctaagTAtgtt 327      
+                              T+a ag+ttc  at ct c Tg+cT  ct++ cc a   ca t ggtggt t cc aa+TA+ tt
+              chr01 116086994 TCAAAGATTCACATACTGCATGCCTTTCTCCTCCGAAATCAGTGGGTGGTCTGCCAAAATACTTT 116086930
+                              567889999999*************************************************8776 PP
+
+>> chr11  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   16.4   9.6         6       146       222 ..  65046629  65046708 ..  65046609  65046716 .. 235833256    0.83
+
+  Alignment:
+  score: 16.4 bits
+  AgSp2_CTD_trimmed      146 TtgtcaagaatcTgTCtgcagtttTtggtgttaTgcgatatgaaAaccctaatttga...catattcagAactgTacata 222     
+                             T++tc+ gaa cT TCtgcagtttTtggtg taT  g t tga A c+   attt       tat+ agAa tg   +t+
+              chr11 65046629 TCATCCTGAAGCTTTCTGCAGTTTTTGGTGGTATCTGCTTTGACACCATGTATTTTTattGTTATGTAGAATTGCTTGTG 65046708
+                             57888889*************************************99999998886511156789999999887666555 PP
+
+>> chr11  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   16.3   1.3       6.1        75       120 .. 148338811 148338766 .. 148338824 148338755 .. 235833256    0.89
+
+  Alignment:
+  score: 16.3 bits
+  AgSp2_CTD_trimmed        75 aaTaccaaattTaAttcaagctaTtttgaaatccAaaggtcattca 120      
+                              aaT ccaa  +TaAttca gct+Ttttgaa +ccAaagg  a tca
+              chr11 148338811 AATGCCAAGACTAATTCAGGCTGTTTTGAAGGCCAAAGGAGACTCA 148338766
+                              57899**********************************9998886 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (351 nodes)
+Target sequences:                        611  (14000571152 residues searched)
+Residues passing SSV filter:      1748217169  (0.125); expected (0.02)
+Residues passing bias filter:      296642358  (0.0212); expected (0.02)
+Residues passing Vit filter:        10918861  (0.00078); expected (0.003)
+Residues passing Fwd filter:          144455  (1.03e-05); expected (3e-05)
+Total number of hits:                      5  (2.43e-08)
+# CPU time: 1401.72u 26.70s 00:23:48.42 Elapsed: 00:00:42.22
+# Mc/sec: 116385.32
+//
+[ok]

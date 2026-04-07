@@ -1,0 +1,78 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Flag_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pandercetes_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pandercetes_sp/Flag_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Flag_CTD_trimmed  [M=263]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        7.8   15.8   1.4  Chr17    109327511 109327593 
+        8.1   15.7   7.3  Chr20     64307573  64307623 
+        9.4   15.5   0.6  Chr11    115400085 115400125 
+
+
+Annotation for each hit  (and alignments):
+>> Chr17  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.8   1.4       7.8       138       212 .. 109327511 109327593 .. 109327506 109327610 .. 193163310    0.79
+
+  Alignment:
+  score: 15.8 bits
+  Flag_CTD_trimmed       138 tTgaTgGAtgCccTtatggCtgCtt...TgCAttgtcTgactta......ccaaggatccggttctgttccgtcaactcca 209      
+                             +Tg+T GAtgC cT+  ggC+gC t   T CAt+ t T ++t a       c+aggatc  gtt++gt ccg c a  cc+
+             Chr17 109327511 CTGTTAGATGCACTGCAGGCAGCATaacTCCATATT-TCTGTGAatgcctTCCAGGATCTTGTTAAGTCCCGCCCAGCCCG 109327590
+                             699********************7433399998754.34433331111114679**********************99999 PP
+
+  Flag_CTD_trimmed       210 tct 212      
+                             tct
+             Chr17 109327591 TCT 109327593
+                             986 PP
+
+>> Chr20  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.7   7.3       8.1        31        81 ..  64307573  64307623 ..  64307553  64307628 .. 171220057    0.93
+
+  Alignment:
+  score: 15.7 bits
+  Flag_CTD_trimmed       31 TtctgagctCtatgcaaccatctGGaTTtAAcTaccAgaattTcggaaatg 81      
+                            Tt+t++  tCt tgcaa  atc GGaTTtAAcTa+ A a ttT gga at+
+             Chr20 64307573 TTATACAATCTGTGCAAAAATCAGGATTTAACTATTATAGTTTAGGAGATA 64307623
+                            56788999**************************************98876 PP
+
+>> Chr11  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.5   0.6       9.4       137       177 .. 115400085 115400125 .. 115400079 115400143 .. 218443741    0.88
+
+  Alignment:
+  score: 15.5 bits
+  Flag_CTD_trimmed       137 gtTgaTgGAtgCccTtatggCtgCttTgCAttgtcTgactt 177      
+                             g+T  T GAtgC cT   ggC+gCttT+CAt+gt T+actt
+             Chr11 115400085 GCTATTAGATGCGCTACAGGCGGCTTTACATAGTGTCACTT 115400125
+                             67899*****************************9999876 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (263 nodes)
+Target sequences:                       2397  (10047231078 residues searched)
+Residues passing SSV filter:       458208376  (0.0456); expected (0.02)
+Residues passing bias filter:      295199775  (0.0294); expected (0.02)
+Residues passing Vit filter:        29903401  (0.00298); expected (0.003)
+Residues passing Fwd filter:          387595  (3.86e-05); expected (3e-05)
+Total number of hits:                      3  (1.74e-08)
+# CPU time: 820.06u 25.49s 00:14:05.55 Elapsed: 00:00:29.82
+# Mc/sec: 88608.19
+//
+[ok]

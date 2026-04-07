@@ -1,0 +1,70 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Pflag_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Scorpiops_zhui.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Scorpiops_zhui/Pflag_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Pflag_NTD_trimmed  [M=584]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+       0.73   18.8  13.2  chr13    219858266 219858425 
+        9.4   15.1   0.6  chr17     73663155  73663264 
+
+
+Annotation for each hit  (and alignments):
+>> chr13  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   18.8  13.2      0.73       235       382 .. 219858266 219858425 .. 219858245 219858448 .. 226258746    0.77
+
+  Alignment:
+  score: 18.8 bits
+  Pflag_NTD_trimmed       235 tcctctcatggcgaaa.aggaatcatctgcaaaagtaaaagcgatgacaatggc.......ttttgcatcttctattgca 306      
+                              t  tct atgg gaaa ag aa   tctg  aaa  aaaag gatga aat g        ttttg   ctt ta  g a
+              chr13 219858266 TTTTCTGATGGTGAAAgAGAAAGTTTCTGTGAAATCAAAAGAGATGAGAATAGTcgcctgaTTTTGGCACTTTTACAGAA 219858345
+                              3358999******9883566678899*********************999865322233335666666688888887777 PP
+
+  Pflag_NTD_trimmed       307 gaactaatagtaatagaagatagtgccga.aaatgatatgaag..cagaagacagaaattataatagaagcc.ttgagag 382      
+                                ac aa agta tag    ta tg  ga aaa  at tgaag  c gaa ac gaa tta a +agaag c  tgag g
+              chr13 219858346 AGACAAAGAGTATTAGCTATTACTGATGAgAAAATATCTGAAGgcCCGAAAACCGAAGTTACACCAGAAGGCaGTGAGGG 219858425
+                              7899**********998888888887765334455899999987789*********************986524555544 PP
+
+>> chr17  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.1   0.6       9.4       157       264 ..  73663155  73663264 ..  73663135  73663284 .. 199217418    0.82
+
+  Alignment:
+  score: 15.1 bits
+  Pflag_NTD_trimmed      157 tcttccgaggcatttggaagacagggaacagca.gatttcgaagatatagttgaagatcttgtgacagcaataaaagtttcc 237     
+                             tct   gaggcat   g a  ca gg  c gc  g tttcga ga  ta t ga ga c t tgaca caat aaa++ t  
+              chr17 73663155 TCTAATGAGGCATCCTGGATGCATGGCTCCGCCgGTTTTCGACGAACTAATGGAGGAGCATCTGACATCAATGAAAACCTTG 73663236
+                             45555799****987777777888888888876156789*************************************998888 PP
+
+  Pflag_NTD_trimmed      238 tctcatggc.gaaaaggaatcatctgca 264     
+                               tcat  c gaaaa ga  catct ca
+              chr17 73663237 ATTCATCACtGAAAATGATGCATCTCCA 73663264
+                             8888876654899999999999988654 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (584 nodes)
+Target sequences:                        611  (14000571152 residues searched)
+Residues passing SSV filter:      1290996861  (0.0922); expected (0.02)
+Residues passing bias filter:      432489807  (0.0309); expected (0.02)
+Residues passing Vit filter:        17075815  (0.00122); expected (0.003)
+Residues passing Fwd filter:          121585  (8.68e-06); expected (3e-05)
+Total number of hits:                      2  (1.93e-08)
+# CPU time: 1735.60u 19.31s 00:29:14.91 Elapsed: 00:00:45.01
+# Mc/sec: 181624.13
+//
+[ok]

@@ -1,0 +1,71 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/PySp_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Heteropoda_venatoria.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Heteropoda_venatoria/PySp_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       PySp_NTD_trimmed  [M=441]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+    3.1e-41  151.9  26.5  Chr6      95260821  95260381 
+
+
+Annotation for each hit  (and alignments):
+>> Chr6  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  151.9  26.5   3.1e-41         1       435 [.  95260821  95260381 ..  95260821  95260375 .. 260181190    0.87
+
+  Alignment:
+  score: 151.9 bits
+  PySp_NTD_trimmed        1 ATGtcttGgcTtcCagttttatccgttttc.ttggtgctctttgcat.....caaacgcagatgc...tctctCagccacaAA 74      
+                            ATG cttGgcTtcC  t+ t     t      t gtgct  ttgc t      +++ g    tg+   t t++C++cca +AA
+              Chr6 95260821 ATGGCTTGGCTTCCCTTGATCATACTAGCGaGTAGTGCTACTTGCTTtatccAGCCTGTTCTTGGaaaTGTTGCGACCAAGAA 95260739
+                            79************777777766666533359999999999998864211112222232223333333345899999999999 PP
+
+  PySp_NTD_trimmed       75 atctttgtttcAggatgaaggaatgaccgtttattTcttggatcgtgtcgttgagtaccTgagagaatgcggcgTtcTgAaaa 157     
+                            +t  tt tttcAgga   +  a tga     tattTct  ga  gt t g   a+ accT   ag +t +g+ gT  T Aa++
+              Chr6 95260738 GTTATTATTTCAGGAACCGAAATTGATTCACTATTTCTCTGAAAGTCTAGCAAACAACCTAGCAGCTTATGAAGTAATAAAGC 95260656
+                            *********************************************************************************** PP
+
+  PySp_NTD_trimmed      158 ctgaccaggaaagaGAtgccatcgactctttgtttgaaatcagtacgctgtttcaaaagaatgcaAAacctagcAagaTaAAg 240     
+                            ctg+ cag a++  GA  + at  ac+   t   +gaaat  + +   tg    a +a+++t   AAa  t  +Aa+aT AA 
+              Chr6 95260655 CTGGACAGCAGCAGGAAATAATAAACGGAAT--ACGAAATGTCATACTTG-CAAATCAAGGTAAGAAAATTCATAAAATTAAA 95260576
+                            *******************************..56777766666665555.4567889999********************** PP
+
+  PySp_NTD_trimmed      241 CAtgctattgcttccAaaaTggCtgaaattaTcataGAaggtttgGAaGgagaaagtgAcacaacttacaagaTgGActgcGc 323     
+                            CA gc  ttg  tc Aaa+T gC ga at+aT a+aGAa     + A    ga+  + A  ++a tta+aa  T GA   +Gc
+              Chr6 95260575 CAGGCACTTGGATCAAAATTAGCAGAGATCATAACAGAATCAAATCAGAATGACTCCCAGTTCAATTATAATTTAGAAAATGC 95260493
+                            **************************************998754333333333333444455688899999************ PP
+
+  PySp_NTD_trimmed      324 aactcAagctatagctgccgCatttgaagaaacaacaGgtactgtaGAtgaaaattTcaTaGAatctgTacaaGAaaTggtag 406     
+                                cAagctat gct    C tt+gaaga a +acaGgt c gt GAtgaaaa+tTcaTaGAatc  T+++aGA aT g + 
+              Chr6 95260492 TGTACAAGCTATCGCTTTAACTTTCGAAGACATCACAGGTTCAGTCGATGAAAACTTCATAGAATCATTCAGAGACATTGCTT 95260410
+                            *********************************************************************************** PP
+
+  PySp_NTD_trimmed      407 tagtaATgtataAcAAtGAtgTcGaaGAt 435     
+                            +agt+ATgta+aA+A tGAtgT GaaGA 
+              Chr6 95260409 CAGTGATGTACAATAGTGATGTAGAAGAA 95260381
+                            ***************************96 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (441 nodes)
+Target sequences:                         22  (11043651374 residues searched)
+Residues passing SSV filter:      1300523012  (0.118); expected (0.02)
+Residues passing bias filter:      442595305  (0.0401); expected (0.02)
+Residues passing Vit filter:        24683366  (0.00224); expected (0.003)
+Residues passing Fwd filter:          182441  (1.65e-05); expected (3e-05)
+Total number of hits:                      1  (3.99e-08)
+# CPU time: 1193.66u 19.78s 00:20:13.44 Elapsed: 00:00:33.12
+# Mc/sec: 147030.04
+//
+[ok]

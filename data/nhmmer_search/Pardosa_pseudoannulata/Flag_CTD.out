@@ -1,0 +1,60 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Flag_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pardosa_pseudoannulata.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pardosa_pseudoannulata/Flag_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Flag_CTD_trimmed  [M=263]
+Scores for complete hits:
+    E-value  score  bias  Sequence         start       end  Description
+    ------- ------ -----  --------         -----     -----  -----------
+  ------ inclusion threshold ------
+        4.5   15.5   5.5  Ppse_Chr09   151845870 151845821 
+        9.2   14.5  10.6  Ppse_Chr14    76271543  76271500 
+
+
+Annotation for each hit  (and alignments):
+>> Ppse_Chr09  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.5   5.5       4.5       123       172 .. 151845870 151845821 .. 151845890 151845803 .. 201653302    0.88
+
+  Alignment:
+  score: 15.5 bits
+  Flag_CTD_trimmed       123 aacgAtgtgaatcTgt.TgaTgGAtgCccTtatggCtgCttTgCAttgtcT 172      
+                             aacgAtgtgaat T t Tg TgGA+gC  TtatggCt CttTgCA+t t T
+        Ppse_Chr09 151845870 AACGATGTGAATTTATaTGCTGGACGCA-TTATGGCTTCTTTGCACTTTTT 151845821
+                             799**********9755*********98.779*************987765 PP
+
+>> Ppse_Chr14  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.5  10.6       9.2        55        98 ..  76271543  76271500 ..  76271562  76271480 .. 178640034    0.93
+
+  Alignment:
+  score: 14.5 bits
+  Flag_CTD_trimmed       55 GaTTtAAcTaccAgaattTcggaaatgttcTgtCtCagttttca 98      
+                            G TTtAA+Ta cAgaa tT ggaaat    T tCtCag++tt a
+        Ppse_Chr14 76271543 GTTTTAATTAACAGAAGTTTGGAAATAAAATTTCTCAGCATTTA 76271500
+                            789***********************************998765 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (263 nodes)
+Target sequences:                       1958  (4833275088 residues searched)
+Residues passing SSV filter:       208734696  (0.0432); expected (0.02)
+Residues passing bias filter:      103286793  (0.0214); expected (0.02)
+Residues passing Vit filter:         8649645  (0.00179); expected (0.003)
+Residues passing Fwd filter:          226429  (4.68e-05); expected (3e-05)
+Total number of hits:                      2  (1.94e-08)
+# CPU time: 380.18u 13.47s 00:06:33.65 Elapsed: 00:00:14.22
+# Mc/sec: 89370.11
+//
+[ok]

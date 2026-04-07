@@ -1,0 +1,70 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/CrSp_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Scorpiops_zhui.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Scorpiops_zhui/CrSp_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       CrSp_CTD_trimmed  [M=831]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        2.4   14.9  12.7  chr21     29972956  29973074 
+        8.3   13.1   1.3  chr13    220170148 220170285 
+
+
+Annotation for each hit  (and alignments):
+>> chr21  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.9  12.7       2.4       381       499 ..  29972956  29973074 ..  29972936  29973083 .. 184768157    0.85
+
+  Alignment:
+  score: 14.9 bits
+  CrSp_CTD_trimmed      381 tgatGaatttgatggagctgtttcagtagcagttgaggaaattattgaggaaacttcttcagaagaaattatagcaacttctg 463     
+                             g+tG a ttg tg  gctg+t c+gt gca+ttga gaa  t +tg  ga  ct c tc g  g   +t t gca ct ctg
+             chr21 29972956 GGCTGTAGTTGTTGCTGCTGCTGCTGTTGCAATTGATGAACCTGCTGTTGAGGCTGCGTCTGTTGCTGCTGTTGCAGCTGCTG 29973038
+                            44444455555567778999999999***************999999999999999999999999999*************** PP
+
+  CrSp_CTD_trimmed      464 ctGAAgctattgCtGcagaaactgctgcatctgCtg 499     
+                            ctGAAgct ttg +G  g+  ctgctgcat +gCtg
+             chr21 29973039 CTGAAGCTGTTGAAGTTGCTGCTGCTGCATGAGCTG 29973074
+                            *********999999999999999999999777764 PP
+
+>> chr13  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   13.1   1.3       8.3       346       481 .. 220170148 220170285 .. 220170128 220170306 .. 226258746    0.77
+
+  Alignment:
+  score: 13.1 bits
+  CrSp_CTD_trimmed       346 aatcTgtTgactTgGaagatttTagctgctgaagatgatGaatttgatggagctgtttcagtagcagttgaggaaattatt 426      
+                             aa cT +Tgac       +tt T gc ++tg  g tga+Ga +++  tg +gctg      +ag agttg++ +a  tatt
+             chr13 220170148 AAGCTTCTGAC-------GTTGTTGCAAGTGCTGCTGAGGAGACACCTGCTGCTGAAGACCAAGAAGTTGCACCAGCTATT 220170221
+                             55555555544.......556677888899999999999999999999999999999999999999999999999999999 PP
+
+  CrSp_CTD_trimmed       427 gaggaaacttcttc.........agaagaaattatagcaacttctgctGAAgctattgCtGcag 481      
+                             gaggaaac tct c           aagaa tt +a caa t ctg  GAAgc+ +tgC G a 
+             chr13 220170222 GAGGAAACATCTGCtgcttccgaTCAAGAAGTTGCACCAATTACTGAGGAAGCACCTGCAGAAC 220170285
+                             9999999999888877777777777899999999999999999999999999888887776444 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (831 nodes)
+Target sequences:                        611  (14000571152 residues searched)
+Residues passing SSV filter:      2099550737  (0.15); expected (0.02)
+Residues passing bias filter:      503716746  (0.036); expected (0.02)
+Residues passing Vit filter:        16287564  (0.00116); expected (0.003)
+Residues passing Fwd filter:          466137  (3.33e-05); expected (3e-05)
+Total number of hits:                      2  (1.84e-08)
+# CPU time: 2304.94u 10.55s 00:38:35.49 Elapsed: 00:00:44.73
+# Mc/sec: 260060.65
+//
+[ok]

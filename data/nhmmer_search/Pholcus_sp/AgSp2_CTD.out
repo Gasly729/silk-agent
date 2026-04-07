@@ -1,0 +1,60 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp2_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pholcus_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pholcus_sp/AgSp2_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp2_CTD_trimmed  [M=351]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+      0.073   19.9   6.5  chr10      5777367   5777450 
+          9   13.0   2.9  chr01     30154589  30154521 
+
+
+Annotation for each hit  (and alignments):
+>> chr10  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   19.9   6.5     0.073       189       272 ..   5777367   5777450 ..   5777347   5777457 ..  48842991    0.91
+
+  Alignment:
+  score: 19.9 bits
+  AgSp2_CTD_trimmed     189 aAaccctaatttgacatattcagAactgTacatagAacTtaTgatgGAaaCatTaaTtgctgCacTtGAaataATtagagcttc 272    
+                             Aac ctaatttg cat ttc  Aa t T  at gA+ Tt+T at GAa C+tTaaTtgct+   T GAaat  T+a a c++c
+              chr10 5777367 TAACTCTAATTTGTCATCTTCCCAAGTTTTGATCGAGGTTCTTATTGAAGCTTTAATTGCTATCATAGAAATGCTCAAAACCGC 5777450
+                            58999******************************************************************9988888877665 PP
+
+>> chr01  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   13.0   2.9         9       230       294 ..  30154589  30154521 ..  30154598  30154501 .. 171886795    0.85
+
+  Alignment:
+  score: 13.0 bits
+  AgSp2_CTD_trimmed      230 TgatgGAaaCatTaaT....tgctgCacTtGAaataATtagagcttctgattcttctTgtcTagctgaa 294     
+                             Tgat G aaC tT aT    tg+  CacT+GAa taA +aga  +tctga    t tTgt T gc +aa
+              chr01 30154589 TGATAGGAACGTTTATcactTGGGTCACTGGAAGTAACAAGATTCTCTGAAATATGTTGTTTTGCCCAA 30154521
+                             6777777888888775333378899*************************************9987764 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (351 nodes)
+Target sequences:                        289  (1927965654 residues searched)
+Residues passing SSV filter:       302817316  (0.157); expected (0.02)
+Residues passing bias filter:       42662130  (0.0221); expected (0.02)
+Residues passing Vit filter:         1588622  (0.000824); expected (0.003)
+Residues passing Fwd filter:           87195  (4.52e-05); expected (3e-05)
+Total number of hits:                      2  (7.94e-08)
+# CPU time: 198.84u 3.60s 00:03:22.44 Elapsed: 00:00:05.88
+# Mc/sec: 115006.61
+//
+[ok]

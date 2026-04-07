@@ -1,0 +1,70 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Pflag_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pandercetes_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pandercetes_sp/Pflag_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Pflag_CTD_trimmed  [M=465]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        2.9   16.3   2.0  Chr05     55533904  55534018 
+        7.8   14.9   2.2  Chr08     12374155  12374068 
+
+
+Annotation for each hit  (and alignments):
+>> Chr05  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   16.3   2.0       2.9        47       143 ..  55533904  55534018 ..  55533885  55534039 .. 251169285    0.73
+
+  Alignment:
+  score: 16.3 bits
+  Pflag_CTD_trimmed       47 agcagccttctggggaatatggagggcaa.......ggaggaggggaaggag...........aagaatcaggaggggagga 110     
+                             agc+ c  tc gg  a + tggag +caa       gg  gag  gaa +ag           +ag+atcagg g  +a ga
+              Chr05 55533904 AGCCCCAATCGGGCAATCTTGGAGAACAAaatctcgGGCAGAGCAGAACAAGattttaaaagtCAGCATCAGGTGTACAAGA 55533985
+                             66666667777777777888888888887777766544444444444444431112222222246889999*********** PP
+
+  Pflag_CTD_trimmed      111 aggagtttgctcttgctctcttgaaagtttatc 143     
+                             a  a tttgctcttg t tct +aa gttt+ +
+              Chr05 55533986 AACATTTTGCTCTTGTTATCTCCAATGTTTGCT 55534018
+                             ****************************99864 PP
+
+>> Chr08  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.9   2.2       7.8       368       461 ..  12374155  12374068 ..  12374175  12374064 .. 227776469    0.81
+
+  Alignment:
+  score: 14.9 bits
+  Pflag_CTD_trimmed      368 tgttaaagaatgctgaaattggttctgtttccaatctgccatcaaatgtggagattgaagatgtgctttctcaattgaagga 449     
+                             tg+taaa aatgc gaa tt g tct+t tc aa+ct ccat   +tgtg   at g a + gt    tct a     ag+ 
+              Chr08 12374155 TGCTAAACAATGCAGAAGTTTGGTCTCTCTCAAACCTTCCATACTGTGTG--AATGGGATGAGTTACCTCTTA----GAGTG 12374080
+                             5899*************************************976666664..577777777777777777655....45666 PP
+
+  Pflag_CTD_trimmed      450 ttctgtactgaa 461     
+                              tctgt ctg a
+              Chr08 12374079 ATCTGTGCTGCA 12374068
+                             678888888755 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (465 nodes)
+Target sequences:                       2397  (10047231078 residues searched)
+Residues passing SSV filter:       774061442  (0.077); expected (0.02)
+Residues passing bias filter:      355461722  (0.0354); expected (0.02)
+Residues passing Vit filter:        19537323  (0.00194); expected (0.003)
+Residues passing Fwd filter:          463474  (4.61e-05); expected (3e-05)
+Total number of hits:                      2  (2.02e-08)
+# CPU time: 1104.22u 18.72s 00:18:42.94 Elapsed: 00:00:32.90
+# Mc/sec: 141987.19
+//
+[ok]

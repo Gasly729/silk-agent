@@ -1,0 +1,47 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Flag_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Scorpiops_zhui.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Scorpiops_zhui/Flag_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Flag_NTD_trimmed  [M=473]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        8.5   15.5   1.4  chr24     47121856  47121775 
+
+
+Annotation for each hit  (and alignments):
+>> chr24  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.5   1.4       8.5       170       225 ..  47121856  47121775 ..  47121862  47121759 .. 167114142    0.72
+
+  Alignment:
+  score: 15.5 bits
+  Flag_NTD_trimmed      170 cccAaggagccgaagActtc..............g............atgAcatcatccagagtctgatacaggcccAgaac 225     
+                            cc Aag agc+ga gActt+              g            a gAcatcat ca agt t  taca gcccAg +c
+             chr24 47121856 CCAAAGAAGCTGATGACTTTatatagaacaaagcGaaacacgtggacAGGACATCATGCAAAGTTTCTTACAAGCCCAGTGC 47121775
+                            55678999999999999997433333333333331333333333444679****************************9766 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (473 nodes)
+Target sequences:                        611  (14000571152 residues searched)
+Residues passing SSV filter:       337541886  (0.0241); expected (0.02)
+Residues passing bias filter:      302876418  (0.0216); expected (0.02)
+Residues passing Vit filter:        36216768  (0.00259); expected (0.003)
+Residues passing Fwd filter:          301091  (2.15e-05); expected (3e-05)
+Total number of hits:                      1  (5.86e-09)
+# CPU time: 1411.49u 26.35s 00:23:57.84 Elapsed: 00:00:42.88
+# Mc/sec: 154429.50
+//
+[ok]

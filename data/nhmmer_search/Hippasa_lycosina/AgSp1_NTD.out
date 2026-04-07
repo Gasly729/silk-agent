@@ -1,0 +1,70 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp1_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Hippasa_lycosina.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Hippasa_lycosina/AgSp1_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp1_NTD_trimmed  [M=506]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+     0.0015   25.3   1.4  Chr04    139260672 139260839 
+  ------ inclusion threshold ------
+          4   14.0   0.6  Chr04       764725    764781 
+
+
+Annotation for each hit  (and alignments):
+>> Chr04  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   25.3   1.4    0.0015       302       469 .. 139260672 139260839 .. 139260651 139260859 .. 180112200    0.88
+
+  Alignment:
+  score: 25.3 bits
+  AgSp1_NTD_trimmed       302 gttTcGcctccgctgTtgCagAgaggactgcagacGAtgtcgagaagggtg.....acttgtttgagAAgacacgcTGcg 376      
+                                tTcGc tc  c gT gC+gA a   c gc+ + GA g     aaggg g     actt   ++agAA+ac+ g TGcg
+              Chr04 139260672 CATTCGCGTCGTCCGTCGCTGATATTGCGGCCACAGAAG-----AAGGGGGatcgaACTTAAGCCAGAAAACG-GATGCG 139260745
+                              579*****************************9999965.....44555442222246788888999999986.89***9 PP
+
+  AgSp1_NTD_trimmed       377 .TcatacaggcctTgagggaagccTTcattgtgaCgaCtGGtgtctccaAtccttacTTcatttccGAaGTggagaggcT 455      
+                               T    +a gc tTg    a gc TTc t  + aCgaC GG      caA+    a TT+att  +GAa T ++  + cT
+              Chr04 139260746 aTTTCCGACGCATTGGCACAGGCATTCCTGCAAACGACCGGCACAGTCAACGAGCAATTTATTGGTGAAATTAGAGAACT 139260825
+                              555556799*********************************************************************** PP
+
+  AgSp1_NTD_trimmed       456 gatcgaagtctTct 469      
+                              gatc a  t tTc 
+              Chr04 139260826 GATCAATATGTTCG 139260839
+                              **********9985 PP
+
+>> Chr04  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.0   0.6         4       173       226 ..    764725    764781 ..    764705    764795 .. 180112200    0.74
+
+  Alignment:
+  score: 14.0 bits
+  AgSp1_NTD_trimmed    173 atTGcggagccTTcactcatgaggAagcccaagA.gTataagg..Agatcatagagg 226   
+                           + TGcgg gccTT+ac+c tgaggAagcc aagA  Ta+a+ g  Ag t atagag 
+              Chr04 764725 TATGCGGTGCCTTTACCCTTGAGGAAGCCAAAGAaATACAGCGtcAGCTTATAGAGA 764781
+                           579**************************9987624666553322444444444444 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (506 nodes)
+Target sequences:                        114  (4289977560 residues searched)
+Residues passing SSV filter:       287895233  (0.0671); expected (0.02)
+Residues passing bias filter:      206829667  (0.0482); expected (0.02)
+Residues passing Vit filter:        21707240  (0.00506); expected (0.003)
+Residues passing Fwd filter:          372217  (8.68e-05); expected (3e-05)
+Total number of hits:                      2  (5.24e-08)
+# CPU time: 536.01u 6.85s 00:09:02.86 Elapsed: 00:00:14.33
+# Mc/sec: 151406.30
+//
+[ok]

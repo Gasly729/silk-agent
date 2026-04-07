@@ -1,0 +1,65 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp1_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pandercetes_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pandercetes_sp/AgSp1_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp1_CTD_trimmed  [M=364]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        9.3   14.8   4.2  Chr08    114975196 114975150 
+         10   14.7   3.7  Chr14     25291078  25291162 
+
+
+Annotation for each hit  (and alignments):
+>> Chr08  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.8   4.2       9.3       132       178 .. 114975196 114975150 .. 114975206 114975136 .. 227776469    0.89
+
+  Alignment:
+  score: 14.8 bits
+  AgSp1_CTD_trimmed       132 catctgacgataacgtcGAtTacaAcgacTTcTTcAacgaacTttCa 178      
+                              c tc+ga g+t a gt GAtTa aA++acTT+TTcAa  aa TttC 
+              Chr08 114975196 CTTCCGAAGGTGAGGTGGATTATAATAACTTTTTCAAATAAATTTCC 114975150
+                              56799*******************************99999888874 PP
+
+>> Chr14  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.7   3.7        10        97       170 ..  25291078  25291162 ..  25291058  25291173 .. 207518624    0.85
+
+  Alignment:
+  score: 14.7 bits
+  AgSp1_CTD_trimmed       97 ccatcTaatgcaagccaTcatttctGGa...........gTcaacacatctgacgataacgtcGAtTacaAcgacTTcTTcA 167     
+                               a cT at +aa ccaTca    tGGa           gT aac+  tc g +gat  cgtcGAt acaA++ c T+TT A
+              Chr14 25291078 GAAACTTATAAAAACCATCAAAAGTGGAtgcagggatggGTTAACGGGTCAGTTGATCTCGTCGATCACAATATCCTTTTTA 25291159
+                             56789999999999*****99988886433333333444999***************************************9 PP
+
+  AgSp1_CTD_trimmed      168 acg 170     
+                             ac 
+              Chr14 25291160 ACT 25291162
+                             985 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (364 nodes)
+Target sequences:                       2397  (10047231078 residues searched)
+Residues passing SSV filter:       495709234  (0.0493); expected (0.02)
+Residues passing bias filter:      283607803  (0.0282); expected (0.02)
+Residues passing Vit filter:        17624499  (0.00175); expected (0.003)
+Residues passing Fwd filter:          129113  (1.29e-05); expected (3e-05)
+Total number of hits:                      2  (1.31e-08)
+# CPU time: 940.31u 21.09s 00:16:01.40 Elapsed: 00:00:30.50
+# Mc/sec: 119894.23
+//
+[ok]

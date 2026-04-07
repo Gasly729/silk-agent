@@ -1,0 +1,47 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp2_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Hippasa_lycosina.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Hippasa_lycosina/AgSp2_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp2_CTD_trimmed  [M=351]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        1.7   16.5   0.1  Chr06      5914856   5914812 
+
+
+Annotation for each hit  (and alignments):
+>> Chr06  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   16.5   0.1       1.7       116       160 ..   5914856   5914812 ..   5914877   5914803 .. 172433735    0.91
+
+  Alignment:
+  score: 16.5 bits
+  AgSp2_CTD_trimmed     116 attcacctgatacttTcaAtttaagagaatTtgtcaagaatcTgT 160    
+                            attc+cc +at c tTcaAttt a  gaatT+gtcaag+a cT T
+              Chr06 5914856 ATTCGCCCAATGCCTTCAATTTCAAGGAATTCGTCAAGGAGCTTT 5914812
+                            789*************************************99976 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (351 nodes)
+Target sequences:                        114  (4289977560 residues searched)
+Residues passing SSV filter:       770723248  (0.18); expected (0.02)
+Residues passing bias filter:       58989096  (0.0138); expected (0.02)
+Residues passing Vit filter:         3642514  (0.000849); expected (0.003)
+Residues passing Fwd filter:           25136  (5.86e-06); expected (3e-05)
+Total number of hits:                      1  (1.05e-08)
+# CPU time: 439.26u 9.06s 00:07:28.32 Elapsed: 00:00:13.14
+# Mc/sec: 114565.00
+//
+[ok]

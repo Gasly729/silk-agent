@@ -1,0 +1,1141 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Spidroin_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Araneus_ventricosus.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Araneus_ventricosus/Spidroin_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Spidroin_CTD_trimmed  [M=354]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+    4.6e-60  211.5  11.6  chr12       175267    175623 
+    3.6e-57  202.1   7.4  chr12       397690    398028 
+      1e-56  200.5   9.8  chr12     19331743  19332106 
+    2.9e-55  195.8   9.9  chr12     19053870  19053512 
+    3.7e-55  195.4   9.8  chr12     19372716  19373085 
+    1.3e-52  187.1   0.9  chr12     49147762  49148085 
+    5.7e-50  178.4   6.3  chr12         1344      1783 
+    5.7e-50  178.4   6.3  chr12       299961    300400 
+    3.9e-48  172.4   7.8  chr12       474356    474696 
+    5.9e-41  148.8  12.4  chr12     19448249  19448548 
+    2.7e-30  113.8  10.3  chr18     74157557  74157787 
+    8.9e-29  108.8   8.3  chr3     117330959 117331255 
+    3.1e-28  107.1   6.8  chr3     117142515 117142787 
+    3.8e-28  106.8   6.7  chr12       140597    140895 
+    1.8e-27  104.5   4.7  chr3     116642691 116642421 
+    4.2e-27  103.3   5.2  chr3     116763548 116763818 
+    4.2e-27  103.3   5.2  chr3     116923536 116923806 
+    1.1e-26  101.9   7.5  chr3     117030676 117030943 
+    1.1e-24   95.4  11.4  chr12       602284    602054 
+    1.3e-22   88.6   6.1  chr6      16520367  16520688 
+    2.9e-22   87.5   8.4  chr19      8182969   8183298 
+    6.3e-22   86.3   8.1  chr19      8131865   8132176 
+      7e-22   86.2   8.7  chr3     117456958 117456646 
+    8.2e-22   86.0  13.6  chr12       190156    189932 
+    8.4e-22   85.9   5.6  chr1      63980146  63979832 
+    4.3e-20   80.3   6.7  chr3      77353422  77353088 
+    4.4e-20   80.3   9.4  chr3     117528049 117527740 
+    4.4e-20   80.3   9.4  chr3     117604648 117604339 
+      2e-18   74.9   5.0  chr3      77244294  77243953 
+    2.5e-17   71.3   5.3  chr3      77292628  77292285 
+    5.4e-10   47.2   9.1  chr4      25573581  25573903 
+    2.4e-05   31.9   2.6  chr8       2242081   2242279 
+     0.0012   26.3   7.0  chr12     42760370  42760622 
+  ------ inclusion threshold ------
+          3   15.2   1.1  chr1      47207392  47207338 
+        3.4   15.0   3.5  chr2     126481031 126480944 
+        5.4   14.3   2.3  chr4     101113056 101113143 
+        5.9   14.2   2.2  chr5      53427866  53427789 
+        6.1   14.2   4.4  chr2      49420866  49420933 
+        9.4   13.5   2.8  chr15     45730924  45730995 
+
+
+Annotation for each hit  (and alignments):
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  211.5  11.6   4.6e-60        12       353 ..    175267    175623 ..    175245    175624 ..  88293417    0.94
+
+  Alignment:
+  score: 211.5 bits
+  Spidroin_CTD_trimmed     12 tgctgaagccgttgctgctg...............catctgcagcttctgtttttacttctgcttctggttTgtcttCtcctt 79    
+                              +gctg a c gttg +g++                c tctgc  ct+ tg++t+ +c +c+gc tct+g +TgtcttC cc++
+                 chr12 175267 AGCTGTATCTGTTGGAGGATatggaccacaaagtaCCTCTGCTCCTGTTGCATCAGCAGCAGCGTCTCGCCTGTCTTCCCCAG 175349
+                              344444444444444444448888888889998999999999999************************************** PP
+
+  Spidroin_CTD_trimmed     80 cagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatt 162   
+                              c gCca++tc++GagTttc+tc+gc gtttcatct+T g++tcta+tgg     + aat++ g+tgc +Tttc+aat+ tat 
+                 chr12 175350 CCGCCAGCTCTAGAGTTTCATCAGCGGTTTCATCTTTGGTATCTAGTGGGCCTACTAATCCAGCTGCACTTTCTAATACTATC 175432
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    163 tcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtatt 245   
+                              ++ a + Ttgt tc caa+tt g gc+a+ aatcctggtct tCtgg tg gA gttct +t cAagc +TgtTgGAagt +t
+                 chr12 175433 AGTAGCGTTGTGTCGCAAGTTGGTGCAAGTAATCCTGGTCTTTCTGGTTGCGATGTTCTTGTGCAAGCTTTGTTGGAAGTTGT 175515
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    246 gtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtg 328   
+                               tc gc cttgT    at+cT++g+tc +c a+ at gg +aa ttaa+t tg+t+c tctg+t++gt t+c+ a++t+gT g
+                 chr12 175516 ATCGGCCCTTGTATCTATCCTTGGCTCTTCTAGTATCGGGCAAATTAACTATGGTGCCTCTGGTCAGTATGCCCAAATGGTAG 175598
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    329 gtcaatctaTtactaatgcttttgg 353   
+                              gtcaatct T++ct+a+gc++ttgg
+                 chr12 175599 GTCAATCTGTAGCTCAAGCCCTTGG 175623
+                              *********************9986 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  202.1   7.4   3.6e-57        16       351 ..    397690    398028 ..    397673    398031 ..  88293417    0.97
+
+  Alignment:
+  score: 202.1 bits
+  Spidroin_CTD_trimmed     16 gaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttc 98    
+                              g a  +g tgc+gc+ catctgc gct+c+g+ t+t+c +c+gc tct g +T tc+tCtcc+  +gC+ cttc +G gTttc
+                 chr12 397690 GGACAAGGTGCAGCATCATCTGCTGCTGCAGCCTCTGCCGCAGCGTCTCGCCTTTCATCTCCAAGTGCTGCTTCGAGGGTTTC 397772
+                              56667889999************************************************************************ PP
+
+  Spidroin_CTD_trimmed     99 ttctgctgtttcatctcTtgcttctaa...tggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcac 178   
+                              +tctgctgt tc tct+T g+ tcta+   tgg+  a  +a t++tg++gcttT tc a+++ tatt++ aat+Ttgtttc c
+                 chr12 397773 ATCTGCTGTCTCCTCTTTGGTGTCTAGcggTGGACCAAGTAGTCCTGCAGCTTTATCAAGCACTATTAGCAATGTTGTTTCTC 397855
+                              ***************************7777777788888999**************************************** PP
+
+  Spidroin_CTD_trimmed    179 aaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaa 261   
+                              aaatt+g gc a++aa cc ggtct tCtggatgtgA gttct +ttcAagc++T +T GAa+t +t tc+gc  t+gT ca 
+                 chr12 397856 AAATTAGCGCTAGTAACCCCGGTCTCTCTGGATGTGACGTTCTCGTTCAAGCATTACTTGAAATTGTTTCAGCCTTGGTACAC 397938
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    262 attcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggtcaatctaTtactaa 344   
+                              attcT++g tc+gc+aacattgg++aagttaa+tc ++++c  ctg+t++gtc +c+ ++ t+gT+gg ca+tct Tt + +a
+                 chr12 397939 ATTCTTGGATCAGCTAACATTGGTCAAGTTAACTCCAGCGCGGCTGGTCAGTCAGCCTCACTGGTCGGACAGTCTGTTTACCA 398021
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    345 tgctttt 351   
+                              +gct+tt
+                 chr12 398022 AGCTCTT 398028
+                              ***9987 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  200.5   9.8     1e-56        11       353 ..  19331743  19332106 ..  19331711  19332107 ..  88293417    0.92
+
+  Alignment:
+  score: 200.5 bits
+  Spidroin_CTD_trimmed       11 ctgctgaagccgttgctgctg.....................catctgcagcttctgtttttacttctgcttctggttT 68      
+                                ct c g agc gt++ctg tg                     c tctgc  ct+ tg++t+ +c +c+gc tct g +T
+                 chr12 19331743 CTTCCGCAGCTGTATCTGTTGgaggatatggaccacaaagatCCTCTGCTCCTGTTGCATCCGCAGCAGCATCTCGCCT 19331821
+                                3444444444444444444445555559999999999999999999999999*************************** PP
+
+  Spidroin_CTD_trimmed       69 gtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgct 147     
+                                gtcttCtcc++c gCc cttc++GagTttc tc+gc gt tcatct+T g+ tc a+tggt  +t +aa+++tg+ gc 
+                 chr12 19331822 GTCTTCTCCAGCGGCCTCTTCTAGAGTTTCGTCAGCGGTGTCATCTTTGGTGTCCAGTGGTCCTTCTAACCCTGCCGCA 19331900
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      148 tTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattc 226     
+                                +Tttc+a+t+  at +++a ++ tgtttc caaat +g gc+a++aatcctggtct+tCtgg tg gA gt ct++t c
+                 chr12 19331901 CTTTCTAGTACCATCAGTAGCGCTGTTTCCCAAATCAGTGCAAGTAATCCTGGTCTTTCTGGTTGCGATGTACTTGTGC 19331979
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      227 AagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttc 305     
+                                Aagc++T  TgGAagt +t tc gc ct+gT ca attcT++g+tc +c+a+ at gg +aa ttaa+t tg+++c tc
+                 chr12 19331980 AAGCATTACTGGAAGTTGTATCGGCCCTCGTCCATATTCTTGGCTCTTCTAGTATCGGGCAAATTAACTATGGCGCCTC 19332058
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      306 tgctgcgtctactaacgttgTtggtcaatctaTtactaatgcttttgg 353     
+                                ++ct++gt t+c  a++t+gT gg caatct T++ct+a+gct+ttgg
+                 chr12 19332059 CTCTCAGTATGCGCAAATGGTAGGCCAATCTGTAGCTCAAGCTCTTGG 19332106
+                                *********************************************987 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  195.8   9.9   2.9e-55        10       353 ..  19053870  19053512 ..  19053906  19053511 ..  88293417    0.94
+
+  Alignment:
+  score: 195.8 bits
+  Spidroin_CTD_trimmed       10 gctgctgaagccgttgctgctg...............catctgcagcttctgtttttacttctgcttctggttTgtctt 73      
+                                gctgctg a+c gttg +g++                c tctgc  ct+ tg++t+ +c +c+g+ tct g +Tgtctt
+                 chr12 19053870 GCTGCTGTATCTGTTGGAGGATatggaccacaaagacCCTCTGCTCCTGTTGCATCCGCAGCAGTATCTCGCCTGTCTT 19053792
+                                56677777777777777777779999999999999999999999*********************************** PP
+
+  Spidroin_CTD_trimmed       74 CtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttc 152     
+                                Ctcc++c gCc cttc++GagTttc tc+gc gt tcatct+T g+ tc a+tggt  +  +aa+++tg+ gc +Tttc
+                 chr12 19053791 CTCCAGCGGCCTCTTCTAGAGTTTCGTCAGCGGTGTCATCTTTGGTGTCCAGTGGTCCTGCTAACCCTGCCGCACTTTC 19053713
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      153 caatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcc 231     
+                                +a+t+  at +++a +  tgtttc caaat +g gc+a++aa cctggtct+tCtgg tg gA gt ct++t cAagc+
+                 chr12 19053712 TAGTACCATCAGTAGCGCTGTTTCTCAAATCAGTGCAAGTAACCCTGGTCTTTCTGGTTGCGATGTACTTGTGCAAGCA 19053634
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      232 cTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctg 310     
+                                +T  TgGAagt +t tc gc ct+gT ca attcT++g+tc +c+a+ at gg +aa ttaa+t tg+++c tc++ct+
+                 chr12 19053633 TTACTGGAAGTTGTATCGGCCCTCGTCCATATTCTTGGCTCTTCTAGTATCGGGCAAATTAACTATGGCGCCTCCTCTC 19053555
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      311 cgtctactaacgttgTtggtcaatctaTtactaatgcttttgg 353     
+                                +gt t+c  a++t+gT gg caatct T++ct+a+gct+ttgg
+                 chr12 19053554 AGTATGCGCAAATGGTAGGCCAATCTGTAGCTCAAGCTCTTGG 19053512
+                                ****************************************987 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  195.4   9.8   3.7e-55         9       353 ..  19372716  19373085 ..  19372691  19373086 ..  88293417    0.94
+
+  Alignment:
+  score: 195.4 bits
+  Spidroin_CTD_trimmed        9 a..........gctgctgaagccgttgctgctg...............catctgcagcttctgtttttacttctgcttc 62      
+                                +          gctgctg a+c gttg +g++                c tctgc  ct+ tg++t+ +c +c+g+ tc
+                 chr12 19372716 GtgcggcttccGCTGCTGTATCTGTTGGAGGATatggaccacaaagacCCTCTGCTCCTGTTGCATCCGCAGCAGTATC 19372794
+                                1555545544456677777777777777777779999999999999999999999************************ PP
+
+  Spidroin_CTD_trimmed       63 tggttTgtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgtt 141     
+                                t g +TgtcttCtcc++c gCc cttc++GagTttc tc+gc gt tcatct+T g+ tc a+tggt  +  +aa+++t
+                 chr12 19372795 TCGCCTGTCTTCTCCAGCGGCCTCTTCTAGAGTTTCGTCAGCGGTGTCATCTTTGGTGTCCAGTGGTCCTGCTAACCCT 19372873
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      142 gatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttc 220     
+                                g+ gc +Tttc+a+t+  at +++a +  tgtttc caaat +g gc+a++aa cctggtct+tCtgg tg gA gt c
+                 chr12 19372874 GCCGCACTTTCTAGTACCATCAGTAGCGCTGTTTCCCAAATCAGTGCAAGTAACCCTGGTCTTTCTGGTTGCGATGTAC 19372952
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      221 tgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgc 299     
+                                t++t cAagc++T  TgGAagt +t tc gc ct+gT ca attcT++g+tc +c+a+ at gg +aa ttaa+t tg+
+                 chr12 19372953 TTGTGCAAGCATTACTGGAAGTTGTATCGGCCCTCGTCCATATTCTTGGCTCTTCTAGTATCGGGCAAATTAACTATGG 19373031
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      300 ttcttctgctgcgtctactaacgttgTtggtcaatctaTtactaatgcttttgg 353     
+                                ++c tc++ct++gt t+c  a++t+gT gg caatct T++ct+a+gct+ttgg
+                 chr12 19373032 CGCCTCCTCTCAGTATGCGCAAATGGTAGGCCAATCTGTAGCTCAAGCTCTTGG 19373085
+                                ***************************************************987 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  187.1   0.9   1.3e-52        27       350 ..  49147762  49148085 ..  49147742  49148088 ..  88293417    0.97
+
+  Alignment:
+  score: 187.1 bits
+  Spidroin_CTD_trimmed       27 tgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttctgct 105     
+                                +gctgc tc gcagc+ c g+tt+t+ct+c gcttct g++T tc tC  c ++  C+ cttc +GagT tc+tc gct
+                 chr12 49147762 AGCTGCGTCGGCAGCAACGGCTTCTGCTGCAGCTTCTCGACTCTCCTCGGCGGACTCTTCTTCGAGAGTCTCATCAGCT 49147840
+                                45566999*********************************************************************** PP
+
+  Spidroin_CTD_trimmed      106 gtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattc 184     
+                                gtttcatc+cT g++tc aa+ggt  +  +aat++ g  gc+tT +c aa+g t t ++ a + T +t tc caa+tt+
+                 chr12 49147841 GTTTCATCACTGGTATCAAACGGTCCTACTAATCCAGTCGCCTTAGCAAACGCTGTAAGCAGCGTAATGTCTCAAGTTA 49147919
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      185 gagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaat 263     
+                                ++gc+a+ca t  tgg ct+tC g atgtgA gt+ct +t cAagc+cT tTgGAa+tattgtc+gct ttgTgca+at
+                 chr12 49147920 ATGCAAGCAGTAGTGGCCTTTCGGAATGTGATGTCCTCGTCCAAGCACTTTTGGAAATATTGTCAGCTTTTGTGCATAT 49147998
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      264 tcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggtcaatctaTtact 342     
+                                ++Tg+g tc+gc a c ttggagaagt+a +t +g ++ct+ct +t+c++c +ct a+gt+gT +g ca+tc aT++c 
+                 chr12 49147999 CTTGGGATCTGCGACCGTTGGAGAAGTGAGCTACGACGCTACTAGTCCAACAGCTCAAGTGGTGAGCCAGTCCATAGCC 49148077
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      343 aatgcttt 350     
+                                +a+g+ tt
+                 chr12 49148078 CAAGTATT 49148085
+                                **998775 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  178.4   6.3   5.7e-50         5       342 ..      1344      1783 ..      1322      1792 ..  88293417    0.95
+
+  Alignment:
+  score: 178.4 bits
+  Spidroin_CTD_trimmed    5 ctcaa............gctgctgaagccgttgctgctg................................................ 31  
+                            ct++a            gc gctg agccg +gctg +g                                                
+                 chr12 1344 CTGGAcctggcgcagcaGCCGCTGCAGCCGCAGCTGGAGgtcaaggcccttacggaccaggacagcaagggccatacggacctagtc 1430
+                            444447777777777778888888888888888888888999999999999999999999999999999999999999999999999 PP
+
+  Spidroin_CTD_trimmed   32 ..........................................catctgcagcttctgtttttacttctgcttctggttTgtcttCtc 76  
+                                                                       + +t+cagct+ tgt+t+ a t ctgcttct+g++T tc+tCtc
+                 chr12 1431 aacaaggacctggaagctacggaccatctggcccaggatctaGTGTTTCAGCTAGTGTATCCAGTGCTGCTTCTAGACTATCATCTC 1517
+                            999999999999999999999999999999999999999999999****************************************** PP
+
+  Spidroin_CTD_trimmed   77 cttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttattt 163 
+                            c +c+gC+ c+tc++GagT+tc tc  ctgt tc+ c cTtgcttct++tgg+   t ++a+g+   tg t Tttcc  +g t+t +
+                 chr12 1518 CCGCTGCTTCCTCTAGAGTATCCTCAACTGTCTCTACGCTTGCTTCTGGTGGACCCTCTGACGCAAGTGTTGTTTCCTCCGCTTTGA 1604
+                            *************************************************************************************** PP
+
+  Spidroin_CTD_trimmed  164 caaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctg 250 
+                            + aa+ T gt tc caa+tt g+gc a+c atcc ggtct tC gg tgtgA gt +t++ttcAagc +TgtTgGA+ t +tgtctg
+                 chr12 1605 GCAACTTGGTATCGCAAGTTGGTGCTAGCCATCCAGGTCTCTCGGGTTGTGACGTGATTGTTCAAGCTTTGTTGGAGTTGGTGTCTG 1691
+                            *************************************************************************************** PP
+
+  Spidroin_CTD_trimmed  251 ctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggtcaatcta 337 
+                            c  t gT ca+attcT+ g tc +cca+c ttgg++aagt  att t++++   c g t + tct ct a+ t+ Tt+gtca++c+ 
+                 chr12 1692 CATTAGTCCATATTCTTGGATCGTCCAGCCTTGGTCAAGTAGATTATAACGGCGCAGGTTATTCTGCTCAAATGCTTAGTCAGGCAC 1778
+                            **************************************************************************************9 PP
+
+  Spidroin_CTD_trimmed  338 Ttact 342 
+                            Tt+c+
+                 chr12 1779 TTGCA 1783
+                            99876 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  178.4   6.3   5.7e-50         5       342 ..    299961    300400 ..    299939    300409 ..  88293417    0.95
+
+  Alignment:
+  score: 178.4 bits
+  Spidroin_CTD_trimmed      5 ctcaa............gctgctgaagccgttgctgctg............................................ 31    
+                              ct++a            gc gctg agccg +gctg +g                                            
+                 chr12 299961 CTGGAcctggcgcagcaGCCGCTGCAGCCGCAGCTGGAGgtcaaggcccttacggaccaggacagcaagggccatacggacct 300043
+                              44444777777777777888888888888888888888899999999999999999999999999999999999999999999 PP
+
+  Spidroin_CTD_trimmed     32 ..............................................catctgcagcttctgtttttacttctgcttctggttT 68    
+                                                                             + +t+cagct+ tgt+t+ a t ctgcttct+g++T
+                 chr12 300044 agtcaacaaggacctggaagctacggaccatctggcccaggatctaGTGTTTCAGCTAGTGTATCCAGTGCTGCTTCTAGACT 300126
+                              9999999999999999999999999999999999999999999999999********************************** PP
+
+  Spidroin_CTD_trimmed     69 gtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTtt 151   
+                               tc+tCtcc +c+gC+ c+tc++GagT+tc tc  ctgt tc+ c cTtgcttct++tgg+   t ++a+g+   tg t Ttt
+                 chr12 300127 ATCATCTCCCGCTGCTTCCTCTAGAGTATCCTCAACTGTCTCTACGCTTGCTTCTGGTGGACCCTCTGACGCAAGTGTTGTTT 300209
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    152 ccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTg 234   
+                              cc  +g t+t ++ aa+ T gt tc caa+tt g+gc a+c atcc ggtct tC gg tgtgA gt +t++ttcAagc +Tg
+                 chr12 300210 CCTCCGCTTTGAGCAACTTGGTATCGCAAGTTGGTGCTAGCCATCCAGGTCTCTCGGGTTGTGACGTGATTGTTCAAGCTTTG 300292
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    235 tTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctac 317   
+                              tTgGA+ t +tgtctgc  t gT ca+attcT+ g tc +cca+c ttgg++aagt  att t++++   c g t + tct c
+                 chr12 300293 TTGGAGTTGGTGTCTGCATTAGTCCATATTCTTGGATCGTCCAGCCTTGGTCAAGTAGATTATAACGGCGCAGGTTATTCTGC 300375
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    318 taacgttgTtggtcaatctaTtact 342   
+                              t a+ t+ Tt+gtca++c+ Tt+c+
+                 chr12 300376 TCAAATGCTTAGTCAGGCACTTGCA 300400
+                              *******************999876 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  172.4   7.8   3.9e-48        14       351 ..    474356    474696 ..    474335    474699 ..  88293417    0.96
+
+  Alignment:
+  score: 172.4 bits
+  Spidroin_CTD_trimmed     14 ctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGa.gT 95    
+                               tg a  +g t+c+gc+ catctgc gct+c+g+ t+t+c +c+gc tct+g +T tc+tCtcct  +gC+ cttc c a gT
+                 chr12 474356 GTGGACAAGGTTCAGCATCATCTGCTGCTGCAGCCTCTGCCGCAGCGTCTCGCCTTTCATCTCCTAGTGCTGCTTCGCAAgGT 474438
+                              56677778899999**************************************************************987736* PP
+
+  Spidroin_CTD_trimmed     96 ttcttctgctgtttcatctcTtgcttctaa...tggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgttt 175   
+                              ttc+tctgctgt tc tct+T g+ tcta+   tgg+ +a   a t++tg++gcttT tc a+++ tatt++ aat+Ttgttt
+                 chr12 474439 TTCATCTGCTGTCTCTTCTTTGGTGTCTAGtggTGGACAAAGTAGTCCTGCAGCTTTATCAAGCACTATTAGCAATGTTGTTT 474521
+                              ******************************99999999999****************************************** PP
+
+  Spidroin_CTD_trimmed    176 cacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTg 258   
+                              c caaatt+g gc a+ aa cc ggtct tCtggatgtgA gttct +ttcAagc++T +T GAa+t +t tc+gc  t+gT 
+                 chr12 474522 CTCAAATTAGCGCTAGTAACCCCGGTCTCTCTGGATGTGACGTTCTCGTTCAAGCATTACTTGAAATTGTTTCAGCCTTGGTA 474604
+                              **********************************************************************************9 PP
+
+  Spidroin_CTD_trimmed    259 caaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggtcaatctaTtac 341   
+                                 attcT++g tc+gc+a cat gg++aagttaa+tc+++t+c  ctg+t+++tc +ct ++ t+gT+gg ca+tct T+ +
+                 chr12 474605 GC-ATTCTTGGATCAGCTACCATCGGTCAAGTTAACTCCAGTGCGGCTGGTCAATCAGCTTCACTGGTCGGACAGTCTCTATA 474686
+                              85.688899999*********************************************************************** PP
+
+  Spidroin_CTD_trimmed    342 taatgctttt 351   
+                               +a+gc +tt
+                 chr12 474687 CCAAGCGCTT 474696
+                              ****997765 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  148.8  12.4   5.9e-41        45       344 ..  19448249  19448548 ..  19448222  19448558 ..  88293417    0.96
+
+  Alignment:
+  score: 148.8 bits
+  Spidroin_CTD_trimmed       45 tgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttct 123     
+                                  ttt+  ct+ct cttct+g +T tc tC ccttc+gC acttca+Ga+T tcttc gctgt tc tct+T  + +c 
+                 chr12 19448249 GATTTCATCTGCTTCTTCTCGGCTTTCGTCGCCTTCTGCTACTTCAAGAATATCTTCAGCTGTCTCTTCTTTAATGACG 19448327
+                                56778889999******************************************************************** PP
+
+  Spidroin_CTD_trimmed      124 aatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtc 202     
+                                a+tggt  a   aat++tg tg  +Tttc+a  g t tt++ aa++Tt t tc caaat+c+a c+a+ aa cctggtc
+                 chr12 19448328 AGTGGTCCAAGAAATCCTGTTGGACTTTCTATAGCTCTTGGCAACATTTTGTCCCAAATCCAATCAAGTAACCCTGGTC 19448406
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      203 tgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacat 281     
+                                t tCtggatgtgAa +t tg+t cA+gcc+T tTgGAa+t +  tctgct t++T ca attcT agt+  +c a+c t
+                 chr12 19448407 TTTCTGGATGTGAATCTTTGGTACAGGCCTTATTGGAAATCGCTTCTGCTTTGATCCAGATTCTCAGTGTTTCTAGCGT 19448485
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      282 tggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggtcaatctaTtactaa 344     
+                                 gg +aagtt+a+t++++ +c + tg+ +++tc +ct ++ ttgTtggtcaa+ct Tta  +a
+                 chr12 19448486 AGGCCAAGTTGACTTCAGGGCCATTGGCCAATCAGCTTCAATTGTTGGTCAAGCTCTTATGCA 19448548
+                                *******************************************************99976655 PP
+
+>> chr18  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  113.8  10.3   2.7e-30        23       253 ..  74157557  74157787 ..  74157548  74157806 ..  74867352    0.97
+
+  Alignment:
+  score: 113.8 bits
+  Spidroin_CTD_trimmed       23 ttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttc 101     
+                                 tgc+gctgc tc gcagct+ +g+tt+t ct+ctgcttc++gttTgtc+tCtcc tc+ Cc + tca+GagT tc tc
+                 chr18 74157557 CTGCAGCTGCGTCGGCAGCTGTAGCTTCTTCTGCTGCTTCCCGTTTGTCATCTCCCTCTTCCCGGTCAAGAGTCTCGTC 74157635
+                                5789999************************************************************************ PP
+
+  Spidroin_CTD_trimmed      102 tgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaa 180     
+                                tgctgt tc   ++T  ++  taatgg   a+    t++ ga gc tTttc+a+tgtt  t+  a + Ttgt+tc +a 
+                 chr18 74157636 TGCTGTCTCTATCTTCTTAGATAATGGCCTACGATCTCCAGAGGCATTTTCTAGTGTTTATAACAGCTTTGTCTCTGAT 74157714
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      181 attcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctc 253     
+                                at + a c++ccaatcct  tct tCtggatgtgAagt+ct +ttcAag+ +T +T GAa+t ttg+c gc  
+                 chr18 74157715 ATAATATCATCCAATCCTAATCTATCTGGATGTGAAGTCCTTGTTCAAGTGTTACTAGAAATCTTGGCGGCAA 74157787
+                                ********************************************************************99975 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  108.8   8.3   8.9e-29         3       296 .. 117330959 117331255 .. 117330957 117331275 .. 134173772    0.95
+
+  Alignment:
+  score: 108.8 bits
+  Spidroin_CTD_trimmed         3 atctcaa..................gctgctgaagccgttgctgctgcatctgcagcttctgtttttacttctgctt 61       
+                                 atct++a                    tgc g+ gc+g +gctg++g++ c+gcag ttc+  t++ + t+ctg+  
+                  chr3 117330959 ATCTGGAggttacggatatggaaccAGTGCAGCTGCAGGAGCTGGAGTTGCAGCAGGTTCATATGCAGGTGCTGTCA 117331035
+                                 6666666666666666666666777335889999999999************************************* PP
+
+  Spidroin_CTD_trimmed        62 ctggttTgtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaat 138      
+                                 +t+g tTgtct  t ct++agC  c+  ++GagT tc+tct  t+tt ca+ct Ttgc+tct++tggtg        
+                  chr3 117331036 ATCGCTTGTCTAGTGCTGAAGCTGCCAGTAGAGTATCCTCTAATATTGCAGCTATTGCATCTGGTGGTG-------- 117331104
+                                 *********************************************************************........ PP
+
+  Spidroin_CTD_trimmed       139 gttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgA 215      
+                                  +t + gc++T  cca+tgttatttcaaat+Tt  +tca+  +t+   gc +      ctggt t tCt +  +tgA
+                  chr3 117331105 -CTTCCGCCCTCCCCAGTGTTATTTCAAATATTTACTCAGGTGTCGTTGCTT------CTGGTGTTTCTTCTAATGA 117331174
+                                 .*************************************************99......******************* PP
+
+  Spidroin_CTD_trimmed       216 agttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagtta 292      
+                                 ag+tctgattcAagc cTgtTgGAa t+ t tc gc cttgT ca +tt T ag+   gcc   at gg  a gtta
+                  chr3 117331175 AGCTCTGATTCAAGCTCTGTTGGAACTCCTTTCCGCACTTGTTCATGTTTTAAGCAGTGCCTCTATCGGTAATGTTA 117331251
+                                 ****************************************************************************9 PP
+
+  Spidroin_CTD_trimmed       293 attc 296      
+                                  +tc
+                  chr3 117331252 GCTC 117331255
+                                 9886 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  107.1   6.8   3.1e-28        12       299 .. 117142515 117142787 .. 117142495 117142812 .. 134173772    0.97
+
+  Alignment:
+  score: 107.1 bits
+  Spidroin_CTD_trimmed        12 tgctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcactt 88       
+                                 +gctg+agc+g tgc+g++gc+ c+ c g ttc+  t++ a t ctg+  +t+g tTgtc   t ct+cagC+ c  
+                  chr3 117142515 AGCTGCAGCAGGTGCAGGAGCTGCATCCGGTTCATATGCAAGTGCTGTAAATCGCTTGTCGAGTGCTGCAGCTGCAA 117142591
+                                 5899************************************************************************* PP
+
+  Spidroin_CTD_trimmed        89 cacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttca 165      
+                                   +GagT tcttc   tgtt ca+ct Ttgc tct++tggtg         +  + gc++Tt cca+tgt atttca
+                  chr3 117142592 ACAGAGTATCTTCGAATGTTGCAGCTATTGCCTCTGGTGGTG---------CATCCGCCCTTCCCAGTGTAATTTCA 117142659
+                                 ******************************************.........************************** PP
+
+  Spidroin_CTD_trimmed       166 aatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagt 242      
+                                 aat+Tt  +tca+  +t+c  g  +      ctggt t tCt +  + gAag+tctgattcAagc cTgtTgGAa t
+                  chr3 117142660 AATATTTACTCAGGTGTCCTTGGTT------CTGGTGTTTCTTCTAACGAAGCTCTGATTCAAGCTCTGTTGGAACT 117142730
+                                 ***********************99......********************************************** PP
+
+  Spidroin_CTD_trimmed       243 attgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgc 299      
+                                 + t tc gctcttgT ca +tt T ag+   gc+   at gg  a gtta ttc  c
+                  chr3 117142731 CCTTTCCGCTCTTGTTCATGTTTTAAGCAGTGCATCTATGGGTAATGTTAGTTCATC 117142787
+                                 **************************************************9997654 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  106.8   6.7   3.8e-28        19       317 ..    140597    140895 ..    140576    140916 ..  88293417    0.94
+
+  Alignment:
+  score: 106.8 bits
+  Spidroin_CTD_trimmed     19 gccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttc 101   
+                              gc+g tgc g++g a   g   c++ctg   ++ac    +c tct+   T tc  C+ ct  +g ca+ttc+  agTttc+tc
+                 chr12 140597 GCAGATGCAGGAGGACACGGTCCAGCTGGACCGACCATACCATCTAACATTTCAACCTCTAATGGCAGTTCTGAAGTTTCATC 140679
+                              5667777777777888888888899999999999999999******************************************* PP
+
+  Spidroin_CTD_trimmed    102 tgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattc 184   
+                               gctgt tcatct+T+gc+tct++t gtg + ++aa +++  t c +T t  aat+ t tt++ a t Ttgt tc ca++tt+
+                 chr12 140680 GGCTGTATCATCTTTGGCATCTGGTAGTGCTACTAAGCCCTTTACACTCTAGAATACTGTTAGCAGTATTGTGTCGCAGGTTA 140762
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    185 gagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTg 267   
+                              g +c+ c+aatcctg t tgtCt   tgt A gt+ct attcAa c  T +TgGAa t +t tc gc cttgT ca  t+cT+
+                 chr12 140763 GTACAGCTAATCCTGATTTGTCTTATTGTAATGTCCTTATTCAAACAATACTGGAAATTATATCGGCCCTTGTACATCTCCTT 140845
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    268 agttccgccaacattggagaagttaattctgcttcttctgctgcgtctac 317   
+                              +g tc+++caa attgga+a  t+aa+t++g+t cttct  t++gt  +c
+                 chr12 140846 GGATCATGCAAAATTGGACAGTTGAACTTCGGTACTTCTAATCAGTAAGC 140895
+                              **************************************999999887766 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  104.5   4.7   1.8e-27        14       299 .. 116642691 116642421 .. 116642711 116642399 .. 134173772    0.92
+
+  Alignment:
+  score: 104.5 bits
+  Spidroin_CTD_trimmed        14 ctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttca 90       
+                                 c g  gc g tgc+ c+gc+tc+gc g ttc+  t++ + t ctg+  +t+g tTgtct  t ct+ agCc c    
+                  chr3 116642691 CAGGTGCTGGTGCATCAGCTTCAGCCGGTTCATATGCAGGTGCTGTCAATCGCTTGTCTAGTTCTGGAGCCGCAAAC 116642615
+                                 4444555666666666669999999999999999999999************************************* PP
+
+  Spidroin_CTD_trimmed        91 cGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaa 167      
+                                 +GagT tcttc   tgtt ca+c+ Ttgc tct++ ggtg         ++g+ gc++Tt ccaatgt at tcaaa
+                  chr3 116642614 AGAGTATCTTCAAATGTTGCAGCCATTGCCTCTGGAGGTG---------CCGCCGCCCTTCCCAATGTAATGTCAAA 116642547
+                                 ****************************************.........**************************** PP
+
+  Spidroin_CTD_trimmed       168 tcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtat 244      
+                                 t+Tt  +tca+  +t+c  g ++      ctggt t tCt +  gtgAag+tctgattcAagc cTgtTgGAagt +
+                  chr3 116642546 TATTTACTCAGGTGTCCTTGGAT------CTGGTGTTTCTTCTAGTGAAGCTCTGATTCAAGCTCTGTTGGAAGTGA 116642476
+                                 ***********************......************************************************ PP
+
+  Spidroin_CTD_trimmed       245 tgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgc 299      
+                                 t tc gc ctt+Tgca +t  T  g+   gc+   at gg+ a gtta +tc gc
+                  chr3 116642475 TTTCCGCACTTATGCATGTATTAGGCAGTGCATCTATCGGTAATGTTAGCTCAGC 116642421
+                                 ************************************************9998765 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  103.3   5.2   4.2e-27        14       299 .. 116763548 116763818 .. 116763528 116763840 .. 134173772    0.92
+
+  Alignment:
+  score: 103.3 bits
+  Spidroin_CTD_trimmed        14 ctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttca 90       
+                                 c g  gc g tgc+ c+gc+tc+gc g ttc+  t++ + t ctg+  +t+g tTgtct  t ct+ agCc c    
+                  chr3 116763548 CAGGTGCTGGTGCATCAGCTTCAGCCGGTTCATATGCAGGTGCTGTCAATCGCTTGTCTAGTTCTGGAGCCGCAAAC 116763624
+                                 3444555566666666669999999999999999999999************************************* PP
+
+  Spidroin_CTD_trimmed        91 cGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaa 167      
+                                 +GagT tcttc   tgtt ca+c+ Ttgc tct++ ggtg         ++g+ gc++Tt ccaatgt at tcaaa
+                  chr3 116763625 AGAGTATCTTCAAATGTTGCAGCCATTGCCTCTGGAGGTG---------CCGCCGCCCTTCCCAATGTAATGTCAAA 116763692
+                                 ****************************************.........**************************** PP
+
+  Spidroin_CTD_trimmed       168 tcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtat 244      
+                                 t+Tt  +tca+  +t+c  g  +      ctggt t tCt +  gtgAag+tctgattcAagc cTgtTgGAagt +
+                  chr3 116763693 TATTTACTCAGGTGTCCTTGGTT------CTGGTGTTTCTTCTAGTGAAGCTCTGATTCAAGCTCTGTTGGAAGTGA 116763763
+                                 *********************99......************************************************ PP
+
+  Spidroin_CTD_trimmed       245 tgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgc 299      
+                                 t tc gc ctt+Tgca +t  T  g+   gc+   at gg+ a gtta +tc gc
+                  chr3 116763764 TTTCCGCACTTATGCATGTATTAGGCAGTGCATCTATCGGTAATGTTAGCTCAGC 116763818
+                                 ************************************************9998765 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  103.3   5.2   4.2e-27        14       299 .. 116923536 116923806 .. 116923516 116923828 .. 134173772    0.92
+
+  Alignment:
+  score: 103.3 bits
+  Spidroin_CTD_trimmed        14 ctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttca 90       
+                                 c g  gc g tgc+ c+gc+tc+gc g ttc+  t++ + t ctg+  +t+g tTgtct  t ct+ agCc c    
+                  chr3 116923536 CAGGTGCTGGTGCATCAGCTTCAGCCGGTTCATATGCAGGTGCTGTCAATCGCTTGTCTAGTTCTGGAGCCGCAAAC 116923612
+                                 3444555566666666669999999999999999999999************************************* PP
+
+  Spidroin_CTD_trimmed        91 cGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaa 167      
+                                 +GagT tcttc   tgtt ca+c+ Ttgc tct++ ggtg         ++g+ gc++Tt ccaatgt at tcaaa
+                  chr3 116923613 AGAGTATCTTCAAATGTTGCAGCCATTGCCTCTGGAGGTG---------CCGCCGCCCTTCCCAATGTAATGTCAAA 116923680
+                                 ****************************************.........**************************** PP
+
+  Spidroin_CTD_trimmed       168 tcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtat 244      
+                                 t+Tt  +tca+  +t+c  g  +      ctggt t tCt +  gtgAag+tctgattcAagc cTgtTgGAagt +
+                  chr3 116923681 TATTTACTCAGGTGTCCTTGGTT------CTGGTGTTTCTTCTAGTGAAGCTCTGATTCAAGCTCTGTTGGAAGTGA 116923751
+                                 *********************99......************************************************ PP
+
+  Spidroin_CTD_trimmed       245 tgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgc 299      
+                                 t tc gc ctt+Tgca +t  T  g+   gc+   at gg+ a gtta +tc gc
+                  chr3 116923752 TTTCCGCACTTATGCATGTATTAGGCAGTGCATCTATCGGTAATGTTAGCTCAGC 116923806
+                                 ************************************************9998765 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  101.9   7.5   1.1e-26        14       296 .. 117030676 117030943 .. 117030655 117030963 .. 134173772    0.93
+
+  Alignment:
+  score: 101.9 bits
+  Spidroin_CTD_trimmed        14 ctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttca 90       
+                                 c g+ gc g tgc+gc+gc+tc+gc g ttc+  t++ + t ctg+  +t+g tTgtct  t ct+ agCc c    
+                  chr3 117030676 CAGCTGCTGGTGCAGCAGCTTCAGCCGGTTCATATGCAGGTGCTGTCAATCGCTTGTCTAGTGCTGGAGCCGCAAGC 117030752
+                                 4445555566666666668888888999999999999999************************************* PP
+
+  Spidroin_CTD_trimmed        91 cGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaa 167      
+                                 +GagT tcttc   tgtt ca+c+ Ttgcttct++tggtg         ++g+tgc++Tt c+aatgt atttcaaa
+                  chr3 117030753 AGAGTATCTTCGAATGTTGCAGCCATTGCTTCTGGTGGTG---------CCGCTGCCCTTCCTAATGTAATTTCAAA 117030820
+                                 ****************************************.........**************************** PP
+
+  Spidroin_CTD_trimmed       168 tcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtat 244      
+                                 t+Tt  +tca+  +t+c  g ++      ctggt t tCt +  gtgAag+tctgattcAagc cTgtTgGAagt +
+                  chr3 117030821 TATTTACTCAGGTGTCCTTGGAT------CTGGTGTTTCTTCTAGTGAAGCTCTGATTCAAGCTCTGTTGGAAGTGA 117030891
+                                 ***********************......************************************************ PP
+
+  Spidroin_CTD_trimmed       245 tgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattc 296      
+                                 t tc gc  tt+T ca +t  T  g+   gc+   at gg+ a gtta +tc
+                  chr3 117030892 TTTCCGCAATTATTCATGTATTAGGCAGTGCATCTATAGGTAATGTTAGCTC 117030943
+                                 ***********************************************99886 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   95.4  11.4   1.1e-24        22       252 ..    602284    602054 ..    602310    601979 ..  88293417    0.86
+
+  Alignment:
+  score: 95.4 bits
+  Spidroin_CTD_trimmed     22 gttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttctgc 104   
+                              + tgc+g tgca ctgca ct+c+g+tt+t ct+ctgc tct+gt Tgtc tCtcc tc+ Cc   tca+GagT tc tctgc
+                 chr12 602284 CCTGCAGTTGCAGCTGCATCTGCAGCTTCTTCTGCTGCGTCTCGTATGTCATCTCCCTCTTCCCAGTCAAGAGTCTCGTCTGC 602202
+                              4567777778999999999**************************************************************** PP
+
+  Spidroin_CTD_trimmed    105 tgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgag 187   
+                              tg+ tc   ++T  ++  taatg    a+  aat++ ga +c+tTttc a+tgtt   +  a t Ttgt+tc +a att+ a 
+                 chr12 602201 TGCCTCTATCTTCTTAGATAATGACCTACGAAATCCGGAGACCTTTTCAAGTGTTTACAACAGTTTTGTCTCTGATATTATAT 602119
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    188 ccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgct 252   
+                              c++  aatcctg tct tCtggatgtgAa t+ct +ttcAa c +T   gGAa t ttg+  gc 
+                 chr12 602118 CATTGAATCCTGATCTATCTGGATGTGAACTCCTTGTTCAATCGTTAACGGAACTTTTGGTGGCA 602054
+                              ******************************************************99888776664 PP
+
+>> chr6  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   88.6   6.1   1.3e-22        10       340 ..  16520367  16520688 ..  16520349  16520700 .. 130339731    0.94
+
+  Alignment:
+  score: 88.6 bits
+  Spidroin_CTD_trimmed       10 gctgctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcactt 88      
+                                 ctgc  +agc+g +gc g++gc+tc gc g t+c+  t+ t+  +c ++   t+gt+Tg   tCtcct+ agC a   
+                  chr6 16520367 ACTGCAACAGCAGCAGCAGGAGCTTCAGCCGGTGCATATGGTGGCGCCCTGAGTCGTCTGGTATCTCCTGTAGCAATAA 16520445
+                                4556666677777777777777888888888888888888889999********************************* PP
+
+  Spidroin_CTD_trimmed       89 cacGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaa 167     
+                                  +Ga+T tc tct  t tt  a ct Ttg+ tct++tgg+g         ++ + gc +T tc+aatgt  tt caaa
+                  chr6 16520446 ACAGAATATCGTCTAATATTGGACCTATTGTCTCTGGTGGAG---------CCTCCGCGCTATCTAATGTATTTCCAAA 16520515
+                                ******************************************.........**************************** PP
+
+  Spidroin_CTD_trimmed      168 tcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattg 246     
+                                t+Tt t+tca+ a+t +g +c +cc  t ctggt  +tCt     tgAa+t  t attcA+ c +Tg+TgGAa t +t 
+                  chr6 16520516 TATTTTCTCAGGAGTGAGTACTTCCGCTGCTGGTGCCTCTAATACTGAAATATTAATTCAGTCTTTGCTGGAATTGATT 16520594
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      247 tctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttg 325     
+                                tc    cttgT ca at  Tgagtt  +cca  at  g+ a gtt a+tc  +t+ + c    gc+tc     + g++g
+                  chr6 16520595 TCCATACTTGTTCATATATTGAGTTATTCCACTATCAGTTATGTTGACTCAAGTGGAGCGAACGCATCATTGTCTGCAG 16520673
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      326 TtggtcaatctaTta 340     
+                                Tt+gtca++c+ T+ 
+                  chr6 16520674 TTAGTCAGGCCGTAT 16520688
+                                **********99975 PP
+
+>> chr19  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   87.5   8.4   2.9e-22        13       303 ..   8182969   8183298 ..   8182949   8183320 ..  72558090    0.91
+
+  Alignment:
+  score: 87.5 bits
+  Spidroin_CTD_trimmed      13 gctgaagccgttgctgctg...........................catctgcagcttctgtttttacttctgcttctggt 66     
+                               g tg a c g tgctg +g                            a+ctgc   ++ct +++tt+ ttct cttc+ggt
+                 chr19 8182969 GGTGGACCTGGTGCTGTAGgtggacaagtatttcccgccggtattcAAACTGCTTTAGCTCCAGTTGTTTCTTCTTCAGGT 8183049
+                               55555566666666666667777777778888888888888888888888889999999999999999************* PP
+
+  Spidroin_CTD_trimmed      67 tTgtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaa...............tggtgga 132    
+                               tT  c tC+ ct+c+gCc +ttc +GagT + t+ + + g+   atc++Ttgcttct++               tggt   
+                 chr19 8183050 TTAGCCTCATCTGCTGCCGGTTCCAGAGTGAGTAGCTTAGCCCAATCATTTGCTTCTGCgatttcttcctccggTGGTACC 8183130
+                               ********************************************************************************* PP
+
+  Spidroin_CTD_trimmed     133 ttcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgt 213    
+                               tt a tgtt +t+c+tT t  aat tt t tca +++ tg   cacaa+ t+  gc a+ca t ct    tg  t + t t
+                 chr19 8183131 TTGAGTGTTCCTACCTTCTTGAATCTTCTCTCATCCGCTGGAGCACAAGCTACTGCGAGCAGTTCT---TTGAGTTCTTCT 8183208
+                               ******************************************************************...999999999999 PP
+
+  Spidroin_CTD_trimmed     214 gAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaat 294    
+                                Aagtt++ga tcAag+ +Tg+T GAag  +t +c+gc ct+ Tgcaa+tt T a++  +gc aa att  a +agttaat
+                 chr19 8183209 CAAGTTACGAGTCAAGTTTTGCTCGAAGGTATTGCAGCCCTCTTGCAAGTTATCAACGGAGCTAAGATTCAATCAGTTAAT 8183289
+                               ********************************************************************************* PP
+
+  Spidroin_CTD_trimmed     295 tctgcttct 303    
+                                +tgc ++ 
+                 chr19 8183290 CTTGCAAAC 8183298
+                               *99887765 PP
+
+>> chr19  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   86.3   8.1   6.3e-22        31       303 ..   8131865   8132176 ..   8131837   8132198 ..  72558090    0.90
+
+  Alignment:
+  score: 86.3 bits
+  Spidroin_CTD_trimmed      31 g...........................catctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCc 84     
+                               g                            a+ctgc   ++ct +++tt+ ttct cttc+ggttT  c tC+ ct+c+gCc
+                 chr19 8131865 GgtggacaagtatttcctgccggtattcAAACTGCTTTAGCTCCAGTTGTTTCTTCTTCAGGTTTAGCCTCATCTGCTGCC 8131945
+                               444444455555555555566677777777788888888888899999999****************************** PP
+
+  Spidroin_CTD_trimmed      85 acttcacGagTttcttctgctgtttcatctcTtgcttctaa...............tggtggattcaatgttgatgcttTt 150    
+                                +ttc +GagT + t+ + + g+   atc+ Ttgcttct++               tggt   tt a tgtt +t+c+tT 
+                 chr19 8131946 GGTTCCAGAGTGAGTAGCTTAGCCCAATCAATTGCTTCTGCgatttcttcctccggTGGTACCTTGAGTGTTCCTACCTTC 8132026
+                               ********************************************************************************* PP
+
+  Spidroin_CTD_trimmed     151 tccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcc 231    
+                               t  aat tt t tca +++ tg   cacaa+ t+  gc a+ca t ct    tg  t + t t Aagtt++ga tcAag+ 
+                 chr19 8132027 TTGAATCTTCTCTCATCCGCTGGAGCACAAGCTACTGCGAGCAGTTCT---TTGAGTTCTTCTCAAGTTACGAGTCAAGTT 8132104
+                               ************************************************...999999999999****************** PP
+
+  Spidroin_CTD_trimmed     232 cTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttct 303    
+                               +Tg+T GAag  +t +c+gc ct+ Tgcaa+tt T a+++ +gc aa att  a +agttaat +tgc ++ 
+                 chr19 8132105 TTGCTCGAAGGTATTGCAGCCCTCTTGCAAGTTATCAACGGAGCTAAGATTCAATCAGTTAATCTTGCAAAC 8132176
+                               ***************************************************************999887665 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   86.2   8.7     7e-22        14       341 .. 117456958 117456646 .. 117456982 117456638 .. 134173772    0.86
+
+  Alignment:
+  score: 86.2 bits
+  Spidroin_CTD_trimmed        14 ctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttca 90       
+                                 ctg a      gc+g +gc+ ++gc g ttc+  t+  +   c+g+  +t+g tTgtct  t ct++agC ac    
+                  chr3 117456958 CTGGA------GCAGGAGCTGTAGCCGGTTCATATGGAGGAGCCGTGAATCGCTTGTCTAGTGCTGAAGCGACAAAC 117456888
+                                 22222......2222222333333333333333334445567899******************************** PP
+
+  Spidroin_CTD_trimmed        91 cGagTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaa 167      
+                                 +GagTttc tct  t tt  a+ct T gc+tct++tgg g         ++ +tgc++Tt cca+tgt atttc aa
+                  chr3 117456887 AGAGTTTCGTCTAATATTGGAGCTATAGCATCTGGTGGGG---------CCTCTGCCCTTCCCAGTGTAATTTCGAA 117456820
+                                 ****************************************.........**************************** PP
+
+  Spidroin_CTD_trimmed       168 tcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtat 244      
+                                 ++Tt t+tc + a+t +g gc ac   t ctggt   tCt    g gAag+t tgattcA+ c+cTg TgGAagt +
+                  chr3 117456819 CATTTTCTCTGGAGTGAGTGCTACTGCTGCTGGTGCTTCTTATGGGGAAGCTTTGATTCAGTCACTGATGGAAGTGA 117456743
+                                 ***************************************************************************** PP
+
+  Spidroin_CTD_trimmed       245 tgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaac 321      
+                                 t tctg tctt Tgca at  T agt   +cc   at gg  a gt+a +tc g  + +t  g + + tc     + 
+                  chr3 117456742 TTTCTGTTCTTCTGCATATATTAAGTAATTCCTCTATCGGTTATGTCAGCTCAGAAGGATTAGGAAATTCATTGTCT 117456666
+                                 ***************************************************99998888888888888888777777 PP
+
+  Spidroin_CTD_trimmed       322 gttgTtggtcaatctaTtac 341      
+                                 gttgTt   ca++c+ T++ 
+                  chr3 117456665 GTTGTTCAGCAGGCATTAGG 117456646
+                                 77777777777777766655 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   86.0  13.6   8.2e-22        93       317 ..    190156    189932 ..    190176    189911 ..  88293417    0.97
+
+  Alignment:
+  score: 86.0 bits
+  Spidroin_CTD_trimmed     93 agTttcttctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgttt 175   
+                              agTttc+tc gctgt tcat t+T+gc+t t++t gtg+    aa +++  t c +T t  aat+ t tt++ aat Ttgt t
+                 chr12 190156 AGTTTCATCGGCTGTATCATTTTTGGCATTTGGTAGTGCTAATAAGCCCTTTACACTCTAGAATACTGTTAGCAATATTGTGT 190074
+                              699******************************************************************************** PP
+
+  Spidroin_CTD_trimmed    176 cacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTg 258   
+                              caca++tt+g +c+ c aatcctg t tgtCt  atgt A gt+ct attcAa +  T +TgGAa t +t tc gc cttgT 
+                 chr12 190073 CACAGGTTAGTACAGCTAATCCTGATTTGTCTTAATGTAATGTCCTTATTCAAATAATACTGGAAATTATATCGGCCCTTGTA 189991
+                              *********************************************************************************** PP
+
+  Spidroin_CTD_trimmed    259 caaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctac 317   
+                              ca  t+cTg+g tc++ caa attgga+a  t+aa+t++g+t cttct  t++gt  +c
+                 chr12 189990 CATCTCCTGGGATCATTCAAAATTGGACAGTTGAACTTCGGTACTTCTAATCAGTAAGC 189932
+                              ***********************************************999998887666 PP
+
+>> chr1  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   85.9   5.6   8.4e-22        31       306 ..  63980146  63979832 ..  63980184  63979811 .. 149487999    0.89
+
+  Alignment:
+  score: 85.9 bits
+  Spidroin_CTD_trimmed       31 g...........................catctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcag 82      
+                                                             a+ctgc   ++ct +++tt+ ttct cttc+ggttTg c tC+ ct+c+g
+                  chr1 63980146 AgtgggcaagtgttgcccgcagtccttcAAACTGCTTTAGCTCCAGTTGTTTCTTCTTCAGGTTTGGCCTCATCTGCTG 63980068
+                                255555555555666666666666666767788888888999999999999**************************** PP
+
+  Spidroin_CTD_trimmed       83 CcacttcacGagTttcttctgctgtttcatctcTtgcttctaa...............tggtggattcaatgttgatgc 146     
+                                Cca+t+c +GagT + t+ + + g+   atc+ Ttgcttct++                ggt   tt a tgtt +t+c
+                  chr1 63980067 CCAGTGCCAGAGTGAGTAGCTTAGCCCAATCCATTGCTTCTGCgatttcttcatccggAGGTACCTTGAGTGTTCCTAC 63979989
+                                *******************************************************99999999**************** PP
+
+  Spidroin_CTD_trimmed      147 ttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgatt 225     
+                                 tT t  aat t  t tca +++ tg   cacaa+tt+  gcca+ a t ct   +  tCt +a    Aagtt++ga  
+                  chr1 63979988 ATTCTTGAATCTGCTGTCATCAACTGGAGCACAAGTTACTGCCAGTAGTTCTTTGAATTCTTCA---CAAGTTACGAGC 63979913
+                                ****************************************************666666666666...************ PP
+
+  Spidroin_CTD_trimmed      226 cAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttctt 304     
+                                cAa++ +Tg+TgGAag  +t +c+gc ct+ Tgcaa+t  T+a+t  +g++ a at  g  +agttaat +tgc  +t 
+                  chr1 63979912 CAAATTTTGCTGGAAGGTATTGCAGCCCTCTTGCAAGTAATTAATGGAGGTCAGATAAGCTCAGTTAATCTTGCAAATG 63979834
+                                *************************************************************************999988 PP
+
+  Spidroin_CTD_trimmed      305 ct 306     
+                                ct
+                  chr1 63979833 CT 63979832
+                                85 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   80.3   6.7   4.3e-20        22       353 ..  77353422  77353088 ..  77353443  77353087 .. 134173772    0.95
+
+  Alignment:
+  score: 80.3 bits
+  Spidroin_CTD_trimmed       22 gttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttctt 100     
+                                  tgctg++g+atc g+ag +tct +t tta+ttct+c   tgg+tTg   tCt  ttc+gC+ c + ++Ga+Tt+ + 
+                  chr3 77353422 TCTGCTGGAGTATCGGTAGTATCTACTCTTAATTCTCCCATTGGATTGAAATCTGGTTCTGCTGCAGTTAGAATTAACC 77353344
+                                5678999999********************************************************************* PP
+
+  Spidroin_CTD_trimmed      101 ctgctgtttcatctcTtgcttctaa.........tggtggattcaatgttgatgcttTttccaatgttatttcaaatcT 170     
+                                +  +  + tc tct+T  + + t++            tgg+ tc+atg+t atg t+Tt+cc  +gt  t t  aatc 
+                  chr3 77353343 AGATGACATCTTCTTTACTGAATGCgatccggccGAATGGCGTCGATGCTAATGTTCTTGCC--CGTAGTCTACAATCA 77353267
+                                *****************************8887744445677*******************9..6777888899***** PP
+
+  Spidroin_CTD_trimmed      171 tgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtct 249     
+                                 gtttc c a+t+  ag++     t c ggt+tgtCt +a g gA g+t+  +tt+Aag+ +TgtT GAa+  +t + t
+                  chr3 77353266 AGTTTCTCGAGTCTTAGAAG----TTCCGGTATGTCTTCAGGCGATGCTAAAGTTGAAGTGTTGTTAGAAACTATAGTT 77353192
+                                *******************9....******************************************************* PP
+
+  Spidroin_CTD_trimmed      250 gctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtg 328     
+                                g tct+ T caaat cT ag+   gcc a att g g agttaat c gct c tc +c gc  + ac+a c +tg  +
+                  chr3 77353191 GGTCTCCTTCAAATACTAAGCAATGCCCAGATTCGGGGAGTTAATACGGCTACGTCGTCGGCTGTGACCAGCTCTGCAA 77353113
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      329 gtcaatctaTtactaatgcttttgg 353     
+                                 ++a+tct Tt+++  +gcttt+g+
+                  chr3 77353112 CCAAGTCTTTTGAATTAGCTTTAGC 77353088
+                                **************99999999876 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   80.3   9.4   4.4e-20        23       341 .. 117528049 117527740 .. 117528076 117527732 .. 134173772    0.87
+
+  Alignment:
+  score: 80.3 bits
+  Spidroin_CTD_trimmed        23 ttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttct 99       
+                                  +gc+g +gc+ ++gc g ttc+  t   +   c+g+ ++t+g tTgtct  t ct++agC ac    +GagT tc 
+                  chr3 117528049 GAGCAGGAGCTGTAGCCGGTTCATATGGAGGAGCCGTGAATCGCTTGTCTAGTGCTGAAGCGACAAACAGAGTGTCG 117527973
+                                 33333333333333334444444444445567889999*************************************** PP
+
+  Spidroin_CTD_trimmed       100 tctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttc 176      
+                                 tct  t+tt   +ct T gc+tct+ tgg g         ++ +tgc++Tt cca+tgt  tttc aa++Tt t+tc
+                  chr3 117527972 TCTAATATTGGTGCTATAGCATCTGGTGGGG---------CCTCTGCCCTTCCCAGTGTAGTTTCGAACATTTTCTC 117527905
+                                 *******************************.........************************************* PP
+
+  Spidroin_CTD_trimmed       177 acaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctc 253      
+                                  + a+t +g gc ac   t ctggt   tCt    g gAag+t tgattcA+ c+cTg TgGAagt +t tctg tc
+                  chr3 117527904 TGGAGTGAGTGCTACTGCTGCTGGTGCTTCTTATGGGGAAGCTTTGATTCAGTCACTGATGGAAGTGATTTCTGTTC 117527828
+                                 ***************************************************************************** PP
+
+  Spidroin_CTD_trimmed       254 ttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggt 330      
+                                 tt Tgca at  T agt   +cc   at gg  a gt+a +tc g+   +t  g + + tc     + gttgTt   
+                  chr3 117527827 TTCTGCATATATTAAGTAATTCCTCTATCGGTTATGTCAGCTCAGAAGGATTAGGAAATTCATTGTCTGTTGTTCAG 117527751
+                                 *******************************************9999888888888888888887777777777777 PP
+
+  Spidroin_CTD_trimmed       331 caatctaTtac 341      
+                                 ca++c+ T++ 
+                  chr3 117527750 CAGGCATTAGG 117527740
+                                 77777776655 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   80.3   9.4   4.4e-20        23       341 .. 117604648 117604339 .. 117604675 117604331 .. 134173772    0.87
+
+  Alignment:
+  score: 80.3 bits
+  Spidroin_CTD_trimmed        23 ttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttct 99       
+                                  +gc+g +gc+ ++gc g ttc+  t   +   c+g+ ++t+g tTgtct  t ct++agC ac    +GagT tc 
+                  chr3 117604648 GAGCAGGAGCTGTAGCCGGTTCATATGGAGGAGCCGTGAATCGCTTGTCTAGTGCTGAAGCGACAAACAGAGTGTCG 117604572
+                                 33333333333333334444444444445567889999*************************************** PP
+
+  Spidroin_CTD_trimmed       100 tctgctgtttcatctcTtgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttc 176      
+                                 tct  t+tt   +ct T gc+tct+ tgg g         ++ +tgc++Tt cca+tgt  tttc aa++Tt t+tc
+                  chr3 117604571 TCTAATATTGGTGCTATAGCATCTGGTGGGG---------CCTCTGCCCTTCCCAGTGTAGTTTCGAACATTTTCTC 117604504
+                                 *******************************.........************************************* PP
+
+  Spidroin_CTD_trimmed       177 acaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctc 253      
+                                  + a+t +g gc ac   t ctggt   tCt    g gAag+t tgattcA+ c+cTg TgGAagt +t tctg tc
+                  chr3 117604503 TGGAGTGAGTGCTACTGCTGCTGGTGCTTCTTATGGGGAAGCTTTGATTCAGTCACTGATGGAAGTGATTTCTGTTC 117604427
+                                 ***************************************************************************** PP
+
+  Spidroin_CTD_trimmed       254 ttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggt 330      
+                                 tt Tgca at  T agt   +cc   at gg  a gt+a +tc g+   +t  g + + tc     + gttgTt   
+                  chr3 117604426 TTCTGCATATATTAAGTAATTCCTCTATCGGTTATGTCAGCTCAGAAGGATTAGGAAATTCATTGTCTGTTGTTCAG 117604350
+                                 *******************************************9999888888888888888887777777777777 PP
+
+  Spidroin_CTD_trimmed       331 caatctaTtac 341      
+                                 ca++c+ T++ 
+                  chr3 117604349 CAGGCATTAGG 117604339
+                                 77777776655 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   74.9   5.0     2e-18        14       352 ..  77244294  77243953 ..  77244314  77243951 .. 134173772    0.96
+
+  Alignment:
+  score: 74.9 bits
+  Spidroin_CTD_trimmed       14 ctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacG 92      
+                                ctg a c+   gctg++ +atc g+ + +tct +t tta+ttc +c  +tgg+tTg   tCt  ttc gC    +c++G
+                  chr3 77244294 CTGGATCATCGGCTGGATTATCGGTTAGATCTACTCTTAATTCGCCCAATGGATTGAGGTCTGGTTCGGCGGTAGCTAG 77244216
+                                677788888889999999************************************************************* PP
+
+  Spidroin_CTD_trimmed       93 agTttcttctgctgtttcatctcTtgcttctaa............tggtggattcaatgttgatgcttTttccaatgtt 159     
+                                a+T + t +     tttcatc++  g+++  aa            +  tgg+ t +atg+t atgct+Tt+cca+++ t
+                  chr3 77244215 AATCAGTCAAT---TTTCATCATCGGTAAGGAAtgcgattggtccCAATGGCGTTGATGCTAATGCTCTTGCCAGCAGT 77244140
+                                ***********...*******************************99999**************************999 PP
+
+  Spidroin_CTD_trimmed      160 atttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgG 238     
+                                 tt  a++    gtttc c a+t+   g++a    t c ggt+tgtCt  a gtgA g+t+  att+Aag+c+Tg+T G
+                  chr3 77244139 CTTCAAGC--AAGTTTCTCGAGTCTCCGAAA----TTCCGGTATGTCTTTAAGTGATGCTAAAATTGAAGTCTTGCTAG 77244067
+                                88866665..57*****************99....******************************************** PP
+
+  Spidroin_CTD_trimmed      239 AagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctac 317     
+                                Aa+ ++t + tg  ctt T ca  tt T ag+  c c  a at  gag agt+aa+ + gct c  c +ct c  + +c
+                  chr3 77244066 AAACCATAGTTGGCCTTCTTCAGCTTTTAAGCAACACACAGATCCGAGGAGTGAACATGGCTACGGCGTCTTCTGTGGC 77243988
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      318 taacgttgTtggtcaatctaTtactaatgcttttg 352     
+                                +aa  +tg tg  + +tc+ Tt+++  +g+ttt+g
+                  chr3 77243987 CAATTCTGCTGCAAGGTCATTTGAATTAGTTTTAG 77243953
+                                ******99999999999999999988888888776 PP
+
+>> chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   71.3   5.3   2.5e-17        12       352 ..  77292628  77292285 ..  77292648  77292283 .. 134173772    0.94
+
+  Alignment:
+  score: 71.3 bits
+  Spidroin_CTD_trimmed       12 tgctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttca 90      
+                                tgctg a c+   gctg++ +atc g+ + +tct +t tta+ttc +c  +tgg+tTg+  tC   ttc gC+ c +c+
+                  chr3 77292628 TGCTGGACCATCGGCTGGATTATCGGTGAGATCTACTCTTAATTCGCCCAATGGATTGAGGTCGGGTTCGGCTGCAGCT 77292550
+                                47888899999999999999*********************************************************** PP
+
+  Spidroin_CTD_trimmed       91 cGagTttcttctgctgtttcatctcTtgcttctaa............tggtggattcaatgttgatgcttTttccaatg 157     
+                                +Ga+T + + +     t  catc++ tg+++  aa            + +tgg+ t +atg+t atgct+T++cc +t+
+                  chr3 77292549 AGAATCAGCCAAT---TGACATCATCTGTAAGGAAtgcgatcggtccCAATGGCGTTGATGCTAATGCTCTGGCCCGTA 77292474
+                                *************...8888888888899888888999***999***99999**********************97666 PP
+
+  Spidroin_CTD_trimmed      158 ttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtT 236     
+                                 t tt   aa c  gtttc c a+t+   g++     t c ggt+tgtCt +a gtgA g+t+  att+Aag+ cTgtT
+                  chr3 77292473 GTCTT--CAAGCAAGTTTCTCGAGTCTTCGAAG----TTCCGGTATGTCTTCAAGTGATGCTAAAATTGAAGTTCTGTT 77292401
+                                66555..6666678*****************99....****************************************** PP
+
+  Spidroin_CTD_trimmed      237 gGAagtattgtctgctcttgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtct 315     
+                                 GAa+  +t + tg  ct+ T ca  t+ T ag+  c c+ a at  gag agt+aa+ + gct c  c +ct c  +t
+                  chr3 77292400 TGAAACTATTGTTGGCCTGCTTCAGCTCTTAAGCAACACTCAGATCCGAGGAGTGAACATGGCTACGGCGTCTTCTGTT 77292322
+                                ******************************************************************************* PP
+
+  Spidroin_CTD_trimmed      316 actaacgttgTtggtcaatctaTtactaatgcttttg 352     
+                                 c aa  +tg tg ++ +tct Tt+++  +g+ttt+g
+                  chr3 77292321 GCGAATTCTGCTGCCAGGTCTTTTGAATTAGTTTTAG 77292285
+                                ***************9999999999999888888876 PP
+
+>> chr4  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   47.2   9.1   5.4e-10        28       350 ..  25573581  25573903 ..  25573553  25573907 .. 132296718    0.87
+
+  Alignment:
+  score: 47.2 bits
+  Spidroin_CTD_trimmed       28 gctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttctgctg 106     
+                                gc+gcatct + + t  t tttt+a+ttc     ++ggt+Tg   tCtcct++ gCca tt  +Ga+T + t+ct +  
+                  chr4 25573581 GCAGCATCTCTCATTAATATTTTGAATTCAAGGAACGGTCTGAAGTCTCCTGAGGCCAATTTGAGAATCAATACTTTAA 25573659
+                                4555666666666666666677777777777778899***************************************999 PP
+
+  Spidroin_CTD_trimmed      107 tttcatctcTtgcttctaa..........tggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgttt 175     
+                                + tc +ct T gc+ c ++          tg tgg+ tcaa ++  +tg  +Tttcc  tgtt t  + ++ +T gttt
+                  chr4 25573660 CATCTGCTGT-GCAGCAGGcaattggtgaTGATGGCATCAAACCATCTGTGCTTTCCTCTGTTCTCCGCGC-ATCGTTT 25573736
+                                9999999997.566666667888888999************************************988876.6899999 PP
+
+  Spidroin_CTD_trimmed      176 cacaaattcgagccaccaatcctggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctct 254     
+                                  caaa t +a++     at ctgg +tgtCt +a +t Aag+t++ att+A+   cT  TgGAa ta+t +ctgctct
+                  chr4 25573737 TCCAAACTGAAAA-----ATTCTGGCATGTCTTCAGATAAAGCTACAATTGAGAGTCTAATGGAATTAATTACTGCTCT 25573810
+                                9999999988888.....779********************************************************** PP
+
+  Spidroin_CTD_trimmed      255 tgTgcaaattcTgagttccgccaacattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggtcaa 333     
+                                tgT  a +t  T++g    +c  +c +tg  ++  t+aa tctg ++c+t    + cgtct c+a +g + Tt+ ++  
+                  chr4 25573811 TGTTAATGTGGTTGGAAGTTCTCGCCCTGATCCTATGAAATCTGTCGCATT---ATCGTCTTCCATAGGATTTACCACT 25573886
+                                **********************************************99999...7777777777779999999999999 PP
+
+  Spidroin_CTD_trimmed      334 tctaTtactaatgcttt 350     
+                                tc+ T +ct  tgcttt
+                  chr4 25573887 TCCTTGGCTGGTGCTTT 25573903
+                                99998888888888765 PP
+
+>> chr8  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   31.9   2.6   2.4e-05       117       351 ..   2242081   2242279 ..   2242000   2242282 .. 116123201    0.76
+
+  Alignment:
+  score: 31.9 bits
+  Spidroin_CTD_trimmed     117 tgcttctaatggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcc 197    
+                               tg++tc ++ gg+ +a tcaa+  tg  gc +T tccaa     tt+c a +  +g+ +  ca at c+ +  +c     c
+                  chr8 2242081 TGTATCCGGAGGACAAGTCAACTATGGCGCCCTCTCCAACTCGCTTGCCAGCGCAGCGAGTCAGATACAGAGTTCAT---C 2242158
+                               45666666699999999999999999999999999999999999999999999999999999999999999999555...* PP
+
+  Spidroin_CTD_trimmed     198 tggtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaa 278    
+                                gg  tgtC     gtgAagtt t++t +A+gc+cT  TgGAa+  ttgt tgctct+ Tg     tcT a  tc+g +  
+                  chr8 2242159 CGGCTTGTCCAAGAGTGAAGTTTTAGTCGAGGCTCTCCTGGAAACGTTGTTTGCTCTGCTGAGCTCTCTCACGTCTGGA-- 2242237
+                               ************************************************************9999999999888887776.. PP
+
+  Spidroin_CTD_trimmed     279 cattggagaagttaattctgcttcttctgctgcgtctactaacgttgTtggtcaatctaTtactaatgctttt 351    
+                                                              gcgtctac ++ g t+T+g  ca++   T+  t  +gc  tt
+                  chr8 2242238 -------------------------------GCGTCTACGGCTGATTTCGCACAGGTCGTACTTGCAGCACTT 2242279
+                               ...............................555555555556666666666666666666666666666655 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   26.3   7.0    0.0012        57       297 ..  42760370  42760622 ..  42760350  42760628 ..  88293417    0.80
+
+  Alignment:
+  score: 26.3 bits
+  Spidroin_CTD_trimmed       57 tgcttctggttTgtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaa.......... 125     
+                                t+c tctgg++T    tC  c + a C+ c  c +GagT +    t    t tc t    tg+    a+          
+                 chr12 42760370 TCCATCTGGACTACTGTCAACCGAATCTTCAACCAGAGTCAAGAATT---TATCTTTAGCTGTGAGAACagacatcctt 42760445
+                                55555555555555556666666666666666666666666666665...44444333333333333334445555555 PP
+
+  Spidroin_CTD_trimmed      126 .....tggtggattcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctg 199     
+                                     +g tg a t +at tt a +c tTt c+ atg   t   ++ t+  g+ttc caaat  g ++c  + a cc g
+                 chr12 42760446 tcttcCGATGAAGTGGATATTAAGTCATTTACTTATGACTTAATTGTTGGAGCTTCGCAAATAAGCAACGATTACCCAG 42760524
+                                5555599999999*************************9999999999999**************************** PP
+
+  Spidroin_CTD_trimmed      200 gtctgtCtggatgtgAagttctgattcAagcccTgtTgGAagtattgtctgctcttgTgcaaattcTgagttccgccaa 278     
+                                  ct     +a +  A g+ ct at cAagc +TgtTgGAag  +  +c+gct t+ T    at+ T a+t+  gc+ a
+                 chr12 42760525 CACTAAAACCAGAAAAGGCACTTATCCAAGCTTTGTTGGAAGGTACAGCAGCTTTGATTGGCATCATCAATGGAGCTTA 42760603
+                                ****99999998888899************************************************************* PP
+
+  Spidroin_CTD_trimmed      279 cattggagaagttaattct 297     
+                                 at   +g+  t++at++t
+                 chr12 42760604 TATAACTGCTTTGGATGTT 42760622
+                                *999999999999888776 PP
+
+>> chr1  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.2   1.1         3        50       104 ..  47207392  47207338 ..  47207408  47207318 .. 149487999    0.93
+
+  Alignment:
+  score: 15.2 bits
+  Spidroin_CTD_trimmed       50 ttacttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttctgc 104     
+                                +  ct+ctgcttc+gg tT tcttCt c+ ca C  +tt ++GagT +c+ c gc
+                  chr1 47207392 CACCTGCTGCTTCAGGGTTATCTTCTTCACCATCTGGTTGTAGAGTAACAGCAGC 47207338
+                                566889********************************************99885 PP
+
+>> chr2  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.0   3.5       3.4         9        84 .. 126481031 126480944 .. 126481045 126480941 .. 141477847    0.82
+
+  Alignment:
+  score: 15.0 bits
+  Spidroin_CTD_trimmed         9 a.........gctgctgaagccgttgctgctg...catctgcagcttctgtttttacttctgcttctggttTgtctt 73       
+                                 a         gc+gct  ag cgt+  tg+ g   c tctg+a+ct c  tt++ta+ tc ++ttc+g t+T +ctt
+                  chr2 126481031 AcctatatcgGCAGCTTCAGTCGTAAGTGGCGtttCTTCTGTAACTCCGATTGCTAACTCGCTTTCAGTTCTAACTT 126480955
+                                 04444445556777777777777777777777999****************************************** PP
+
+  Spidroin_CTD_trimmed        74 CtccttcagCc 84       
+                                 Ct cttcagC+
+                  chr2 126480954 CTTCTTCAGCA 126480944
+                                 *********97 PP
+
+>> chr4  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.3   2.3       5.4         3        87 .. 101113056 101113143 .. 101113043 101113146 .. 132296718    0.91
+
+  Alignment:
+  score: 14.3 bits
+  Spidroin_CTD_trimmed         3 atctcaa...gctgctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtc 76       
+                                 atct a+   g +gc   agc++ ++c gct +  ctg+    tc+g+  +t+  +c ++ttc ggt+T tct C +
+                  chr4 101113056 ATCTAAGtatGTAGCCATAGCAACATCAGCTTTGACTGTTTTCTCAGCAACTGTAGCACTTTCAGGTCTATCTACAG 101113132
+                                 455555577888899999*********************************************************** PP
+
+  Spidroin_CTD_trimmed        77 cttcagCcact 87       
+                                  ttcagC  ct
+                  chr4 101113133 TTTCAGCAGCT 101113143
+                                 *******8876 PP
+
+>> chr5  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.2   2.2       5.9         9        80 ..  53427866  53427789 ..  53427886  53427779 .. 131235656    0.52
+
+  Alignment:
+  score: 14.2 bits
+  Spidroin_CTD_trimmed        9 a...........gctgctgaagccgttgctgctgcatctgcagcttctgtttttacttctgcttctggttTgtcttCtc 76      
+                                a           gct ctg   c g tgctgctgc++ctgc gct+ctg t +t+ct ct ct ctggt      tC+ 
+                  chr5 53427866 ActactactgctGCTACTGCTACTGCTGCTGCTGCTGCTGCTGCTGCTGCTACTGCTACTACTACTGGT-----ATCAT 53427793
+                                155555444333344444444455555555555555555555555555555555555555555555553.....33333 PP
+
+  Spidroin_CTD_trimmed       77 cttc 80      
+                                c+tc
+                  chr5 53427792 CATC 53427789
+                                3333 PP
+
+>> chr2  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.2   4.4       6.1        54       128 ..  49420866  49420933 ..  49420860  49420956 .. 141477847    0.86
+
+  Alignment:
+  score: 14.2 bits
+  Spidroin_CTD_trimmed       54 ttctgcttctggttTgtcttCtccttcagCcacttcacGagTttcttctgctgtttcatctcTtgcttctaatgg 128     
+                                ttct++tt+ +g+tTg+c+tC+c       + ++tca+G gTt+c tc  ctgtttc t t+T gct  t+at g
+                  chr2 49420866 TTCTCTTTAGAGATTGACATCCC-------ATGCTCAAGGGTTACGTCATCTGTTTCTTTTTTCGCTGTTGATAG 49420933
+                                78999******************.......**********************************99877777544 PP
+
+>> chr15  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   13.5   2.8       9.4       133       204 ..  45730924  45730995 ..  45730902  45731008 ..  80882136    0.94
+
+  Alignment:
+  score: 13.5 bits
+  Spidroin_CTD_trimmed      133 ttcaatgttgatgcttTttccaatgttatttcaaatcTtgtttcacaaattcgagccaccaatcctggtctg 204     
+                                tt aatgtt a  c tTt+ caatgtt t + a+a+ T ++ttc +a att   +c+acca   c gg  tg
+                 chr15 45730924 TTGAATGTTTAGACGTTTGTCAATGTTTTAGAAGACATCACTTCCGACATTTTCACAACCATGTCGGGAATG 45730995
+                                7899******************************************************99999999998876 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (354 nodes)
+Target sequences:                         26  (4840800992 residues searched)
+Residues passing SSV filter:       418534217  (0.0865); expected (0.02)
+Residues passing bias filter:      256630605  (0.053); expected (0.02)
+Residues passing Vit filter:        35329756  (0.0073); expected (0.003)
+Residues passing Fwd filter:          733333  (0.000151); expected (3e-05)
+Total number of hits:                     39  (2.22e-06)
+# CPU time: 509.13u 9.58s 00:08:38.71 Elapsed: 00:00:14.66
+# Mc/sec: 116825.81
+//
+[ok]

@@ -1,0 +1,70 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/MaSp2_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pholcus_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pholcus_sp/MaSp2_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       MaSp2_CTD_trimmed  [M=300]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        3.1   15.1   8.5  chr10      4422141   4421986 
+        3.4   14.9   2.1  chr05     43480454  43480552 
+
+
+Annotation for each hit  (and alignments):
+>> chr10  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.1   8.5       3.1        54       209 ..   4422141   4421986 ..   4422162   4421976 ..  48842991    0.85
+
+  Alignment:
+  score: 15.1 bits
+  MaSp2_CTD_trimmed      54 atCtacttTggtttCtagtGgtcctactaatgctgctgctcTttCtagtgctaTtagtagcgttgtttctcaagTtagtgcaag 137    
+                             tCt+c+ T g++tC +     + +   aa+    c g t T tC+ gtgct T+agt  c t+  ttct  a+T  g  c ag
+              chr10 4422141 GTCTTCAATTGCATCGGAATCGGGATTCAACTTCTCAGATTTCTCACGTGCTTTGAGTGCCATGAGTTCTTCAATACGGTCCAG 4422058
+                            5667777777777776554444567788999999************************************************** PP
+
+  MaSp2_CTD_trimmed     138 taatCCtgGtctttCtggtTGtgAtgttcttgttCAagcacTgttgGAagTtgtatCtgcttttgttcataT 209    
+                            +a   Ctg t  ttCt  +T      tt t gt+CAa   cT tt GAa+Ttgt   + ct+t+gt ca +T
+              chr10 4422057 CAGCTCTGCTTCTTCTTCATCAAGCCTTATCGTGCAATTCCTATTTGAAATTGTTGTATCTCTGGTCCAAGT 4421986
+                            *********999999877763333468999************************999999999999998776 PP
+
+>> chr05  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.9   2.1       3.4       175       279 ..  43480454  43480552 ..  43480448  43480572 ..  72083323    0.84
+
+  Alignment:
+  score: 14.9 bits
+  MaSp2_CTD_trimmed      175 gcacTgttgGAagTtgtatCtgcttttgttcataTtcTtggatcttCtagtaTtGGtcaagTtaActatggtgct.tctggt 255     
+                             gc+cT +t G a Ttgt tCtgct+ tg +cat    T g+atc++C+ag+aTtG t  agT+aA+   ggt ct +c   t
+              chr05 43480454 GCTCTCCTAGCATTTGTTTCTGCTCCTGGGCAT----TAGCATCAGCAAGCATTGATGCAGTCAAT---GGTTCTtGCCCTT 43480528
+                             7899999****************9999888876....89************************997...4544431455556 PP
+
+  MaSp2_CTD_trimmed      256 caatctgCtcaaatggTtggtcaa 279     
+                              aat tgC ca  t gTtg  caa
+              chr05 43480529 GAATGTGCACAGCTTGTTGCGCAA 43480552
+                             69999*******999999999887 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (300 nodes)
+Target sequences:                        289  (1927965654 residues searched)
+Residues passing SSV filter:        76093917  (0.0395); expected (0.02)
+Residues passing bias filter:       57951541  (0.0301); expected (0.02)
+Residues passing Vit filter:         6376350  (0.00331); expected (0.003)
+Residues passing Fwd filter:          170047  (8.82e-05); expected (3e-05)
+Total number of hits:                      2  (1.32e-07)
+# CPU time: 165.84u 5.01s 00:02:50.85 Elapsed: 00:00:05.89
+# Mc/sec: 98153.40
+//
+[ok]

@@ -1,0 +1,216 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/AgSp1_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Trichonephila_clavata.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Trichonephila_clavata/AgSp1_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       AgSp1_CTD_trimmed  [M=364]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+    3.7e-84  291.7  10.2  Chr9     171251381 171251742 
+     0.0059   24.4   2.1  Chr5     207369682 207369528 
+  ------ inclusion threshold ------
+       0.15   19.8   2.8  Chr3     190211259 190211183 
+       0.82   17.3   4.8  Chr3     133683171 133683393 
+          5   14.7   4.1  Chr2      31273432  31273334 
+          5   14.7   2.8  Chr6      46984010  46984120 
+          5   14.7   2.8  Chr6      46618790  46618680 
+          7   14.2   0.8  Chr7      97616917  97616847 
+        7.9   14.1   4.1  Chr2      30990739  30990642 
+
+
+Annotation for each hit  (and alignments):
+>> Chr9  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  291.7  10.2   3.7e-84         6       364 .] 171251381 171251742 .. 171251376 171251742 .. 193760084    0.99
+
+  Alignment:
+  score: 291.7 bits
+  AgSp1_CTD_trimmed         6 atgacTGcgaagacgacgtgtacggaacatTcaagaaagCcagatcaGcacTtccggaagTatcttctagtacaggagag 85       
+                               tgacTGcga ga+ga+gtgt +   ac+tTca gaaagC+agatc Gc+cTt+ gga gTatcttctagtac ggag  
+               Chr9 171251381 CTGACTGCGATGATGATGTGTTTTCCACCTTCATGAAAGCAAGATCTGCCCTTATGGATGTATCTTCTAGTACTGGAGTC 171251460
+                              6799**************************************************************************** PP
+
+  AgSp1_CTD_trimmed        86 cAaacaaTcagccatcTaatgcaagccaTcatttctGGagTcaacacatctgacgataacgtcGAtTacaAcgacTTcTT 165      
+                               A acaaT agcca cTaa  caag caTcat tctGGa+Tcaa++catctga ga+a+cgt+GAtTa aA++a TT+TT
+               Chr9 171251461 AATACAATTAGCCAACTAACTCAAGACATCATCTCTGGAATCAATCCATCTGAAGACAGCGTTGATTATAATAAATTTTT 171251540
+                              ******************************************************************************** PP
+
+  AgSp1_CTD_trimmed       166 cAacgaacTttCatccctgtTgtcccaagTgcgaactggatcatcagaaaatcCcgacaaacagtTcatttcagTtcTaa 245      
+                              cAa+ aacTttCat  ct +T tcccaagT+cg +c+gg  c+tc ga aa cC + +a aca  T  t tca+T  T+a
+               Chr9 171251541 CAATAAACTTTCATATCTAATTTCCCAAGTACGCTCGGGCACTTCTGATAACCCTAGTACACAACTGTTATCAATCTTGA 171251620
+                              ******************************************************************************** PP
+
+  AgSp1_CTD_trimmed       246 TggAagcttTgatcGCtgcacTgGAagCacTgAAttCcGCcaaaaTcaccggaTTca...acgacgtttctgTtgctaac 322      
+                              TggAag+ttT++t GC+ ca TgGAagC+cTgAA +CcGC aa+aTca+cggaTTc    acgac ttt+tgT  cta+c
+               Chr9 171251621 TGGAAGGTTTAGTGGCCTCATTGGAAGCTCTGAACGCCGCGAAGATCAGCGGATTCCgagACGACTTTTATGTACCTAGC 171251700
+                              *********************************************************999999***************** PP
+
+  AgSp1_CTD_trimmed       323 GAtaTgcCagTgTAtgCgtCaTtctTaaatgAaatacTttat 364      
+                              GAt T+cCagTgTAtgC tC Ttc+T +++gA+atacTttat
+               Chr9 171251701 GATGTACCAGTGTATGCATCGTTCCTTTCCGAGATACTTTAT 171251742
+                              ***************************************986 PP
+
+>> Chr5  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   24.4   2.1    0.0059       160       323 .. 207369682 207369528 .. 207369702 207369510 .. 212272694    0.89
+
+  Alignment:
+  score: 24.4 bits
+  AgSp1_CTD_trimmed       160 cTTcTTcAacgaacTttCatccctgtTgtcccaagTgcgaactggatcatcagaaaatcCcgacaaacagtTcatttcag 239      
+                              cTTcTT Aa++  cT+tC  c  t t gtc  aa T cga c     c+tc     at   ++  a++ g+   tt++ag
+               Chr5 207369682 CTTCTTGAATCTCCTCTCTCCGATTTCGTCAGAAATTCGAGCCAATACTTCTCTTGATGGAACGCAGGCGACTGTTGAAG 207369603
+                              7999999999999**************************************95555555556666777777788999*** PP
+
+  AgSp1_CTD_trimmed       240 TtcTaaTggAagcttTgatcGCtgcacTgGAagCacTgAAttCcGCcaaaaTcaccggaTTcaacgacgtttctgTtgct 319      
+                               t Ta TggAagcttT++  GCt   cTg Aag + T+AAt+  GC  a+aT accg         a gt  +tgTt ct
+               Chr5 207369602 CTTTACTGGAAGCTTTAGCTGCTCTCCTGCAAGTTATCAATGGAGCACAGATAACCG---------ATGTCAATGTTTCT 207369532
+                              *****************************************************9875.........67777777877777 PP
+
+  AgSp1_CTD_trimmed       320 aacG 323      
+                              a+cG
+               Chr5 207369531 AGCG 207369528
+                              7765 PP
+
+>> Chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   19.8   2.8      0.15       117       200 .. 190211259 190211183 .. 190211275 190211163 .. 217459091    0.95
+
+  Alignment:
+  score: 19.8 bits
+  AgSp1_CTD_trimmed       117 tttctGGagTcaacacatctgacgataacgtcGAtTacaAcgacTTcTTcAacgaacTttCatccctgtTgtcccaagTg 196      
+                              t+tc GG +T aa +c t t + gataacg +GAtTacaA       TTcAa++aac + Ca  c tgtTgtc ca gT 
+               Chr3 190211259 TGTCGGGTATAAAAGCTTATAGAGATAACGCTGATTACAA-------TTCAATCAACCGCCAATCATGTTGTCTCAGGTA 190211187
+                              57899***********************************.......69******************************9 PP
+
+  AgSp1_CTD_trimmed       197 cgaa 200      
+                               ga+
+               Chr3 190211186 AGAT 190211183
+                              9876 PP
+
+>> Chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   17.3   4.8      0.82        44       275 .. 133683171 133683393 .. 133683151 133683413 .. 217459091    0.85
+
+  Alignment:
+  score: 17.3 bits
+  AgSp1_CTD_trimmed        44 gCcagatcaGcacTtccggaagTatcttctagtacaggagagcAaacaaTcagccatcTaatgcaagccaTcatttctGG 123      
+                              gC ag tcaGcac   +g aa T+ cttc    +cag a   cAaa+aaT+   ca++Ta   +a  cc T   +tctG 
+               Chr3 133683171 GCTAGTTCAGCAC---AGCAACTCACTTCATTAGCAGCATCTCAAAGAATATCTCAGTTATCCAATTCCCTAGCATCTGC 133683247
+                              7888888888875...8889999999999999999999999**************************************9 PP
+
+  AgSp1_CTD_trimmed       124 agTcaacacatctgacgataacgtcGAtTacaAcgacTTcTTcAacgaacTttCatccctgtTgtcccaagTgcgaactg 203      
+                              agT       tc  a+g+  +cgt+ A+Tac   g cTT    A cgaacT+t at  c   Tg   caagT  ga+ +g
+               Chr3 133683248 AGT------TTCAAATGGACGCGTTAACTACGCAGCCTT----ATCGAACTCT-ATTGCCAGTGCTGCAAGTCAGATTGG 133683316
+                              996......567777777777777777777766666655....779*****99.6777777899999********99988 PP
+
+  AgSp1_CTD_trimmed       204 gatc..atca.gaaaatcCcga..caaacagtTcatttcagTtcTaaTggAagcttTgatcGCtgcacTgGAagCac 275      
+                               a+   atc  ga  +tcC +a  ++aa+   T att++a+ tcT +T gAa c tT++  GCt  a TgGAa C+ 
+               Chr3 133683317 AAGTggATCTgGATTGTCCAAAacTGAAGTTCTAATTGAAACTCTCTTAGAAACCTTAGCTGCTTTATTGGAATCTA 133683393
+                              776633555589999999987611566666677899************************************98875 PP
+
+>> Chr2  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.7   4.1         5       180       280 ..  31273432  31273334 ..  31273441  31273330 .. 233010753    0.79
+
+  Alignment:
+  score: 14.7 bits
+  AgSp1_CTD_trimmed      180 ccctgtTgtcccaagTgcgaactggatcatcagaaaatcCcgacaaacagtTcatttcagTt..cTaaTggAagcttTgatc 259     
+                             c ctg T tc+ a gT cgaa    a   tca aaa       +aa++ g T  tt+ca+Tt   T +T+gAag+ttTg+  
+               Chr2 31273432 CACTGATCTCTAATGTACGAAGAAAA--GTCAAAAA------GTAAGGGGATTTTTGCAATTtcTTTTTCGAAGGTTTGGCA 31273359
+                             78999999999999999999865555..56665554......468889999999999988652268999************* PP
+
+  AgSp1_CTD_trimmed      260 GCtgcacTgG....AagCacTgAAt 280     
+                             GC gc cT G     agCacTgAAt
+               Chr2 31273358 GCAGCGCTAGtataCAGCACTGAAT 31273334
+                             ********99433325888888877 PP
+
+>> Chr6  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.7   2.8         5       159       265 ..  46984010  46984120 ..  46983998  46984121 .. 202090426    0.87
+
+  Alignment:
+  score: 14.7 bits
+  AgSp1_CTD_trimmed      159 acTTcTTcAacgaacTttCatccctgtTg....tcccaagTgcgaactggatcatcagaaaatcCcgacaaacagtTcattt 236     
+                              cTTcTTcAac aacT+ C t c   +T     t + a gTg g + +g at   ca a  a c  +  +a+ a tT  t +
+               Chr6 46984010 TCTTCTTCAACAAACTCCCTTACAATCTCatacTTTTAGGTGGGTTGAGAATTGGCATATCAGCTGAGTGAGTAATTGGTGG 46984091
+                             58999***********999877665555411113356899999*************************************** PP
+
+  AgSp1_CTD_trimmed      237 cagTtcTaaTggAagcttTgatcGCtgca 265     
+                             +a+  cT aTggAa ++tTg+t GCtgca
+               Chr6 46984092 AAAGGCTCATGGAATGCTTGGTTGCTGCA 46984120
+                             **************************995 PP
+
+>> Chr6  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.7   2.8         5       159       265 ..  46618790  46618680 ..  46618802  46618679 .. 202090426    0.87
+
+  Alignment:
+  score: 14.7 bits
+  AgSp1_CTD_trimmed      159 acTTcTTcAacgaacTttCatccctgtTg....tcccaagTgcgaactggatcatcagaaaatcCcgacaaacagtTcattt 236     
+                              cTTcTTcAac aacT+ C t c   +T     t + a gTg g + +g at   ca a  a c  +  +a+ a tT  t +
+               Chr6 46618790 TCTTCTTCAACAAACTCCCTTACAATCTCatacTTTTAGGTGGGTTGAGAATTGGCATATCAGCTGAGTGAGTAATTGGTGG 46618709
+                             58999***********999877665555411113356899999*************************************** PP
+
+  AgSp1_CTD_trimmed      237 cagTtcTaaTggAagcttTgatcGCtgca 265     
+                             +a+  cT aTggAa ++tTg+t GCtgca
+               Chr6 46618708 AAAGGCTCATGGAATGCTTGGTTGCTGCA 46618680
+                             **************************995 PP
+
+>> Chr7  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.2   0.8         7       195       265 ..  97616917  97616847 ..  97616933  97616827 .. 201494964    0.89
+
+  Alignment:
+  score: 14.2 bits
+  AgSp1_CTD_trimmed      195 TgcgaactggatcatcagaaaatcCcgacaaacagtTcatttcagTtcTaaTggAagcttTgatcGCtgca 265     
+                             Tgcgaact  a catc  aaaa cC+  +   +a tTcatt+ a  tcT  T gAagc tTgat GC+ c 
+               Chr7 97616917 TGCGAACTCAAACATCGAAAAACCCTCTTCTTGATTTCATTGTACCTCTTGTAGAAGCGTTGATGGCGTCC 97616847
+                             88999**************************************************************9874 PP
+
+>> Chr2  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.1   4.1       7.9       180       280 ..  30990739  30990642 ..  30990748  30990638 .. 233010753    0.71
+
+  Alignment:
+  score: 14.1 bits
+  AgSp1_CTD_trimmed      180 ccctgtTgtcccaagTgcgaactggatcatcagaaaatcCcgacaaacagtTcatttcag.Tt.cTaaTggAagcttTgatc 259     
+                             c ctg T tc+ a gT cgaa    a   tca aaa       +a a+ g T  tt+ca+ Tt  T +T+gAag+ttTg+  
+               Chr2 30990739 CACTGATCTCTAATGTACGAAGAAAA--GTCAAAAAG------TA-AGGGATTTTTGCAAtTTcTTTTTCGAAGGTTTGGCA 30990667
+                             77899999999999999998765554..466655543......34.444555555555551441567899************ PP
+
+  AgSp1_CTD_trimmed      260 GCtgcacTgG....AagCacTgAAt 280     
+                             GC gc cT G     agCacTgAAt
+               Chr2 30990666 GCAGCGCTAGtataCAGCACTGAAT 30990642
+                             ********99433325888888877 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (364 nodes)
+Target sequences:                         13  (5258196040 residues searched)
+Residues passing SSV filter:       309196585  (0.0588); expected (0.02)
+Residues passing bias filter:      145207978  (0.0276); expected (0.02)
+Residues passing Vit filter:        10407585  (0.00198); expected (0.003)
+Residues passing Fwd filter:           78948  (1.5e-05); expected (3e-05)
+Total number of hits:                      9  (2.49e-07)
+# CPU time: 492.02u 12.63s 00:08:24.65 Elapsed: 00:00:15.53
+# Mc/sec: 123214.15
+//
+[ok]

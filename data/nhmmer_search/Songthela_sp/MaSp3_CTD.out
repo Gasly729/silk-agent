@@ -1,0 +1,78 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/MaSp3_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Songthela_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Songthela_sp/MaSp3_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       MaSp3_CTD_trimmed  [M=291]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+       0.67   18.9   0.5  chr10     42325058  42325114 
+        5.7   15.9   1.7  chr08     55798538  55798428 
+          8   15.4   0.8  chr33     29106286  29106248 
+
+
+Annotation for each hit  (and alignments):
+>> chr10  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   18.9   0.5      0.67         9        75 ..  42325058  42325114 ..  42325048  42325134 ..  86004838    0.85
+
+  Alignment:
+  score: 18.9 bits
+  MaSp3_CTD_trimmed        9 agcttcttctgctgcttcccGtatgtcatctccctcttcccagtcaaGagtctcgtctGctgtctct 75      
+                             agcttc tctgctgc t +cG a  tcatc  c  c          aGagt+tcgtctGctg++t t
+              chr10 42325058 AGCTTCGTCTGCTGCATGTCGCAGATCATCAGCAGC----------AGAGTTTCGTCTGCTGCATGT 42325114
+                             68***************************9988876..........8***************98754 PP
+
+>> chr08  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.9   1.7       5.7        64       162 ..  55798538  55798428 ..  55798543  55798424 ..  88395367    0.75
+
+  Alignment:
+  score: 15.9 bits
+  MaSp3_CTD_trimmed       64 tctGctgtctctgtct.tctcagataatggtctaggatatcc.agagaccttttca...a.......gtgtttataacAgct 133     
+                              ctGctg+ctc +tct tctcagataatgg cta   +  cc  g gacct   ca   a       +tgttta aacA+ t
+              chr08 55798538 CCTGCTGCCTCCATCTtTCTCAGATAATGGGCTAAATAGCCCtTGTGACCTGGCCAtttAgcccattATGTTTAAAACAAGT 55798457
+                             589***********86269***********999865443333234444433322221111122222269************* PP
+
+  MaSp3_CTD_trimmed      134 ttgtctctgatataatatcatccAAtcct 162     
+                              t+ ctc ga  taa a  atccAA cct
+              chr08 55798456 GTTGCTCAGAGGTAAAACAATCCAACCCT 55798428
+                             *************************9997 PP
+
+>> chr33  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.4   0.8         8       160       198 ..  29106286  29106248 ..  29106292  29106228 ..  51635382    0.90
+
+  Alignment:
+  score: 15.4 bits
+  MaSp3_CTD_trimmed      160 cctgatctatctggatGtGAagtccttgttcAagcgtta 198     
+                             cc g+tct tc ggatGtGA  tcc  gttcAag  t a
+              chr33 29106286 CCAGGTCTGTCCGGATGTGACTTCCGGGTTCAAGTTTCA 29106248
+                             899******************************988765 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (291 nodes)
+Target sequences:                        264  (6312905074 residues searched)
+Residues passing SSV filter:       453839812  (0.0719); expected (0.02)
+Residues passing bias filter:      223508622  (0.0354); expected (0.02)
+Residues passing Vit filter:        20067436  (0.00318); expected (0.003)
+Residues passing Fwd filter:         1097395  (0.000174); expected (3e-05)
+Total number of hits:                      3  (3.28e-08)
+# CPU time: 576.92u 16.04s 00:09:52.95 Elapsed: 00:00:19.61
+# Mc/sec: 93636.04
+//
+[ok]

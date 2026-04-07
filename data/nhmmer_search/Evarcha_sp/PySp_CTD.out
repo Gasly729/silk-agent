@@ -1,0 +1,477 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/PySp_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Evarcha_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Evarcha_sp/PySp_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       PySp_CTD_trimmed  [M=301]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+      1e-60  216.5   9.2  chr04     44021548  44021252 
+      7e-55  197.2  13.3  chr04     44413174  44413470 
+    2.3e-12   57.5   7.9  chr12    116803273 116803563 
+    1.8e-09   48.0   7.5  chr12    116083580 116083310 
+    5.6e-09   46.4   4.2  chr12    113476773 113476921 
+    5.6e-09   46.4   4.2  chr12    113703978 113704126 
+    5.6e-09   46.4   4.2  chr12    114197944 114198092 
+    7.4e-09   46.0   6.0  chr12    113994960 113995108 
+    4.1e-08   43.6   6.9  chr05    233758040 233757778 
+    4.5e-08   43.5   5.9  chr03     56250446  56250298 
+    4.8e-08   43.4   6.0  chr12    115223062 115223210 
+    5.1e-08   43.3   5.7  chr12    112766848 112766692 
+    4.1e-07   40.3   6.4  chr12    111082941 111082703 
+    5.2e-07   40.0   6.1  chr12    113106715 113106567 
+    0.00032   30.8   9.3  chr12    112615560 112615702 
+    0.00032   30.8   9.3  chr12    110795172 110795030 
+     0.0034   27.4   2.2  chr04    534286748 534286830 
+     0.0056   26.7   5.7  chr08    428299398 428299557 
+  ------ inclusion threshold ------
+      0.025   24.6   6.4  chr11    380557800 380557958 
+        0.7   19.8   1.3  chr01    194451827 194451889 
+        0.7   19.8   1.3  chr01    477118985 477118923 
+
+
+Annotation for each hit  (and alignments):
+>> chr04  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  216.5   9.2     1e-60         7       300 ..  44021548  44021252 ..  44021554  44021251 .. 563094024    0.97
+
+  Alignment:
+  score: 216.5 bits
+  PySp_CTD_trimmed        7 ggccacttCtaa...tgCtcagcagcTgatgTCaccagcaGCtaaacaaaGaATatCatcttTgtcaaattctcTttcttctg 86      
+                             gc  +ttC aa   + C+++  a cTgatgTCa+c+gc+GCt+++  aaG+ATatC tc +T+tcaa+  ctcTttcttctg
+             chr04 44021548 TGCTCTTTCCAAggcAACATCTAATCTGATGTCAGCTGCTGCTGCTTCAAGGATATCTTCACTATCAAGAGCTCTTTCTTCTG 44021466
+                            5666667777776777999**************************************************************** PP
+
+  PySp_CTD_trimmed       87 ttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTtagaagtgcatCaggc 169     
+                            +t T tc gg gga   gttaattatgc+ cttTaTC  a +cttT+g +a+tgttgc agtca+aTt g agt+c+tCagg+
+             chr04 44021465 CTTTGTCGGGCGGA---GTTAATTATGCCTCTTTATCTCAAGCTTTAGGAAATGTTGCCAGTCAGATTGGCAGTACTTCAGGT 44021386
+                            **************...****************************************************************** PP
+
+  PySp_CTD_trimmed      170 tTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttccccttctggttcagg 252     
+                            tT+tC  a++c GAag t T +ttGAagc cTttTgGAaaca Tgg+tGC  T tTggaat  aTttc+ccttctg+ttc gg
+             chr04 44021385 TTATCCCAGTCCGAAGCTGTTATTGAAGCACTTTTGGAAACACTGGTTGCGATCTTGGAATTGATTTCTCCTTCTGCTTCTGG 44021303
+                            *********************************************************************************** PP
+
+  PySp_CTD_trimmed      253 ttccaatgctgctgctag...atTtgcacaatctgTtcttcaagcatTtgc 300     
+                              c+aatgc+gctgc ag   atTtgcaca+tc  T++ttcaag+ +T+gc
+             chr04 44021302 CACTAATGCAGCTGCAAGtgcATTTGCACAGTCATTAGTTCAAGTTATGGC 44021252
+                            ************************************************997 PP
+
+>> chr04  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  197.2  13.3     7e-55         7       300 ..  44413174  44413470 ..  44413168  44413471 .. 563094024    0.97
+
+  Alignment:
+  score: 197.2 bits
+  PySp_CTD_trimmed        7 ggccacttCtaa...tgCtcagcagcTgatgTCaccagcaGCtaaacaaaGaATatCatcttTgtcaaattctcTttcttctg 86      
+                            +gc    tC aa   + C+++ cagcT atgTCa c gc+GCt++    aG+AT tCat  tT+tc a+ tct T+tcttctg
+             chr04 44413174 AGCTCTCTCCAAgacATCATCTCAGCTTATGTCAACTGCTGCTGCTTCTAGGATTTCATTGTTATCCAGATCTTTGTCTTCTG 44413256
+                            5566666666667788******************************************************************* PP
+
+  PySp_CTD_trimmed       87 ttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTtagaagtgcatCaggc 169     
+                            +t T tc ggtgga    ttaatta+gct c+tTaTC  a +cttT+  ta+tgttgc a tca+aTt g +gt c+tCa++c
+             chr04 44413257 CTTTGTCGGGTGGA---ATTAATTACGCTTCCTTATCTCAAGCTTTGAGTAATGTTGCGAATCAGATTGGCGGTTCTTCAAAC 44413336
+                            **************...****************************************************************** PP
+
+  PySp_CTD_trimmed      170 tTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttccccttctggttcagg 252     
+                            tT+tC   ++c GAa tt+T +ttGAagctcTttTgGAaaca Tgg+tGC cTttTggaa  taTttc ccttc  ++tc gg
+             chr04 44413337 TTATCTCGGTCCGAAATTGTTATTGAAGCTCTTTTGGAAACACTGGTTGCACTTTTGGAACTTATTTCTCCTTCCCCATCTGG 44413419
+                            *********************************************************************************** PP
+
+  PySp_CTD_trimmed      253 ttccaatgctgctgctag...atTtgcacaatctgTtcttcaagcatTtgc 300     
+                            t c aatg +gctgc ag   a+T+gcaca+tc  T++ttcaag+ +T+gc
+             chr04 44413420 TACTAATGTAGCTGCAAGccaAATGGCACAGTCGTTAGTTCAAGTCATGGC 44413470
+                            ***********************************************9997 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   57.5   7.9   2.3e-12        15       299 .. 116803273 116803563 .. 116803262 116803565 .. 374465288    0.77
+
+  Alignment:
+  score: 57.5 bits
+  PySp_CTD_trimmed        15 Ctaa......tgCtcagcagcTgatgTCaccagcaGCtaaacaaaGaATatCatcttTgtcaaattctcTttcttctgttg 89       
+                             Ctaa      ++C+++   gcTg  gTC  c+ caGC++ a a  G  T tCa+ t      a+ t       + ct ttg
+             chr12 116803273 CTAActcggtATCCTCCAGGCTGTCGTCTTCTTCAGCAGTAAATCGTGTTTCAGAT----GCAGCT-----CAAACTATTG 116803344
+                             44444444558999999******************************999999987....444444.....4579999*** PP
+
+  PySp_CTD_trimmed        90 TttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgcatCag 167      
+                             Tttc+  tgg  +agt aa+t t  t c++TaTCaaat+  +Tt cta++ tt ca  t    Tt     aagt++  C g
+             chr12 116803345 TTTCAAATGGCGGAGTAAACTCTAATTCCCTATCAAATGTAATTTCTAACATTTCAGCTTCTGTTtctGCAAGTAACCCTG 116803425
+                             *************************************************999876666655555434356778999999** PP
+
+  PySp_CTD_trimmed       168 gctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttccccttctggt. 247      
+                              c T tC+  a+ +GAagtt T+gt+ Aa ctcT tTgGAa    Tg ctGCt T+ T +a   t T      ttctg+t 
+             chr12 116803426 ACCTTTCAGGATGCGAAGTTATGGTCCAAACTCTCTTGGAAGTTGTGTCTGCTTTGGTTCACATTTTGA---GTTCTGCTc 116803503
+                             ********************************************************9999998887743...333333320 PP
+
+  PySp_CTD_trimmed       248 .....tcaggttccaatgctgctgctag...atTtgcacaatctgTtcttcaagcatTtg 299      
+                                      +t cca+tg++g  gct +   a  tgc+ a +c gTt+ t   gc +T+g
+             chr12 116803504 aaatcAATTCTCCCAGTGGAGACGCTTAtggAGCTGCTAATGCAGTTGCTACGGCTATGG 116803563
+                             000002223444555555555555554444455555555555555555555555555554 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   48.0   7.5   1.8e-09        28       298 .. 116083580 116083310 .. 116083601 116083307 .. 374465288    0.75
+
+  Alignment:
+  score: 48.0 bits
+  PySp_CTD_trimmed        28 gcTgatgTCaccagcaGCtaaacaaaGaATatCatcttTgtcaaattctcTttcttctgttgTttctggtggacaagttaa 108      
+                             gcTg  gTC  c+ caGC++         TatCa  t T tcaaat c   +  + ct ttgTttc+ gtgg  + gt aa
+             chr12 116083580 GCTGTCGTCTTCTTCAGCAG---------TATCACGTGTTTCAAATGCAGCGCAAGCTATTGTTTCAAGTGGCGGGGTAAA 116083509
+                             66666677777777777765.........455566666677888889999999999************************* PP
+
+  PySp_CTD_trimmed       109 ttatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgcatCaggctTgtCgaaaactGAagt 186      
+                             +  t  t ct+T+TCaaat  t+Tt cta++ tt ca  t    Tt     aagt++  C ggc T tC+  a+  GAagt
+             chr12 116083508 CCCTAATTCTCTGTCAAATATTATTTCTAACATTTCAGCTTCTGTTtctGCAAGTAACCCTGGCCTTTCAGGATGCGAAGT 116083428
+                             ******************************99987666665555543445677899999********************** PP
+
+  PySp_CTD_trimmed       187 ttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttccccttctggttcag......gttccaatgc 261      
+                             t T+gt  Aa ctcT tTgGAa   +T  ctGCt T+ T +a   t T    + ttctg+t  a       +t c aa+g+
+             chr12 116083427 TATGGTCCAAACTCTCTTGGAAGTTATTTCTGCTTTGGTTCACATTTT---GAGTTCTGCTCAAAtctatcCTCCTAACGG 116083350
+                             ***************************************999998877...444444444221111111112334455555 PP
+
+  PySp_CTD_trimmed       262 tgctgctag...atTtgcacaatctgTtcttcaagcatTt 298      
+                             +   gct +   a   gc+ a tc gTt+ t   gc +T+
+             chr12 116083349 AAACGCTTAtgcAACAGCTAATTCAGTTGCTACGGCTATG 116083310
+                             4444444444445555555555555555555555555555 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   46.4   4.2   5.6e-09        86       234 .. 113476773 113476921 .. 113476756 113476943 .. 374465288    0.92
+
+  Alignment:
+  score: 46.4 bits
+  PySp_CTD_trimmed        86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgca 163      
+                             g+t T +ctgg+gga   gt aatt  g tgc++T TC aat+ct+Tt ctag+ tt ca  t   aT    ++aag ++ 
+             chr12 113476773 GCTTTCGCTGGAGGA---GTAAATTCGGATGCCCTTTCGAATGCTATTTCTAGCATTACAGCTTCTATCgctCAAAGCAAC 113476850
+                             788999999999999...*********************************************99999655589999**** PP
+
+  PySp_CTD_trimmed       164 tCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaT 234      
+                              C gg+ T tC   a+ tGAagtt T+gt  Aa c cT  TgGAa    T  ctGCt T+ T +a     T
+             chr12 113476851 CCTGGTCTTTCTGGATGTGAAGTTATGGTACAATCCCTCATGGAAGTTGTTTCTGCTTTGGTTCACATATT 113476921
+                             *************************************************************9999887666 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   46.4   4.2   5.6e-09        86       234 .. 113703978 113704126 .. 113703961 113704148 .. 374465288    0.92
+
+  Alignment:
+  score: 46.4 bits
+  PySp_CTD_trimmed        86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgca 163      
+                             g+t T +ctgg+gga   gt aatt  g tgc++T TC aat+ct+Tt ctag+ tt ca  t   aT    ++aag ++ 
+             chr12 113703978 GCTTTCGCTGGAGGA---GTAAATTCGGATGCCCTTTCGAATGCTATTTCTAGCATTACAGCTTCTATCgctCAAAGCAAC 113704055
+                             788999999999999...*********************************************99999655589999**** PP
+
+  PySp_CTD_trimmed       164 tCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaT 234      
+                              C gg+ T tC   a+ tGAagtt T+gt  Aa c cT  TgGAa    T  ctGCt T+ T +a     T
+             chr12 113704056 CCTGGTCTTTCTGGATGTGAAGTTATGGTACAATCCCTCATGGAAGTTGTTTCTGCTTTGGTTCACATATT 113704126
+                             *************************************************************9999887666 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   46.4   4.2   5.6e-09        86       234 .. 114197944 114198092 .. 114197927 114198114 .. 374465288    0.92
+
+  Alignment:
+  score: 46.4 bits
+  PySp_CTD_trimmed        86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgca 163      
+                             g+t T +ctgg+gga   gt aatt  g tgc++T TC aat+ct+Tt ctag+ tt ca  t   aT    ++aag ++ 
+             chr12 114197944 GCTTTCGCTGGAGGA---GTAAATTCGGATGCCCTTTCGAATGCTATTTCTAGCATTACAGCTTCTATCgctCAAAGCAAC 114198021
+                             788999999999999...*********************************************99999655589999**** PP
+
+  PySp_CTD_trimmed       164 tCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaT 234      
+                              C gg+ T tC   a+ tGAagtt T+gt  Aa c cT  TgGAa    T  ctGCt T+ T +a     T
+             chr12 114198022 CCTGGTCTTTCTGGATGTGAAGTTATGGTACAATCCCTCATGGAAGTTGTTTCTGCTTTGGTTCACATATT 114198092
+                             *************************************************************9999887666 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   46.0   6.0   7.4e-09        86       234 .. 113994960 113995108 .. 113994940 113995135 .. 374465288    0.90
+
+  Alignment:
+  score: 46.0 bits
+  PySp_CTD_trimmed        86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgca 163      
+                             gtt T +ctgg+gga   gt aatt  g tgc++T TC aat+ct+Tt ctag+ tt ca  t   aT    ++aag ++ 
+             chr12 113994960 GTTTTCGCTGGAGGA---GTAAATTCGGATGCCCTTTCGAATGCTATTTCTAGCATTTCAGCTTCTATCgctCAAAGCAAC 113995037
+                             677888888888888...************************************99999999988888655589999**** PP
+
+  PySp_CTD_trimmed       164 tCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaT 234      
+                              C gg+ T tC   a+ tGAagtt T+gt  Aa c cT tTgGAa    T  ctGCt T+ T +a     T
+             chr12 113995038 CCTGGTCTTTCTGGATGTGAAGTTATGGTACAATCCCTCTTGGAAGTTGTTTCTGCTTTGGTTCACATATT 113995108
+                             *************************************************************9999887766 PP
+
+>> chr05  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   43.6   6.9   4.1e-08        27       298 .. 233758040 233757778 .. 233758062 233757767 .. 542958906    0.75
+
+  Alignment:
+  score: 43.6 bits
+  PySp_CTD_trimmed        27 agcTgatgTCaccagcaGCtaaacaaaGaATatCatcttTgtcaaattctcTttcttctgttgTttctggtggacaagtta 107      
+                              +cTg  gTC  c+ caGC++         TatCa  t T tcaaat c   +  + ct ttgTttc+ gtgg  + gt a
+             chr05 233758040 GACTGTCGTCTTCTTCAGCAG---------TATCACGTGTTTCAAATGCAGCGCAAGCTATTGTTTCAAGTGGCGGGGTAA 233757969
+                             567777777777777777765.........555666666677888889999999999************************ PP
+
+  PySp_CTD_trimmed       108 attatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTtagaagtgcatCaggctTgtCgaaaactGAagttt 188      
+                             a+  t  t c++T+TCaaat  t+Tt c+  t +tg    t        aagt++  C ggc T tC+  a+  GAagtt 
+             chr05 233757968 ACCCTAATTCCCTGTCAAATATTATTTCAGCTTCTGTTTCTGC------AAGTAACCCTGGCCTTTCAGGATGCGAAGTTA 233757894
+                             *****************************99999999888765......56788999************************ PP
+
+  PySp_CTD_trimmed       189 TagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttccccttctggttcag......gttccaatgctg 263      
+                             T+gt  Aa ctcT tTgGAa    T  ctGCt T+ T +a   t T    + ttctg+t  a       +t c+aa+g++ 
+             chr05 233757893 TGGTCCAAACTCTCTTGGAACTTGTTTCTGCTTTGGTTCACATTTT---GAGTTCTGCTCAAAtctatcCTCCTAACGGAA 233757816
+                             *************************************999988777...44444444421111111111233444444444 PP
+
+  PySp_CTD_trimmed       264 ctgctag...atTtgcacaatctgTtcttcaagcatTt 298      
+                               gct +   a   gc+ a tc gTt+ t   gc +T+
+             chr05 233757815 ACGCTTAtgcAACAGCTAATTCAGTTGCTACGGCTATG 233757778
+                             44444444444444555555555555555544444444 PP
+
+>> chr03  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   43.5   5.9   4.5e-08        86       234 ..  56250446  56250298 ..  56250464  56250277 .. 627780826    0.87
+
+  Alignment:
+  score: 43.5 bits
+  PySp_CTD_trimmed       86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt........agaagt 160     
+                            g+t Tt+ctggtgga   gt aatt  g tgc++T TC aat+ct+Tt cta++     a gtca+ Tt        ++aag 
+             chr03 56250446 GCTTTTGCTGGTGGA---GTAAATTCGGATGCCCTTTCGAATGCTATTTCTAAC-----ATGTCAGCTTctatcgctCAAAGC 56250372
+                            78999**********...********************************9986.....567777777533333555789999 PP
+
+  PySp_CTD_trimmed      161 gcatCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaT 234     
+                            ++  C gg  T tC   a+ tGAagtt T++t  Aag  cT tTgGAaa   T  ct Ct T+ T +a     T
+             chr03 56250371 AACCCTGGACTTTCTGGATGTGAAGTTATGATACAAGTCCTCTTGGAAATTGTTTCTTCTTTGATTCACATATT 56250298
+                            9999*********************************************9999999999998888888776555 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   43.4   6.0   4.8e-08        86       234 .. 115223062 115223210 .. 115223044 115223232 .. 374465288    0.87
+
+  Alignment:
+  score: 43.4 bits
+  PySp_CTD_trimmed        86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt........agaa 158      
+                             g+t Tt+ctggtgga   gt aatt  g tgc++T TC aat+ct+Tt cta++     a gtca+ Tt        ++aa
+             chr12 115223062 GCTTTTGCTGGTGGA---GTAAATTCGGATGCCCTTTCGAATGCTATTTCTAAC-----ATGTCAGCTTctatcgctCAAA 115223134
+                             78999**********...********************************9986.....5677777775333335557899 PP
+
+  PySp_CTD_trimmed       159 gtgcatCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaT 234      
+                             g ++  C gg  T tC   a+ tGAagtt T++t  Aag  cT tTgGAaa   T  ct Ct T+ T +a     T
+             chr12 115223135 GCAACCCTGGACTTTCTGGATGTGAAGTTATGATACAAGTCCTCTTGGAAATTGTTTCTTCTTTGATTCACATATT 115223210
+                             999999*********************************************9999999999888888888766555 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   43.3   5.7   5.1e-08        86       245 .. 112766848 112766692 .. 112766866 112766668 .. 374465288    0.87
+
+  Alignment:
+  score: 43.3 bits
+  PySp_CTD_trimmed        86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt........agaa 158      
+                             g+t T +ctggtgga   gt aatt  g t ct+T TC aat+ct+Tt cta++       gtca+ Tt        ++aa
+             chr12 112766848 GCTTTCGCTGGTGGA---GTAAATTCGGATACTCTTTCGAATGCTATTTCTAACA-----TGTCAGCTTctatcgctCAAA 112766776
+                             7899999*******9...********************************99865.....567777665333335557899 PP
+
+  PySp_CTD_trimmed       159 gtgcatCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttccc 239      
+                             g +++ C gg  T tC   a+ tGAagtt   gt  Aag   T+tTgGAaa  +T  ctGCt T+ T +a     T    +
+             chr12 112766775 GCAATCCTGGACTTTCTGGATGTGAAGTTACGGTACAAGTCATGTTGGAAATTATTTCTGCTTTGGTTCACATATT---GA 112766698
+                             9******************************************************************999988777...44 PP
+
+  PySp_CTD_trimmed       240 cttctg 245      
+                               tctg
+             chr12 112766697 GCTCTG 112766692
+                             444444 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   40.3   6.4   4.1e-07        68       297 .. 111082941 111082703 .. 111082954 111082695 .. 374465288    0.72
+
+  Alignment:
+  score: 40.3 bits
+  PySp_CTD_trimmed        68 tcaaattctcTttcttctgttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagt 148      
+                             tcaaat c   +  + ct ttgTttc+ gtgg  +agt aa+  +  t c++T+TCaaat  t+Tt cta + tt ca   
+             chr12 111082941 TCAAATGCAGCGCAAGCTATTGTTTCAAGTGGCGGAGTAAACCCCAATTCCCTGTCAAATATTATTTCTAACATTTCAGCA 111082861
+                             5666666666666788999****************************************************9988666532 PP
+
+  PySp_CTD_trimmed       149 caaaTt...agaagtgcatCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTg 226      
+                                 Tt     aagt +  C gg+ T tC+   +  GAa tt T+gt  Aa ctcT tTgGAa    T  ctGCt T+ T 
+             chr12 111082860 TCTGTTtctGCAAGTAACCCTGGTCTTTCAGGTTGCGAAATTATGGTACAAACTCTCTTGGAAGTTGTTTCTGCTTTGGTT 111082780
+                             222222233567789999999***********************************************************9 PP
+
+  PySp_CTD_trimmed       227 gaatctaTtt...............ccccttctggttcaggttccaatgctgctgctagatTtgcacaatctgTtcttcaa 292      
+                             +a   t T                  +cct ct g + a    c+ atgc+ c+g         c+ a tc gTt+ t   
+             chr12 111082779 CACATTTTGAgttctgctcaaatctATCCTCCTAGCGGAAACGCTTATGCAACAG---------CTAATTCAGTTGCTACG 111082708
+                             9998877733222111111111111333333444444444444444444444444.........44444444444444444 PP
+
+  PySp_CTD_trimmed       293 gcatT 297      
+                             gc +T
+             chr12 111082707 GCTAT 111082703
+                             44444 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   40.0   6.1   5.2e-07        86       234 .. 113106715 113106567 .. 113106733 113106546 .. 374465288    0.87
+
+  Alignment:
+  score: 40.0 bits
+  PySp_CTD_trimmed        86 gttgTttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt........agaa 158      
+                             g+t Tt+ctggtgga   gt aatt  g +gc++T TC aat+ t+Tt cta++     a gtca+ Tt        ++aa
+             chr12 113106715 GCTTTTGCTGGTGGA---GTAAATTCGGAAGCCCTTTCGAATGTTATTTCTAAC-----ATGTCAGCTTctatcgctCAAA 113106643
+                             78999**********...********************************9986.....5677777775333335557899 PP
+
+  PySp_CTD_trimmed       159 gtgcatCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaT 234      
+                             g ++  C gg  T tC   a+ tGAagtt T+ t  Aag  cT tTgGAaa   T  ct Ct T+ T +a     T
+             chr12 113106642 GCAACCCTGGACTTTCTGGATGTGAAGTTATGATACAAGTCCTCTTGGAAATTGTTTCTTCTTTGATTCACATATT 113106567
+                             999999**********************************************999999999998888888766555 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   30.8   9.3   0.00032        91       230 .. 112615560 112615702 .. 112615540 112615723 .. 374465288    0.87
+
+  Alignment:
+  score: 30.8 bits
+  PySp_CTD_trimmed        91 ttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgcatCagg 168      
+                             ttc+g tgg  +agt+aatt  g t c++T TC aat+ t+Tt cta++ tt c   t   aTt   ++aag ++  C gg
+             chr12 112615560 TTCAGCTGGTGGAGTAAATTCGGATTCCCTTTCGAATGTTATTTCTAACATTTCTGCTTCTATTgctCAAAGCAACCCTGG 112615640
+                             4677788888888******************************************9999999976668999********** PP
+
+  PySp_CTD_trimmed       169 ctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaat 230      
+                             + T tC   a+ tGAagtt T+gt  Aa c cT tTgGAa    T  ct Ct T+ T +a  
+             chr12 112615641 TCTTTCTGGATGTGAAGTTATGGTACAATCCCTCTTGGAAGTTGTTTCTTCTTTGGTTCACA 112615702
+                             ***************************************98777776666666666666555 PP
+
+>> chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   30.8   9.3   0.00032        91       230 .. 110795172 110795030 .. 110795192 110795009 .. 374465288    0.87
+
+  Alignment:
+  score: 30.8 bits
+  PySp_CTD_trimmed        91 ttctggtggacaagttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTt...agaagtgcatCagg 168      
+                             ttc+g tgg  +agt+aatt  g t c++T TC aat+ t+Tt cta++ tt c   t   aTt   ++aag ++  C gg
+             chr12 110795172 TTCAGCTGGTGGAGTAAATTCGGATTCCCTTTCGAATGTTATTTCTAACATTTCTGCTTCTATTgctCAAAGCAACCCTGG 110795092
+                             4677788888888******************************************9999999976668999********** PP
+
+  PySp_CTD_trimmed       169 ctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaat 230      
+                             + T tC   a+ tGAagtt T+gt  Aa c cT tTgGAa    T  ct Ct T+ T +a  
+             chr12 110795091 TCTTTCTGGATGTGAAGTTATGGTACAATCCCTCTTGGAAGTTGTTTCTTCTTTGGTTCACA 110795030
+                             ***************************************98777776666666666666555 PP
+
+>> chr04  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   27.4   2.2    0.0034       162       244 .. 534286748 534286830 .. 534286742 534286850 .. 563094024    0.89
+
+  Alignment:
+  score: 27.4 bits
+  PySp_CTD_trimmed       162 catCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttcccctt 242      
+                             ++tC gg tTgtC       GAag t+ + ttGAagc  T +TgGAa c  Tgg+tGC  T+ T +aa  t+T tc  ct 
+             chr04 534286748 ATTCTGGATTGTCTGCTCAAGAAGCTCAGCTTGAAGCATTACTGGAATCCGTGGTTGCAATGGTTCAAATTCTGTCTTCTG 534286828
+                             5799*********************************************************************77666665 PP
+
+  PySp_CTD_trimmed       243 ct 244      
+                             c 
+             chr04 534286829 CA 534286830
+                             44 PP
+
+>> chr08  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   26.7   5.7    0.0056       162       300 .. 428299398 428299557 .. 428299390 428299558 .. 480024937    0.72
+
+  Alignment:
+  score: 26.7 bits
+  PySp_CTD_trimmed       162 catCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttcccctt 242      
+                             ++tC+gg tTgtC      t Aag    a ttGAagctcTttTgGAa c +T g+ GC  T+ T +aa  t+Tttc+ ct 
+             chr08 428299398 ATTCCGGGTTGTCCCCTGATCAAGCCCAATTTGAAGCTCTTTTGGAATCTATTGTGGCAATGGTTCAAATTCTTTCTTCTA 428299478
+                             5677777778888777777778888888889******************************************77666553 PP
+
+  PySp_CTD_trimmed       243 ctggttca...................ggttccaatgctgctgctag......atTtgcacaatctgTtcttcaagcatTt 298      
+                              t    ca                   g+ttc+a + ctg  +c ag      a+T+gc+  +tct T++tt   gc tTt
+             chr08 428299479 GT----CAgatcggaagtgtgaatctgGCTTCTACCTCTGGGACAAGccaggcAATGGCTACGTCTTTAGTTGCTGCTTTT 428299555
+                             22....220001111111111111111456666666676666666666667889999999999999999999999999998 PP
+
+  PySp_CTD_trimmed       299 gc 300      
+                             g+
+             chr08 428299556 GG 428299557
+                             86 PP
+
+>> chr11  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   24.6   6.4     0.025       163       300 .. 380557800 380557958 .. 380557792 380557959 .. 380654824    0.68
+
+  Alignment:
+  score: 24.6 bits
+  PySp_CTD_trimmed       163 atCaggctTgtCgaaaactGAagtttTagttGAagctcTttTgGAaacatTggctGCtcTttTggaatctaTttccccttc 243      
+                             +tCagg tTgtC      + Aag +  a ttGAagctcTttTgGAa c +T g+ GC  T+ T +aa  t+Tttc+ ct  
+             chr11 380557800 TTCAGGGTTGTCCCCTCAACAAGCCCAATTTGAAGCTCTTTTGGAATCTATTGTGGCAATGGTTCAAATTCTTTCTTCTAG 380557880
+                             5677777777777766666677777777799*****************************************776665532 PP
+
+  PySp_CTD_trimmed       244 tggttca...................ggttccaatgctgctgctag......atTtgcacaatctgTtcttcaagcatTtg 299      
+                             t    ca                   g+ttc a t ctg   c ag      a+T+gc+  +tct T+ tt   gc tTtg
+             chr11 380557881 T----CAgatcggaagtgtgaatctgGCTTCTACTTCTGGGACAAGccaggcAATGGCTACGTCTTTATTTGCTGCTTTTG 380557957
+                             2....2200001111111111111114555666666666655555556667788888888888888888888888888877 PP
+
+  PySp_CTD_trimmed       300 c 300      
+                             +
+             chr11 380557958 G 380557958
+                             5 PP
+
+>> chr01  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   19.8   1.3       0.7       105       167 .. 194451827 194451889 .. 194451815 194451909 .. 917351560    0.92
+
+  Alignment:
+  score: 19.8 bits
+  PySp_CTD_trimmed       105 ttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTtagaagtgcatCag 167      
+                             tt at atg  gcttT TCaa+++c++T+gc+agt ++ c agt a+ T  gaagt ++tC+g
+             chr01 194451827 TTGATCATGTGGCTTTTTCAAGCGCCATGGCCAGTACATCTAGTGAGCTGTGAAGTAGTTCTG 194451889
+                             67788899999***********************************************99975 PP
+
+>> chr01  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   19.8   1.3       0.7       105       167 .. 477118985 477118923 .. 477118997 477118903 .. 917351560    0.92
+
+  Alignment:
+  score: 19.8 bits
+  PySp_CTD_trimmed       105 ttaattatgctgcttTaTCaaattcttTtgctagtgttgcaagtcaaaTtagaagtgcatCag 167      
+                             tt at atg  gcttT TCaa+++c++T+gc+agt ++ c agt a+ T  gaagt ++tC+g
+             chr01 477118985 TTGATCATGTGGCTTTTTCAAGCGCCATGGCCAGTACATCTAGTGAGCTGTGAAGTAGTTCTG 477118923
+                             67788899999***********************************************99975 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (301 nodes)
+Target sequences:                       2894  (14394976318 residues searched)
+Residues passing SSV filter:       870581968  (0.0605); expected (0.02)
+Residues passing bias filter:      427504288  (0.0297); expected (0.02)
+Residues passing Vit filter:        32809356  (0.00228); expected (0.003)
+Residues passing Fwd filter:          691748  (4.81e-05); expected (3e-05)
+Total number of hits:                     21  (2.55e-07)
+# CPU time: 1256.80u 33.87s 00:21:30.66 Elapsed: 00:00:43.36
+# Mc/sec: 99916.29
+//
+[ok]

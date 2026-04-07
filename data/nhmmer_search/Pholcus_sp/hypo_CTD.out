@@ -1,0 +1,52 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/hypo_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pholcus_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pholcus_sp/hypo_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       hypo_CTD_trimmed  [M=324]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+          5   14.7   8.5  chr09     50390781  50390662 
+
+
+Annotation for each hit  (and alignments):
+>> chr09  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.7   8.5         5       155       272 ..  50390781  50390662 ..  50390801  50390642 ..  52394434    0.71
+
+  Alignment:
+  score: 14.7 bits
+  hypo_CTD_trimmed      155 tttcatctggaaataaagaggcatcacctgcaactatt.........ttaatccagttcctcctttctgttattgttgctctc 228     
+                            tt catct+g       gaggc  cacc   aactatt         + aa    gtt  tc tttct t a  g tg +   
+             chr09 50390781 TTGCATCTCGT-----TGAGGCTCCACC---AACTATTgattatgaaCAAAGTTTGTTTTTCTTTTCTATCACAGGTGTC--- 50390710
+                            56666666664.....478888888886...666666522222112123444555888999*********9999988854... PP
+
+  hypo_CTD_trimmed      229 cttcaaatattgggtggat....caaaattcagtcaaatatcatcatt 272     
+                            c    a+t  t ggt gat     a aattcagtcaaat tcatcatt
+             chr09 50390709 CAAATACTTATTGGTAGATagtgTATAATTCAGTCAAATTTCATCATT 50390662
+                            433444555556777777633335789******************997 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (324 nodes)
+Target sequences:                        289  (1927965654 residues searched)
+Residues passing SSV filter:       181941777  (0.0944); expected (0.02)
+Residues passing bias filter:       45846840  (0.0238); expected (0.02)
+Residues passing Vit filter:         2022984  (0.00105); expected (0.003)
+Residues passing Fwd filter:           41179  (2.14e-05); expected (3e-05)
+Total number of hits:                      1  (6.22e-08)
+# CPU time: 188.37u 4.98s 00:03:13.35 Elapsed: 00:00:06.11
+# Mc/sec: 102141.52
+//
+[ok]

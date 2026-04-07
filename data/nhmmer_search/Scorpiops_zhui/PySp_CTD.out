@@ -1,0 +1,78 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/PySp_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Scorpiops_zhui.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Scorpiops_zhui/PySp_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       PySp_CTD_trimmed  [M=301]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        1.6   18.7   4.6  chr20     89800182  89800302 
+        3.2   17.7   1.6  chr09     37271444  37271480 
+          5   17.0   2.6  chr04     51000830  51000760 
+
+
+Annotation for each hit  (and alignments):
+>> chr20  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   18.7   4.6       1.6        33       165 ..  89800182  89800302 ..  89800170  89800310 .. 186417315    0.87
+
+  Alignment:
+  score: 18.7 bits
+  PySp_CTD_trimmed       33 tgTCaccagcaGCtaaacaaaGaATatCatcttTgtcaaattctcTttcttctgttgTttctggtggacaagttaattatgct 115     
+                            tgTC+  +g aGCt +a aa GaAT t + cttTg ca a tc  Tt  + c gtt   tct g+gg+ +agt      +gct
+             chr20 89800182 TGTCTATGGAAGCTTCAGAACGAATGTTTCCTTTGACACACTCAATTAAGACGGTT--ATCTAGAGGTAGAGT------CGCT 89800256
+                            7888889999*******************************************985..6799**********9......59** PP
+
+  PySp_CTD_trimmed      116 gcttTaTCaaattcttTtgctagtgttgcaagtcaaaTtagaagtgcatC 165     
+                            gct T+TCaaat+ t T+  +a t ttgcaa    aaT+++a+ tg +tC
+             chr20 89800257 GCTATGTCAAATGGTGTATACACTTTTGCAA----AATACAAGTTGATTC 89800302
+                            ***********99988888888777777774....566666666666665 PP
+
+>> chr09  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   17.7   1.6       3.2       170       206 ..  37271444  37271480 ..  37271433  37271480 .. 250416105    0.94
+
+  Alignment:
+  score: 17.7 bits
+  PySp_CTD_trimmed      170 tTgtCgaaaactGAagtttTagttGAagctcTttTgG 206     
+                            +TgtCgaaaactGAagt  T g tGAagct+TttT G
+             chr09 37271444 CTGTCGAAAACTGAAGTGGTCGCTGAAGCTTTTTTAG 37271480
+                            69******************************99876 PP
+
+>> chr04  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   17.0   2.6         5       162       219 ..  51000830  51000760 ..  51000850  51000758 .. 306062713    0.76
+
+  Alignment:
+  score: 17.0 bits
+  PySp_CTD_trimmed      162 catCaggctTgtCgaaaactGAagtttTagttGAagctcTttTg.............GAaacatTggctGC 219     
+                              tCagg tT+tC+a + c+GA gt +T +ttGA+gc cTttT              GAa  atTggc GC
+             chr04 51000830 TTTCAGGTTTATCAAGGGCAGAGGTACTTATTGAGGCCCTTTTTttgcttttattatGAATTATTGGCAGC 51000760
+                            579************************************98873333333333333366666666666666 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (301 nodes)
+Target sequences:                        611  (14000571152 residues searched)
+Residues passing SSV filter:       839021449  (0.0599); expected (0.02)
+Residues passing bias filter:      517259515  (0.0369); expected (0.02)
+Residues passing Vit filter:        45733015  (0.00327); expected (0.003)
+Residues passing Fwd filter:          740076  (5.29e-05); expected (3e-05)
+Total number of hits:                      3  (1.64e-08)
+# CPU time: 1254.95u 31.55s 00:21:26.50 Elapsed: 00:00:41.51
+# Mc/sec: 101500.46
+//
+[ok]

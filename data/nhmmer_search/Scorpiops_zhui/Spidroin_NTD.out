@@ -1,0 +1,88 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Spidroin_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Scorpiops_zhui.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Scorpiops_zhui/Spidroin_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Spidroin_NTD_trimmed  [M=437]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        2.3   16.8   9.8  chr22     99865282  99865158 
+        3.8   16.1   2.6  chr02     94185555  94185657 
+        6.3   15.4   3.1  chr10     28107724  28107625 
+
+
+Annotation for each hit  (and alignments):
+>> chr22  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   16.8   9.8       2.3       309       433 ..  99865282  99865158 ..  99865295  99865155 .. 172750858    0.94
+
+  Alignment:
+  score: 16.8 bits
+  Spidroin_NTD_trimmed      309 agaagaaggaGgagcaagtattgaagcaaaaacaaatgccaTtgcaaatgctcTgacagaagcattcctacaaacaaca 387     
+                                aga+  ag aGg   aa t ttg+a + aa+   aa  cc Tt  aa  gc +T a +gaagcattcct  a++ a  a
+                 chr22 99865282 AGAGAGAGCAGGCAGAATTCTTGCATTGAAGGGCAAATCCCTTAAAAGAGCATTAAATGAAGCATTCCTTAAGGAATGA 99865204
+                                566777788999******************************************************************* PP
+
+  Spidroin_NTD_trimmed      388 GGagcagtaaAcaaacaaTttataaatgAaaTcaaaaaacTaaTta 433     
+                                G +  a t++A++aa+ aTtt+t+a++ AaaT ++ a+a+TaaTta
+                 chr22 99865203 GCTAAAATTGATGAAGCATTTGTCACCAAAATGGGCAGATTAATTA 99865158
+                                ******************************************9986 PP
+
+>> chr02  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   16.1   2.6       3.8        52       147 ..  94185555  94185657 ..  94185539  94185677 .. 327752475    0.81
+
+  Alignment:
+  score: 16.1 bits
+  Spidroin_NTD_trimmed       52 cagagcttttttgctctgggacaagc.......caacaatccatgggcaaatccagaaacggcagaagcttTcatgaac 123     
+                                cag+gctt++ttgc  +   + aa          +a+ +t c tg gcaaa+   gaa c gc ga g  tT+ tg  c
+                 chr02 94185555 CAGGGCTTCCTTGCATAATATTAAATtgactggAGAATCTGCCTGTGCAAACAACGAAGCTGCTGATGAATTTGTGGCC 94185633
+                                5555555555555544444433333355555557789999*************************************** PP
+
+  Spidroin_NTD_trimmed      124 agttTcatagatgctattgcacaa 147     
+                                agttT++t  a+ + attg a aa
+                 chr02 94185634 AGTTTTGTCAAAAGAATTGAAGAA 94185657
+                                *****************9988765 PP
+
+>> chr10  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.4   3.1       6.3        89       197 ..  28107724  28107625 ..  28107744  28107623 .. 238456864    0.85
+
+  Alignment:
+  score: 15.4 bits
+  Spidroin_NTD_trimmed       89 gggcaaatccagaaacggcagaagcttTcatgaacagttTcatagatgctattgcacaatctggagcttTcactgctga 167     
+                                ggg aaa+ c g   c gc gaa+   Tc          T++t g+t+ +at+ caca+ ++  a +ttTcactg+ ga
+                 chr10 28107724 GGGAAAACACTGTCCCTGCTGAAAGAATC---------GTTGTCGGTTACATGTCACATCGCAAAATTTTCACTGAAGA 28107655
+                                55666666666666666666666666666.........899************************************** PP
+
+  Spidroin_NTD_trimmed      168 ccAaatggatgacaTggaagccattggaga 197     
+                                  Aaa gga ga  Tgg+a+c+ ttg+ ga
+                 chr10 28107654 AGAAAAGGAAGAACTGGCAACTTTTGCTGA 28107625
+                                ************************999887 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (437 nodes)
+Target sequences:                        611  (14000571152 residues searched)
+Residues passing SSV filter:      1838421997  (0.131); expected (0.02)
+Residues passing bias filter:      718220774  (0.0513); expected (0.02)
+Residues passing Vit filter:        45640935  (0.00326); expected (0.003)
+Residues passing Fwd filter:          200770  (1.43e-05); expected (3e-05)
+Total number of hits:                      3  (2.34e-08)
+# CPU time: 1587.10u 22.54s 00:26:49.64 Elapsed: 00:00:44.46
+# Mc/sec: 137588.87
+//
+[ok]

@@ -1,0 +1,47 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/Pflag_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Evarcha_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Evarcha_sp/Pflag_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       Pflag_CTD_trimmed  [M=465]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        9.7   15.1   4.1  chr01    653805101 653805042 
+
+
+Annotation for each hit  (and alignments):
+>> chr01  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   15.1   4.1       9.7       284       346 .. 653805101 653805042 .. 653805115 653805022 .. 917351560    0.79
+
+  Alignment:
+  score: 15.1 bits
+  Pflag_CTD_trimmed       284 cattgttagaggaaaatccagaggagtcttcttgcgctttgtttgtgcaactaattttggaat 346      
+                              cat     gagg aaa  c ga+g gtc tctt  gctttgtttg   a   aattttggaa+
+              chr01 653805101 CATACCATGAGGGAAAATCTGAAGTGTCCTCTTTTGCTTTGTTTG---ACTAAATTTTGGAAA 653805042
+                              55555677999999999***************************9...455578999999975 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (465 nodes)
+Target sequences:                       2894  (14394976318 residues searched)
+Residues passing SSV filter:      1289778581  (0.0896); expected (0.02)
+Residues passing bias filter:      378150312  (0.0263); expected (0.02)
+Residues passing Vit filter:        13225258  (0.000919); expected (0.003)
+Residues passing Fwd filter:          368625  (2.56e-05); expected (3e-05)
+Total number of hits:                      1  (4.17e-09)
+# CPU time: 1529.69u 31.77s 00:26:01.46 Elapsed: 00:00:45.10
+# Mc/sec: 148403.51
+//
+[ok]

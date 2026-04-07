@@ -1,0 +1,85 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/PySp_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Trichonephila_clavata.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Trichonephila_clavata/PySp_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       PySp_NTD_trimmed  [M=441]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+   1.7e-114  392.3  16.8  Chr3     133672494 133672931 
+  ------ inclusion threshold ------
+          7   14.5   4.6  Chr12    141151373 141151412 
+
+
+Annotation for each hit  (and alignments):
+>> Chr3  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !  392.3  16.8  1.7e-114         1       438 [. 133672494 133672931 .. 133672494 133672934 .. 217459091    1.00
+
+  Alignment:
+  score: 392.3 bits
+  PySp_NTD_trimmed         1 ATGtcttGgcTtcCagttttatccgttttcttggtgctctttgcatcaaacgcagatgctctctCagccacaAAatctttg 81       
+                             ATGtcttGgcTtcCagtt+tatccgt+ttcttggtg tctt  ca+ca+a   +gatgctct+tCa+c++caAAatct tg
+              Chr3 133672494 ATGTCTTGGCTTCCAGTTCTATCCGTCTTCTTGGTGTTCTTAACACCACAGATCGATGCTCTTTCAACAGCAAAATCTATG 133672574
+                             79******************************************************************************* PP
+
+  PySp_NTD_trimmed        82 tttcAggatgaaggaatgaccgtttattTcttggatcgtgtcgttgagtaccTgagagaatgcggcgTtcTgAaaactgac 162      
+                             tttcAggatgaaggaatgac  t+ta+tT  tgga+cg  tcgttga  a+cT a aga+tgcg+cgTt TgAaaa+tga 
+              Chr3 133672575 TTTCAGGATGAAGGAATGACTTTGTACTTGATGGACCGGATCGTTGATAATCTTAAAGATTGCGACGTTGTGAAAATTGAT 133672655
+                             ********************************************************************************* PP
+
+  PySp_NTD_trimmed       163 caggaaagaGAtgccatcgactctttgtttgaaatcagtacgctgtttcaaaagaatgcaAAacctagcAagaTaAAgCAt 243      
+                             ca+gaaagaGAtgc atc actc +t tttgaa+t a+t+c ct+t+tcaaaagaatgc AA+cctag+Aa+aTaAAgCAt
+              Chr3 133672656 CAAGAAAGAGATGCAATCAACTCACTCTTTGAAGTAACTTCTCTATATCAAAAGAATGCTAAGCCTAGTAAAATAAAGCAT 133672736
+                             ********************************************************************************* PP
+
+  PySp_NTD_trimmed       244 gctattgcttccAaaaTggCtgaaattaTcataGAaggtttgGAaGgagaaagtgAcacaacttacaagaTgGActgcGca 324      
+                             +c at gc tc Aa++T gC+ga attaT+at+GAagg +tgGAaGga +a+gtgA+acaa tta+aag+T+GA+tgcG+ 
+              Chr3 133672737 TCGATGGCATCGAAGTTAGCAGATATTATTATTGAAGGGCTGGAAGGATCAGGTGATACAAGTTATAAGCTTGATTGCGTG 133672817
+                             ********************************************************************************* PP
+
+  PySp_NTD_trimmed       325 actcAagctatagctgccgCatttgaagaaacaacaGgtactgtaGAtgaaaattTcaTaGAatctgTacaaGAaaTggta 405      
+                             a tcA+gc  t+g tgccgC  t+ga ga+aca caGgt+ +gt GAtga+aa+tTcaT+GA+ c  Taca GAa+T gt+
+              Chr3 133672818 AGTCAGGCAGTGGTTGCCGCTATGGAGGAGACAGCAGGTGGGGTGGATGACAACTTCATCGAGACAATACAGGAATTAGTT 133672898
+                             ********************************************************************************* PP
+
+  PySp_NTD_trimmed       406 gtagtaATgtataAcAAtGAtgTcGaaGAtaAa 438      
+                             gt+gtaATgtataAcAAtGA+gT GaaGA++Aa
+              Chr3 133672899 GTTGTAATGTATAACAATGACGTAGAAGAGCAA 133672931
+                             ******************************998 PP
+
+>> Chr12  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.5   4.6         7       365       404 .. 141151373 141151412 .. 141151361 141151416 .. 173619284    0.89
+
+  Alignment:
+  score: 14.5 bits
+  PySp_NTD_trimmed       365 ctgtaGAtgaaaattTcaTaGAatctgTacaaGAaaTggt 404      
+                              t +aGAtg +aattTcaTaGAa ctgTa + GAaaTggt
+             Chr12 141151373 GTACAGATGTTAATTTCATAGAAACTGTATGGGAAATGGT 141151412
+                             56789*********************************98 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (441 nodes)
+Target sequences:                         13  (5258196040 residues searched)
+Residues passing SSV filter:       748698231  (0.142); expected (0.02)
+Residues passing bias filter:      149400415  (0.0284); expected (0.02)
+Residues passing Vit filter:         5626740  (0.00107); expected (0.003)
+Residues passing Fwd filter:           25505  (4.85e-06); expected (3e-05)
+Total number of hits:                      2  (9.09e-08)
+# CPU time: 563.43u 10.40s 00:09:33.82 Elapsed: 00:00:16.82
+# Mc/sec: 137860.57
+//
+[ok]

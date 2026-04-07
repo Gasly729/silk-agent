@@ -1,0 +1,47 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/MaSp2B_CTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Songthela_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Songthela_sp/MaSp2B_CTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       MaSp2B_CTD_trimmed  [M=353]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+  ------ inclusion threshold ------
+        8.7   14.5   0.5  chr33     29106288  29106253 
+
+
+Annotation for each hit  (and alignments):
+>> chr33  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ ?   14.5   0.5       8.7       193       228 ..  29106288  29106253 ..  29106296  29106236 ..  51635382    0.85
+
+  Alignment:
+  score: 14.5 bits
+  MaSp2B_CTD_trimmed      193 atCCtGGtctttCtggttGtGatgtttttgtgCAag 228     
+                              a CC+GGtct tC+gg+tGtGa  t++ +gt CAag
+               chr33 29106288 AGCCAGGTCTGTCCGGATGTGACTTCCGGGTTCAAG 29106253
+                              569*******************************98 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (353 nodes)
+Target sequences:                        264  (6312905074 residues searched)
+Residues passing SSV filter:       168048729  (0.0266); expected (0.02)
+Residues passing bias filter:      145480668  (0.023); expected (0.02)
+Residues passing Vit filter:        17529206  (0.00278); expected (0.003)
+Residues passing Fwd filter:          601632  (9.53e-05); expected (3e-05)
+Total number of hits:                      1  (5.7e-09)
+# CPU time: 574.70u 14.42s 00:09:49.12 Elapsed: 00:00:19.61
+# Mc/sec: 113608.43
+//
+[ok]

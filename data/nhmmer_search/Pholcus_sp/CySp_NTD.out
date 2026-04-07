@@ -1,0 +1,89 @@
+# nhmmer :: search a DNA model, alignment, or sequence against a DNA database
+# HMMER 3.4 (Aug 2023); http://hmmer.org/
+# Copyright (C) 2023 Howard Hughes Medical Institute.
+# Freely distributed under the BSD open source license.
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# query file:                      /home/gyk/project/spider_silkome/references/2025_Schoneberg_data/hmmer_nucl_profile_trimmed/CySp_NTD.hmm
+# target sequence database:        /home/gyk/project/spider_silkome/data/raw/spider_genome/Pholcus_sp.fa
+# hits tabular output:             /home/gyk/project/spider_silkome/data/interim/automated_spidroin_annotation/nhmmer_search/Pholcus_sp/CySp_NTD.tbl
+# number of worker threads:        70
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Query:       CySp_NTD_trimmed  [M=466]
+Scores for complete hits:
+    E-value  score  bias  Sequence     start       end  Description
+    ------- ------ -----  --------     -----     -----  -----------
+    2.3e-15   63.7   8.7  chr10      5768260   5768572 
+    7.3e-10   45.5  13.5  chr01     35848556  35848846 
+
+
+Annotation for each hit  (and alignments):
+>> chr10  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   63.7   8.7   2.3e-15       151       454 ..   5768260   5768572 ..   5768240   5768582 ..  48842991    0.83
+
+  Alignment:
+  score: 63.7 bits
+  CySp_NTD_trimmed     151 ggaATcggaacaTCtccagcaTTtCCttctCAagAacaacaaGAttTggatgccaTtgCacaagtgaTacTctctgctGt..... 230    
+                           g aAT+gg   aTC+  +gc+TTtCCt  +CA  A  aa+aaGA+ Tgga +c aT gC+ aa + aT  T tctgctGt     
+             chr10 5768260 GTAATAGGTCAATCCAGCGCCTTTCCTGACCAGCAGAAAGAAGACATGGAATCGATAGCCGAAACAATGATGTCTGCTGTtggtg 5768344
+                           56899**************************************************************************944333 PP
+
+  CySp_NTD_trimmed     231 ....ttcaagcaacactggggcaacagcatcagcaagagcacagGCacTaagcacaGcacTagCatCttCccTggcagAtcTgcT 311    
+                                 caag aa+a   g g a   +   c gc a a   ca+GC+ T+a ca  Gc++T gC+tC tC  Tggc gAtcT+ T
+             chr10 5768345 ggatGGCAAGAAATAAAAGAGGA---TATGCTGCGAAAATGCAAGCTATGAACATGGCTTTTGCTTCCTCGATGGCTGATCTCAT 5768426
+                           33334577777777777777655...5556789999999********************************************** PP
+
+  CySp_NTD_trimmed     312 cattgcaGAg..........tCagcagaaagcaattacaacaatCAgcTatc.....agctcTaactggaATacTctccaacTGc 381    
+                           ++t +  GA+           C gcag +   a     aa aa CAgcT t      +gc cT+   g+aA + T t        
+             chr10 5768427 TGTATTGGAAaatgacatgaGCGGCAGCGTAAATGACAAAGAAACAGCTTTActgagTGCACTCGAAGCAAGTATGT-------- 5768503
+                           ********954444444333788888877655555555667889999876642222268888887766665444433........ PP
+
+  CySp_NTD_trimmed     382 tTtgtacaaacaACtGGatctgacaatccagcaTTtgTatccagaaTtcaatcactcaTtggagtacTatcac 454    
+                               t+    c+AC GGa c g caat   gcaT t Tatc   aaTtca   +ct aT   a t++T tc  
+             chr10 5768504 ----TCGCTGCCACGGGAACAGTCAATAAGGCATATATATCAGAAATTCACAATCTGATACAAATGTTCTCGA 5768572
+                           ....34455689***********************************************99999999988865 PP
+
+>> chr01  
+    score  bias    Evalue   hmmfrom    hmm to     alifrom    ali to      envfrom    env to       sq len      acc
+   ------ ----- ---------   -------   -------    --------- ---------    --------- ---------    ---------    ----
+ !   45.5  13.5   7.3e-10       168       458 ..  35848556  35848846 ..  35848531  35848854 .. 171886795    0.80
+
+  Alignment:
+  score: 45.5 bits
+  CySp_NTD_trimmed      168 agcaTTtCCttctCAagAacaacaaGAttTggatgccaTtgCacaagtgaTacTctctgctGtttcaagcaacactggggc.. 248     
+                            +g +TTtCC     Aa A  aa+aaGAt T ga  c aTtg   a+g+gaT    +  gc  t  ca g aa+ac  g  c  
+             chr01 35848556 CGATTTTCCAGAAGAACAGAAAGAAGATATCGAGACTATTGTGGAGGCGATGACAAAAGCGATGGCAGG-AATACAAGTACag 35848637
+                            67788999988666666677899999*************************999999999988666544.3333333333300 PP
+
+  CySp_NTD_trimmed      249 .....aacagcatcagcaagagcacagGCacTaagcacaGcacTagCatCttCccTggcagAtcTgcTca.........ttgc 317     
+                                 +   +c  cagcaa a    a+GC  T+a cac+Gca+T gCatC tCc TggcagA +  +T+a         t+g 
+             chr01 35848638 actggGCATTCTACAGCAAAACTCAAAGCGATGAACACTGCATTTGCATCATCCATGGCAGAGTCTGTTAtgaaaggtgTCGG 35848720
+                            00000334578999*****9999999************************************998888762222222225788 PP
+
+  CySp_NTD_trimmed      318 aGAgtCagcagaaagcaattacaacaatCAgcTatcagctcTaactggaATacTctccaac.TGctTtgtacaaacaACtGGa 399     
+                             GA tCagc  + a  a tt + +                cT   tg aATa T    aac TGctT+g a aaac ACtGGa
+             chr01 35848721 TGATTCAGCTCGCAAAAGTTTTTCA---------------CT-TATGAAATATTTAGGAACtTGCTTCGAAGAAACTACTGGA 35848787
+                            8999999999888887777766543...............33.34788999999888888637******************** PP
+
+  CySp_NTD_trimmed      400 tctgacaatccagcaTTtgTatccagaaTtcaatcactcaTtggagtacTatcacaaag 458     
+                              t   aat   g  TTt T tcc  aaT +aa  a tc Tt g  t++T+ ca aa +
+             chr01 35848788 AATAGAAATGATGATTTTCTGTCCGAAATGAAAAAATTCGTTCGCATGTTTACAGAAGA 35848846
+                            ************************************************99999888765 PP
+
+
+
+Internal pipeline statistics summary:
+-------------------------------------
+Query model(s):                            1  (466 nodes)
+Target sequences:                        289  (1927965654 residues searched)
+Residues passing SSV filter:        84319539  (0.0437); expected (0.02)
+Residues passing bias filter:       49049795  (0.0254); expected (0.02)
+Residues passing Vit filter:         4586522  (0.00238); expected (0.003)
+Residues passing Fwd filter:           41069  (2.13e-05); expected (3e-05)
+Total number of hits:                      2  (3.13e-07)
+# CPU time: 198.03u 3.93s 00:03:21.96 Elapsed: 00:00:05.97
+# Mc/sec: 150346.11
+//
+[ok]
