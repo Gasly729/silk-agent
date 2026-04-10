@@ -27,11 +27,12 @@ import logging
 import operator
 import os
 import sys
-from typing import Annotated, Any, TypedDict
+from typing import Annotated, Any, NotRequired, TypedDict
 
 import numpy as np
 
 from langgraph.graph import END, StateGraph
+from report_html import generate_html_report
 
 # 本地模块
 from kmer_tool import kmer_period_discovery, get_kmer_positions
@@ -46,6 +47,20 @@ from region_tools import (
 )
 
 logger = logging.getLogger(__name__)
+
+# ============================================================
+# 0. 错误码常量
+# ============================================================
+
+class AgentError:
+    """标准化错误/警告码，格式为 E/W + 三位数字 + 下划线 + 名称。"""
+    VALIDATOR_REJECTED          = "E001_VALIDATOR_REJECTED"
+    NO_PERIOD_DETECTED          = "E002_NO_PERIOD_DETECTED"
+    CENTRAL_REGION_TOO_SHORT    = "E003_CENTRAL_REGION_TOO_SHORT"
+    FALLBACK_RATIO_USED         = "W001_FALLBACK_RATIO_USED"
+    HIGH_LENGTH_VARIABILITY     = "W002_HIGH_CV"
+    HARMONIC_AMBIGUITY          = "W003_HARMONIC_AMBIGUITY"
+
 
 # ============================================================
 # 1. AgentState 定义
@@ -67,6 +82,7 @@ class AgentState(TypedDict):
     ntd_region: dict       # {"start": int, "end": int}
     ctd_region: dict       # {"start": int, "end": int}
     region_confidence: dict  # {"method": str, "ntd": str, "ctd": str, "repeat": str}
+    region_method: NotRequired[str]
 
     # Phase 2: K-mer 周期发现器输出
     kmer_candidates: list  # [{period, score, harmonic_support, ...}, ...]
@@ -75,21 +91,28 @@ class AgentState(TypedDict):
     # Phase 2: 串联重复检测器输出
     tandem_candidates: list  # [{period, score, autocorrelation, source:["tandem"], ...}]
 
+    # Phase 2: Dotplot 第三路发现输出
+    dotplot_candidates: list  # [{period, score, source:["dotplot"], ...}]
+
     # Phase 2: 候选合并输出
     merged_candidates: list  # [{period, score, source:["kmer","tandem"], ...}]
 
     # Phase 2: 粗略切分输出
     rough_units: list  # [{start, end, type, seq}, ...] 初步候选重复单元
+    anchor_motif_info: dict  # {"motif": str, "positions": [int, ...]} 锚点 Motif 及其位置
+    refinement_window: NotRequired[int]
 
     # Phase 3: 边界精修输出
     refined_units: list  # [{start, end, type, seq}, ...] 精修后的重复单元
 
     # Phase 3: 聚类分型输出
     repeat_types: dict  # {"subtypes": {"A": "seq...", ...}, "architecture": "A-A-B-..."}
+    typing_skipped: NotRequired[bool]
 
     # Phase 4: 证据评分输出
     unit_confidences: list   # [{unit_id, confidence, reason}, ...]
     global_confidence: dict  # {level, scores: {area, discovery, unit, biology}}
+    routing_decisions: NotRequired[Annotated[list, operator.add]]
 
     # 跨节点追加的错误信息（Reducer: operator.add，防止覆盖）
     errors: Annotated[list, operator.add]
@@ -138,7 +161,7 @@ def validator_node(state: AgentState) -> dict[str, Any]:
         return {
             "is_spidroin": False,
             "validation_evidence": evidence,
-            "errors": [f"Validator: 序列 {seq_id} 长度 {len(seq)} < 200 aa，拦截"],
+            "errors": [f"{AgentError.VALIDATOR_REJECTED}: 序列 {seq_id} 长度 {len(seq)} < 200 aa，拦截"],
         }
 
     # 证据 1：蛛丝特征氨基酸富集度
@@ -262,7 +285,61 @@ def parser_node(state: AgentState) -> dict[str, Any]:
         "ntd_region": {"start": ntd_start, "end": ntd_end},
         "ctd_region": {"start": ctd_start, "end": ctd_end},
         "region_confidence": region_confidence,
+        "region_method": method,
         "errors": [],
+    }
+
+
+def parser_dispatch_node(state: AgentState) -> dict[str, Any]:
+    """记录 parser 后正常并行路径的路由决策。"""
+    central = state.get("central_region", {})
+    seq_len = len(central.get("seq", ""))
+    method = state.get("region_confidence", {}).get("method", "")
+    return {
+        "routing_decisions": [{
+            "node": "route_after_parser",
+            "decision": "full_path",
+            "reason": f"len={seq_len}, method={method}",
+        }],
+        "errors": [],
+    }
+
+
+def shortcircuit_discovery_node(state: AgentState) -> dict[str, Any]:
+    """为极短 fallback_ratio 片段预填充发现阶段空结果，并记录简化路径。"""
+    central = state.get("central_region", {})
+    seq_len = len(central.get("seq", ""))
+    method = state.get("region_confidence", {}).get("method", "")
+    return {
+        "merged_candidates": [],
+        "kmer_candidates": [],
+        "tandem_candidates": [],
+        "kmer_top_motifs": [],
+        "routing_decisions": [{
+            "node": "route_after_parser",
+            "decision": "simplified_path",
+            "reason": f"len={seq_len}, method={method}",
+        }],
+        "errors": [],
+    }
+
+
+def parser_unanalyzable_node(state: AgentState) -> dict[str, Any]:
+    """记录 parser 后中央区过短、直接导出的决策。"""
+    central = state.get("central_region", {})
+    seq_len = len(central.get("seq", ""))
+    method = state.get("region_confidence", {}).get("method", "")
+    return {
+        "routing_decisions": [{
+            "node": "route_after_parser",
+            "decision": "export_unanalyzable",
+            "reason": f"len={seq_len}, method={method}",
+        }],
+        "errors": [f"{AgentError.CENTRAL_REGION_TOO_SHORT}: central region too short for analysis (len={seq_len})"],
+        "refined_units": state.get("refined_units", []),
+        "repeat_types": state.get("repeat_types", {}),
+        "unit_confidences": state.get("unit_confidences", []),
+        "global_confidence": state.get("global_confidence", {}),
     }
 
 
@@ -516,25 +593,152 @@ def tandem_repeat_node(state: AgentState) -> dict[str, Any]:
     }
 
 
+_MIN_PERIOD_NOISE_GATE = 25  # D-05: 低于此值的周期视为噪声，除非双路强支持
+
+def _merge_harmonics(candidates: list[dict]) -> list[dict]:
+    """整数倍谐波折叠（P1-4 修订版）：P_large = k × P_small 时，P_large 为谐波，降权它。
+
+    - P_small 得分 ≥ P_large（P_small 拷贝更多，更可能是基频）:
+        P_large 标为谐波，将其 50% 分数折叠到 P_small
+    - P_large 得分更高（真实长周期候选）:
+        P_small 标为子谐波，将其 50% 分数折叠到 P_large
+    """
+    for c in candidates:
+        c.setdefault("is_harmonic", False)
+
+    for i, c_small in enumerate(candidates):
+        for j, c_large in enumerate(candidates):
+            if i == j or c_small["is_harmonic"] or c_large["is_harmonic"]:
+                continue
+            p_s = c_small["period"]
+            p_l = c_large["period"]
+            if p_l <= p_s:
+                continue
+            ratio = p_l / p_s
+            k = round(ratio)
+            if k >= 2 and abs(ratio - k) / k < 0.10:
+                if c_small["score"] >= c_large["score"]:
+                    # P_small 是基频，P_large 是高阶谐波 → 降权 P_large
+                    transfer = c_large["score"] * 0.50
+                    c_small["score"] = round(min(30.0, c_small["score"] + transfer), 4)
+                    c_large["score"] = round(c_large["score"] * 0.30, 4)
+                    c_large["is_harmonic"] = True
+                    logger.info("[CandidateMerge] 谐波折叠: P=%d(谐波)→P=%d(基频) (k=%d), 转移%.2f分",
+                                p_l, p_s, k, transfer)
+                else:
+                    # P_large 得分更高，可能是真实长周期 → 降权 P_small
+                    transfer = c_small["score"] * 0.50
+                    c_large["score"] = round(min(30.0, c_large["score"] + transfer), 4)
+                    c_small["score"] = round(c_small["score"] * 0.30, 4)
+                    c_small["is_harmonic"] = True
+                    logger.info("[CandidateMerge] 谐波折叠: P=%d(子谐波)→P=%d(长周期) (k=%d), 转移%.2f分",
+                                p_s, p_l, k, transfer)
+    return candidates
+
+def _filter_noise_periods(candidates: list[dict], min_period: int = _MIN_PERIOD_NOISE_GATE) -> list[dict]:
+    """短周期噪声过滤（D-05）"""
+    filtered: list[dict] = []
+    for c in candidates:
+        if c["period"] >= min_period:
+            filtered.append(c)
+        elif set(c.get("source", [])) >= {"kmer", "tandem"} and c["score"] > 5.0:
+            filtered.append(c)
+            logger.debug("[CandidateMerge] 短周期 P=%d 保留", c["period"])
+    return filtered
+
+def _dotplot_period_discovery(seq: str,
+                               min_period: int = 20,
+                               max_period: int = 500,
+                               k: int = 5) -> list[dict]:
+    """
+    基于 k-mer 匹配的对角线累积法发现周期（Dotplot 第三路）。
+
+    算法：
+    1. 构建序列所有 k-mer 的位置索引
+    2. 对每个 k-mer 的所有位置对 (i, j)，计算 offset=j-i 并累积
+    3. offset_counts 即为"对角线累积直方图"，峰值 = 候选周期
+    4. 局部极大值检测（±5 邻域）+ 2σ 阈值过滤
+    """
+    from collections import defaultdict
+
+    n = len(seq)
+    if n < min_period * 3:
+        return []
+    max_period = min(max_period, n // 3)
+    if max_period < min_period:
+        return []
+
+    kmer_positions: dict[str, list[int]] = defaultdict(list)
+    for i in range(n - k + 1):
+        kmer_positions[seq[i:i + k]].append(i)
+
+    _MAX_PAIRS_PER_KMER = 150
+    offset_counts = np.zeros(max_period + 1, dtype=np.float32)
+    for positions in kmer_positions.values():
+        if len(positions) < 2:
+            continue
+        pos_sample = positions if len(positions) <= _MAX_PAIRS_PER_KMER else positions[:_MAX_PAIRS_PER_KMER]
+        for a in range(len(pos_sample)):
+            for b in range(a + 1, len(pos_sample)):
+                offset = pos_sample[b] - pos_sample[a]
+                if min_period <= offset <= max_period:
+                    offset_counts[offset] += 1
+
+    total_kmers = max(n - k + 1, 1)
+    offset_counts /= total_kmers
+
+    region = offset_counts[min_period:max_period + 1]
+    mean_val = float(np.mean(region))
+    std_val = float(np.std(region))
+    threshold = mean_val + 2.0 * std_val
+
+    candidates: list[dict] = []
+    for p in range(min_period, max_period + 1):
+        if offset_counts[p] <= threshold:
+            continue
+        lo = max(min_period, p - 5)
+        hi = min(max_period, p + 5)
+        if float(offset_counts[p]) == float(np.max(offset_counts[lo:hi + 1])):
+            score = min(float(offset_counts[p]) * 10.0, 15.0)
+            candidates.append({"period": p, "score": round(score, 4), "source": ["dotplot"]})
+
+    candidates.sort(key=lambda x: x["score"], reverse=True)
+    return candidates[:10]
+
+
+def dotplot_discovery_node(state: AgentState) -> dict[str, Any]:
+    """第三路独立发现节点：基于对角线累积法的 Dotplot 周期检测。"""
+    seq_id = state.get("sequence_id", "unknown")
+    central = state.get("central_region", {}) or {}
+    central_seq = central.get("seq", "") or ""
+
+    logger.info("[Dotplot] 开始 Dotplot 周期发现：%s (中央区长度=%d)", seq_id, len(central_seq))
+
+    if len(central_seq) < 60:
+        return {
+            "dotplot_candidates": [],
+            "errors": [f"dotplot: central_seq too short ({len(central_seq)} aa)"],
+        }
+
+    seq_for_dotplot = (central_seq[:1500] + central_seq[-1500:]
+                       if len(central_seq) > 3000 else central_seq)
+    try:
+        candidates = _dotplot_period_discovery(seq_for_dotplot)
+    except Exception as e:
+        return {"dotplot_candidates": [], "errors": [f"dotplot_discovery error: {e}"]}
+
+    if candidates:
+        logger.info("[Dotplot] %s: Top-1 period=%d, score=%.2f",
+                    seq_id, candidates[0]["period"], candidates[0]["score"])
+    else:
+        logger.info("[Dotplot] %s: 未检测到显著对角线峰值", seq_id)
+
+    return {"dotplot_candidates": candidates, "errors": []}
+
+
 def candidate_merge_node(state: AgentState) -> dict[str, Any]:
     """
     候选合并引擎（Candidate Merge Engine）。
-
-    汇合 kmer_discovery_node（路线 A）和 tandem_repeat_node（路线 B）的结果，
-    执行双路候选匹配与分数叠加。
-
-    合并规则
-    ─────────
-    1. 周期匹配：两路候选的 period 差异 ≤ ±10% → 合并为超级候选
-       - 合并后 score = kmer_score + tandem_score
-       - source 标记为 ["kmer", "tandem"]
-    2. 单路候选：无匹配的候选保留原始分数和 source
-    3. 最终按 score 降序排列，取 Top 5
-
-    增益机制
-    ─────────
-    - 双路确认的候选天然获得分数叠加优势，更可能排在首位
-    - 这使得 evidence_scoring_node 的 discovery 维度得分突破 10.0 阈值
     """
     seq_id = state.get("sequence_id", "unknown")
     kmer_candidates = state.get("kmer_candidates", [])
@@ -546,38 +750,29 @@ def candidate_merge_node(state: AgentState) -> dict[str, Any]:
     merged: list[dict] = []
     used_tandem: set[int] = set()
 
-    # 遍历 kmer 候选，尝试匹配 tandem 候选
     for kc in kmer_candidates:
         p_kmer = kc["period"]
         matched = False
-
         for ti, tc in enumerate(tandem_candidates):
             if ti in used_tandem:
                 continue
-
             p_tandem = tc["period"]
-            # 周期差异 ≤ ±10% 视为同一周期
             max_p = max(p_kmer, p_tandem, 1)
             if abs(p_kmer - p_tandem) / max_p <= 0.10:
-                # 双路确认 → 分数叠加
                 combined_score = kc["score"] + tc["score"]
                 merged.append({
-                    "period": p_kmer,  # 使用 kmer 的周期值（通常更精确）
+                    "period": p_kmer,
                     "score": round(combined_score, 4),
                     "source": ["kmer", "tandem"],
                     "kmer_score": round(kc["score"], 4),
                     "tandem_score": round(tc["score"], 4),
                     "harmonic_support": kc.get("harmonic_support", 0),
+                    "is_harmonic": False,
                 })
                 used_tandem.add(ti)
                 matched = True
-                logger.info("[CandidateMerge] 双路匹配: period=%d "
-                            "(kmer=%.2f + tandem=%.2f = %.2f)",
-                            p_kmer, kc["score"], tc["score"], combined_score)
                 break
-
         if not matched:
-            # 仅 kmer 支持
             merged.append({
                 "period": p_kmer,
                 "score": round(kc["score"], 4),
@@ -585,9 +780,9 @@ def candidate_merge_node(state: AgentState) -> dict[str, Any]:
                 "kmer_score": round(kc["score"], 4),
                 "tandem_score": 0.0,
                 "harmonic_support": kc.get("harmonic_support", 0),
+                "is_harmonic": False,
             })
 
-    # 添加未匹配的 tandem 独立候选
     for ti, tc in enumerate(tandem_candidates):
         if ti not in used_tandem:
             merged.append({
@@ -597,20 +792,56 @@ def candidate_merge_node(state: AgentState) -> dict[str, Any]:
                 "kmer_score": 0.0,
                 "tandem_score": round(tc["score"], 4),
                 "harmonic_support": 0,
+                "is_harmonic": False,
             })
 
-    # 按 score 降序排列，取 Top 5
+    # P1-4 & D-05: 谐波合并与噪声过滤
+    merged = _merge_harmonics(merged)
+    merged = _filter_noise_periods(merged)
+
     merged.sort(key=lambda x: x["score"], reverse=True)
     merged = merged[:5]
 
+    # ---- 第三路：Dotplot 候选合并 ----
+    dotplot_candidates = state.get("dotplot_candidates", []) or []
+    if dotplot_candidates:
+        logger.info("[CandidateMerge] %s: 合并 dotplot 路候选 (%d 个)", seq_id, len(dotplot_candidates))
+        used_dotplot: set[int] = set()
+        for mc in merged:
+            p_m = mc["period"]
+            for di, dc in enumerate(dotplot_candidates):
+                if di in used_dotplot:
+                    continue
+                p_d = dc["period"]
+                max_p = max(p_m, p_d, 1)
+                if abs(p_m - p_d) / max_p <= 0.10:
+                    dot_score = dc.get("score", 0.0)
+                    mc["dotplot_score"] = round(dot_score, 4)
+                    three_way = set(mc.get("source", [])) >= {"kmer", "tandem"}
+                    bonus = 1.2 if three_way else 1.0
+                    mc["score"] = round(min(30.0, (mc["score"] + dot_score) * bonus), 4)
+                    mc["source"] = sorted(set(mc.get("source", [])) | {"dotplot"})
+                    used_dotplot.add(di)
+                    break
+        for di, dc in enumerate(dotplot_candidates):
+            if di not in used_dotplot:
+                merged.append({
+                    "period": dc["period"],
+                    "score": round(dc["score"], 4),
+                    "source": ["dotplot"],
+                    "kmer_score": 0.0,
+                    "tandem_score": 0.0,
+                    "dotplot_score": round(dc["score"], 4),
+                    "harmonic_support": 0,
+                    "is_harmonic": False,
+                })
+        merged.sort(key=lambda x: x["score"], reverse=True)
+        merged = merged[:5]
+
     if merged:
         best = merged[0]
-        logger.info("[CandidateMerge] %s: Top-1 period=%d, score=%.2f, "
-                     "source=%s, kmer=%.2f + tandem=%.2f",
-                     seq_id, best["period"], best["score"],
-                     best["source"], best["kmer_score"], best["tandem_score"])
-    else:
-        logger.warning("[CandidateMerge] %s: 无有效候选", seq_id)
+        logger.info("[CandidateMerge] %s: Top-1 period=%d, score=%.2f, source=%s, harmonic=%s",
+                     seq_id, best["period"], best["score"], best["source"], best.get("is_harmonic", False))
 
     return {
         "merged_candidates": merged,
@@ -646,11 +877,15 @@ GLOBAL_MOTIF_CONFIG: dict[str, list[tuple[str, float]]] = {
         ("GAGSGAG", 2.8),
         ("GAGAG", 2.5),
         ("GAGYGA", 2.5),
+        ("GAGAGV", 2.5),
+        ("GAAGAS", 2.0),
     ],
     # ── 家蚕丝素：非晶区 ──
     "bombyx_amorphous": [
         ("TGSSGFGPY", 2.0),
+        ("GAGAGVGAAS", 1.8),
         ("GAAS", 1.5),
+        ("AAAAAAA", 1.5),
     ],
 }
 
@@ -1085,8 +1320,17 @@ def rough_segmentation_node(state: AgentState) -> dict[str, Any]:
                  seq_id, n_repeat, n_spacer, P,
                  anchor_motif if anchor_motif else "equal-step")
 
+    # 将锚点 Motif 信息存入状态，供下游 evidence_scoring_node 使用
+    anchor_info: dict[str, Any] = {}
+    if anchor_motif:
+        anchor_info = {
+            "motif": anchor_motif,
+            "positions": [region_start + p for p in raw_positions],
+        }
+
     return {
         "rough_units": rough_units,
+        "anchor_motif_info": anchor_info,
         "errors": bio_warnings,
     }
 
@@ -1224,29 +1468,75 @@ def _refine_boundary(full_seq: str,
     return best_pos, best_score
 
 
+def _dp_boundary_refinement(full_seq: str, units_local: list[dict], period: int) -> list[dict]:
+    """DP 全局边界优化 (P1-1)."""
+    repeat_idx = [i for i, u in enumerate(units_local) if u.get("type") == "repeat_unit"]
+    if len(repeat_idx) < 2 or period <= 0: return units_local
+
+    blk_s = units_local[repeat_idx[0]]["start_local"]
+    blk_e = units_local[repeat_idx[-1]]["end_local"]
+    L = blk_e - blk_s
+    if L <= 0: return units_local
+
+    min_u = max(int(period * 0.5), 5)
+    max_u = int(period * 1.5) + 1
+    NEG_INF = float("-inf")
+    dp = [NEG_INF] * (L + 1)
+    prev = [-1] * (L + 1)
+    dp[0] = 0.0
+
+    for ep in range(min_u, L + 1):
+        for sp in range(max(0, ep - max_u), ep - min_u + 1):
+            if dp[sp] == NEG_INF: continue
+            m = _motif_boundary_score(full_seq, blk_s + sp)
+            l = _length_penalty_score(ep - sp, period)
+            ls = full_seq[max(0, blk_s + sp - 20):blk_s + sp]
+            rs = full_seq[blk_s + ep:blk_s + ep + 20]
+            c = _composition_similarity(ls, rs) if ls and rs else 0.5
+            s = _REFINE_ALPHA * m + _REFINE_BETA * l + _REFINE_GAMMA * c
+            if dp[sp] + s > dp[ep]:
+                dp[ep] = dp[sp] + s
+                prev[ep] = sp
+
+    bds = []
+    pos = L
+    while pos > 0:
+        if prev[pos] < 0: break
+        bds.append(blk_s + prev[pos])
+        pos = prev[pos]
+    bds.reverse()
+    bds.append(blk_e)
+
+    if len(bds) < 2: return units_local
+    segs = list(zip(bds[:-1], bds[1:]))
+    si = iter(segs)
+    res = []
+    for u in units_local:
+        if u.get("type") == "spacer": res.append(u)
+        else:
+            try: s_loc, e_loc = next(si); res.append({"start_local": s_loc, "end_local": e_loc, "type": "repeat_unit"})
+            except StopIteration: res.append(u)
+    return res
+
 def boundary_refinement_node(state: AgentState) -> dict[str, Any]:
     """
     边界精修节点（Boundary Refinement）。
 
     在 rough_units 的坐标基础上，利用局部滑动窗口微调相邻
     repeat_unit 之间的边界，消除切分毛刺。
-
-    核心逻辑：
-    1. 扩展 Motif 边界库（蜘蛛丝 + 家蚕丝素 Fib-H）
-    2. 对每对相邻 repeat_unit 的交界，在 [-15,+15] 窗口内滑动
-    3. 评分 = α·Motif锚定 + β·长度惩罚 + γ·一致性
-    4. Spacer 严禁滑动，直接保留原始坐标
+    若贪心调整比例 > 50%，切换 DP 全局优化 (P1-1)。
     """
     seq_id = state.get("sequence_id", "unknown")
     central_region = state.get("central_region", {})
     rough_units = state.get("rough_units", [])
     kmer_candidates = state.get("kmer_candidates", [])
+    refine_window = state.get("refinement_window", _REFINE_WINDOW)
 
     full_seq = central_region.get("seq", "")
     region_start = central_region.get("start", 0)
 
-    logger.info("[BoundaryRefine] 开始边界精修：%s (%d 个粗略单元)",
-                 seq_id, len(rough_units))
+    logger.info("[BoundaryRefine] 开始边界精修：%s (%d 个粗略单元, window=%d)",
+                 seq_id, len(rough_units), refine_window)
 
     if not rough_units or not full_seq:
         return {
@@ -1255,7 +1545,13 @@ def boundary_refinement_node(state: AgentState) -> dict[str, Any]:
         }
 
     # 获取最佳周期 P
-    P = kmer_candidates[0]["period"] if kmer_candidates else 0
+    merged_candidates = state.get("merged_candidates", [])
+    if merged_candidates:
+        P = merged_candidates[0]["period"]
+    elif kmer_candidates:
+        P = kmer_candidates[0]["period"]
+    else:
+        P = 0
 
     # 转为局部坐标以便在 full_seq 上操作
     units = []
@@ -1291,6 +1587,7 @@ def boundary_refinement_node(state: AgentState) -> dict[str, Any]:
             current_boundary,
             right["end_local"],
             P,
+            window=refine_window,
         )
 
         if best_pos != current_boundary:
@@ -1316,13 +1613,109 @@ def boundary_refinement_node(state: AgentState) -> dict[str, Any]:
 
     avg_shift = total_shift / n_adjusted if n_adjusted > 0 else 0.0
 
-    logger.info("[BoundaryRefine] %s: 精修完成，调整 %d/%d 个边界，"
-                 "平均偏移 %.1f aa",
-                 seq_id, n_adjusted, len(units) - 1, avg_shift)
+    # P1-1: 若贪心调整比例 > 50%，触发 DP 全局优化
+    n_pairs = len(units) - 1
+    greedy_ratio = n_adjusted / n_pairs if n_pairs > 0 else 0.0
+    if greedy_ratio > 0.50 and n_pairs >= 3:
+        logger.info("[BoundaryRefine] %s: 贪心调整比例 %.0f%% > 50%%，触发 DP 全局优化", seq_id, greedy_ratio * 100)
+        dp_units = _dp_boundary_refinement(full_seq, units, P)
+        refined_units = []
+        for u in dp_units:
+            refined_units.append({
+                "start": region_start + u["start_local"],
+                "end": region_start + u["end_local"],
+                "type": u["type"],
+                "seq": full_seq[u["start_local"]:u["end_local"]]
+            })
+        logger.info("[BoundaryRefine] %s: DP 全局优化完成，%d 个单元", seq_id, len(refined_units))
+    else:
+        logger.info("[BoundaryRefine] %s: 精修完成，调整 %d/%d 个边界，平均偏移 %.1f aa",
+                     seq_id, n_adjusted, n_pairs, avg_shift)
 
     return {
         "refined_units": refined_units,
         "errors": [],
+    }
+
+
+def merge_to_rough_node(state: AgentState) -> dict[str, Any]:
+    """记录 merge 后标准粗切路径。"""
+    merged = state.get("merged_candidates", [])
+    kmer = state.get("kmer_candidates", [])
+    top = merged[0] if merged else (kmer[0] if kmer else {})
+    return {
+        "routing_decisions": [{
+            "node": "route_after_merge",
+            "decision": "rough_segmentation",
+            "reason": f"top_score={top.get('score', 0)}, top_period={top.get('period', 0)}",
+        }],
+        "errors": [],
+    }
+
+
+def merge_to_wide_node(state: AgentState) -> dict[str, Any]:
+    """记录 merge 后长周期宽窗口路径，并注入精修窗口覆盖。"""
+    merged = state.get("merged_candidates", [])
+    kmer = state.get("kmer_candidates", [])
+    top = merged[0] if merged else (kmer[0] if kmer else {})
+    return {
+        "refinement_window": 30,
+        "routing_decisions": [{
+            "node": "route_after_merge",
+            "decision": "rough_segmentation_wide",
+            "reason": f"top_score={top.get('score', 0)}, top_period={top.get('period', 0)}",
+        }],
+        "errors": [],
+    }
+
+
+def no_period_fallback_node(state: AgentState) -> dict[str, Any]:
+    """两路无显著周期时，将整个中央区回退为单一 repeat unit。"""
+    central = state.get("central_region", {})
+    repeat_seq = central.get("seq", "")
+    region_start = central.get("start", 0)
+    merged = state.get("merged_candidates", [])
+    kmer = state.get("kmer_candidates", [])
+    top = merged[0] if merged else (kmer[0] if kmer else {})
+    rough_units = []
+    if repeat_seq:
+        rough_units = [{
+            "start": region_start,
+            "end": region_start + len(repeat_seq),
+            "type": "repeat_unit",
+            "seq": repeat_seq,
+        }]
+    return {
+        "rough_units": rough_units,
+        "routing_decisions": [{
+            "node": "route_after_merge",
+            "decision": "no_period_fallback",
+            "reason": f"top_score={top.get('score', 0)}, top_period={top.get('period', 0)}",
+        }],
+        "errors": [f"{AgentError.NO_PERIOD_DETECTED}: merged_candidates empty after merge, fallback to single unit"],
+
+    }
+
+
+def pre_typing_check_node(state: AgentState) -> dict[str, Any]:
+    """在 typing 前检查单元数量与异质性，并写入 typing_skipped / warnings。"""
+    refined = state.get("refined_units", [])
+    repeat_units = [u for u in refined if u.get("type") == "repeat_unit"]
+    errors: list[str] = []
+    typing_skipped = len(repeat_units) < 2
+
+    if len(repeat_units) >= 2:
+        lengths = [len(u.get("seq", "")) for u in repeat_units]
+        mean_l = sum(lengths) / len(lengths) if lengths else 0
+        if mean_l > 0 and len(lengths) >= 2:
+            cv = (sum((l - mean_l) ** 2 for l in lengths) / len(lengths)) ** 0.5 / mean_l
+        else:
+            cv = 0.0
+        if cv > 0.35:
+            errors.append(f"{AgentError.HIGH_LENGTH_VARIABILITY}: heterogeneous repeat units (CV={cv:.2f})")
+    return {
+        "typing_skipped": typing_skipped,
+        "errors": errors,
     }
 
 
@@ -1352,6 +1745,72 @@ def _cosine_similarity(vec_a: dict[str, float],
         return 0.0
     return dot / (norm_a * norm_b)
 
+
+def _pairwise_dist(seqs: list[str], fvecs: list[dict]) -> list[list[float]]:
+    """距离矩阵 = 0.7*(1-cosine) + 0.3*len_diff_ratio (P1-3)."""
+    n = len(seqs)
+    d = [[0.0]*n for _ in range(n)]
+    for i in range(n):
+        for j in range(i+1, n):
+            cd = 1.0 - _cosine_similarity(fvecs[i], fvecs[j])
+            li, lj = len(seqs[i]), len(seqs[j])
+            ld = abs(li-lj) / max(li, lj, 1)
+            d[i][j] = d[j][i] = 0.7*cd + 0.3*ld
+    return d
+
+def _upgma(dist: list[list[float]], threshold: float = 0.15) -> list[int]:
+    """纯 Python UPGMA 层次聚类，返回 label 列表 (P1-3)."""
+    n = len(dist)
+    if n <= 1: return list(range(n))
+    cl = [[i] for i in range(n)]; ad = [r[:] for r in dist]; act = list(range(n))
+    while len(act) > 1:
+        bd, ma, mb = float("inf"), -1, -1
+        for a in act:
+            for b in act:
+                if b > a and ad[a][b] < bd: bd, ma, mb = ad[a][b], a, b
+        if bd > threshold: break
+        sa, sb = len(cl[ma]), len(cl[mb])
+        for c in act:
+            if c in (ma, mb): continue
+            nv = (ad[ma][c]*sa + ad[mb][c]*sb) / (sa+sb)
+            ad[ma][c] = ad[c][ma] = nv
+        cl[ma].extend(cl[mb]); act.remove(mb)
+    res = [0]*n
+    for ci, ai in enumerate(act):
+        for m in cl[ai]: res[m] = ci
+    return res
+
+def _msa_cons(seqs: list[str]) -> str:
+    """简易 profile-based MSA 共识（P1-3）."""
+    if not seqs: return ""
+    if len(seqs) == 1: return seqs[0]
+    ls = [len(s) for s in seqs]; ml = sum(ls)/len(ls)
+    rl = len(seqs[min(range(len(seqs)), key=lambda i: abs(ls[i]-ml))])
+    al = [(s[:rl] if len(s)>=rl else s+"-"*(rl-len(s))) for s in seqs]
+    c = []
+    for p in range(rl):
+        cn: dict[str, int] = {}
+        for a in al: cn[a[p]] = cn.get(a[p],0)+1
+        b = max(cn, key=lambda x: cn[x])
+        if b != "-": c.append(b)
+    return "".join(c)
+
+def _hierarchical_cluster(units: list[dict[str, Any]], threshold: float = 0.15) -> tuple[dict[str, list[int]], dict[str, str]]:
+    """层次聚类(UPGMA) + MSA 共识 (P1-3)."""
+    ridx = [i for i, u in enumerate(units) if u.get("type") == "repeat_unit"]
+    if not ridx: return {}, {}
+    seqs = [units[i]["seq"] for i in ridx]
+    fvecs = [_aa_freq_vector(s) for s in seqs]
+    d = _pairwise_dist(seqs, fvecs); raw = _upgma(d, threshold)
+    grp: dict[int, list[int]] = {}
+    for li, lb in enumerate(raw): grp.setdefault(lb, []).append(li)
+    sg = sorted(grp.items(), key=lambda kv: len(kv[1]), reverse=True)
+    cl, cs = {}, {}
+    for rk, (_, lis) in enumerate(sg):
+        lb = chr(ord("A")+rk) if rk < 26 else f"T{rk}"
+        cl[lb] = [ridx[l] for l in lis]
+        cs[lb] = _msa_cons([seqs[l] for l in lis])
+    return cl, cs
 
 def _greedy_cluster(units: list[dict[str, Any]],
                     sim_threshold: float = 0.85,
@@ -1417,6 +1876,72 @@ def _greedy_cluster(units: list[dict[str, Any]],
     return clusters, consensus
 
 
+def _classify_architecture(arch_str: str, subtype_counts: dict) -> tuple[str, str]:
+    """
+    识别重复架构模式，返回 (arch_type, description)。
+
+    类型：
+      LINEAR               单一亚型全程
+      ALTERNATING          两种亚型规律交替
+      DOMINANT_WITH_VARIANT 一种亚型 > 70%，其余为少量变体
+      REGIONAL             某亚型集中分布在序列前/后 1/3
+      COMPLEX              不符合以上任何模式
+    """
+    tokens = [t.strip() for t in arch_str.split("-") if t.strip()]
+    repeat_tokens = [t for t in tokens if t != "spacer"]
+
+    if not repeat_tokens:
+        return "COMPLEX", "No classifiable repeat pattern"
+
+    unique_types = set(repeat_tokens)
+    dominant = max(subtype_counts, key=lambda k: subtype_counts[k]) if subtype_counts else None
+    dominant_ratio = subtype_counts.get(dominant, 0) / max(len(repeat_tokens), 1)
+
+    if len(unique_types) == 1:
+        return "LINEAR", f"Single repeat type ({dominant}) throughout"
+
+    if dominant_ratio > 0.70:
+        variants = unique_types - {dominant}
+        return (
+            "DOMINANT_WITH_VARIANT",
+            f"Predominantly {dominant} ({dominant_ratio:.0%}) with minor variants: {', '.join(sorted(variants))}",
+        )
+
+    if len(unique_types) == 2:
+        runs: list[tuple[str, int]] = []
+        cur, cnt = repeat_tokens[0], 1
+        for t in repeat_tokens[1:]:
+            if t == cur:
+                cnt += 1
+            else:
+                runs.append((cur, cnt))
+                cur, cnt = t, 1
+        runs.append((cur, cnt))
+        run_lengths = [r[1] for r in runs]
+        if len(run_lengths) >= 4:
+            mean_rl = sum(run_lengths) / len(run_lengths)
+            cv_rl = (sum((r - mean_rl) ** 2 for r in run_lengths) / len(run_lengths)) ** 0.5 / max(mean_rl, 1)
+            if cv_rl < 0.3:
+                a, b = sorted(unique_types)
+                return (
+                    "ALTERNATING",
+                    f"Regular alternation between {a} and {b} (run CV={cv_rl:.2f})",
+                )
+
+    n = len(repeat_tokens)
+    for stype in sorted(unique_types):
+        positions = [i for i, t in enumerate(repeat_tokens) if t == stype]
+        if not positions:
+            continue
+        mean_pos = sum(positions) / len(positions)
+        if mean_pos < n * 0.35:
+            return "REGIONAL", f"Type {stype} concentrated in the N-terminal repeat region"
+        elif mean_pos > n * 0.65:
+            return "REGIONAL", f"Type {stype} concentrated in the C-terminal repeat region"
+
+    return "COMPLEX", f"Mixed architecture with {len(unique_types)} subtypes: {', '.join(sorted(unique_types))}"
+
+
 def repeat_typing_node(state: AgentState) -> dict[str, Any]:
     """
     聚类分型节点（Repeat Typing）— MVP 贪心聚类。
@@ -1438,8 +1963,14 @@ def repeat_typing_node(state: AgentState) -> dict[str, Any]:
             "errors": [],
         }
 
-    # 贪心聚类
-    clusters, consensus = _greedy_cluster(refined_units)
+    # P1-3: UPGMA层次聚类 (n>=4) / 贪心fallback
+    n_rep_cnt = sum(1 for u in refined_units if u.get("type") == "repeat_unit")
+    if n_rep_cnt >= 4:
+        clusters, consensus = _hierarchical_cluster(refined_units)
+        logger.info("[RepeatTyping] %s: UPGMA 层次聚类, n_repeat=%d", seq_id, n_rep_cnt)
+    else:
+        clusters, consensus = _greedy_cluster(refined_units)
+        logger.info("[RepeatTyping] %s: 贪心聚类 fallback, n_repeat=%d", seq_id, n_rep_cnt)
 
     # 构建 index → label 反查表
     idx_to_label: dict[int, str] = {}
@@ -1462,12 +1993,18 @@ def repeat_typing_node(state: AgentState) -> dict[str, Any]:
     logger.info("[RepeatTyping] %s: %d 个 Subtype 发现 %s, 架构长度=%d",
                  seq_id, len(clusters), dict(subtype_counts), len(arch_parts))
 
+    arch_type, arch_desc = _classify_architecture(architecture, subtype_counts)
+    logger.info("[RepeatTyping] %s: architecture_type=%s", seq_id, arch_type)
+
     return {
         "repeat_types": {
             "subtypes": consensus,
             "subtype_counts": subtype_counts,
             "architecture": architecture,
+            "architecture_type": arch_type,
+            "architecture_description": arch_desc,
         },
+        "typing_skipped": False,
         "errors": [],
     }
 
@@ -1501,6 +2038,7 @@ def evidence_scoring_node(state: AgentState) -> dict[str, Any]:
     discovery_candidates = merged_candidates if merged_candidates else state.get("kmer_candidates", [])
     refined_units = state.get("refined_units", [])
     central_region = state.get("central_region", {})
+    anchor_motif_info = state.get("anchor_motif_info", {})
 
     logger.info("[EvidenceScoring] 开始证据评分：%s", seq_id)
 
@@ -1508,13 +2046,18 @@ def evidence_scoring_node(state: AgentState) -> dict[str, Any]:
     # A. 区域层得分 (Area Score)
     # ================================================================
     # repeat 可靠性：high → 1.0, medium → 0.5, 其他 → 0.2
-    # 碎片惩罚：is_fragment=True 时 ×0.8
+    # fallback_ratio 惩罚：×0.5；其他 fragment：×0.8
     repeat_level = region_conf.get("repeat", "low")
     _area_map = {"high": 1.0, "medium": 0.5}
     area_score = _area_map.get(repeat_level, 0.2)
-
-    if region_conf.get("is_fragment", False):
-        area_score *= 0.8  # 碎片序列惩罚
+    method = region_conf.get("method", state.get("region_method", ""))
+    region_penalty = 1.0
+    if method == "fallback_ratio":
+        area_score *= 0.5
+        region_penalty = 0.5
+    elif region_conf.get("is_fragment", False):
+        area_score *= 0.8
+        region_penalty = 0.8
 
     # ================================================================
     # B. 重复发现得分 (Discovery Score)
@@ -1563,21 +2106,54 @@ def evidence_scoring_node(state: AgentState) -> dict[str, Any]:
     # D. 生物学解释证据 (Biology Score)
     # ================================================================
     # 满分 1.0，扣减项：
-    #   1) poly-A 截断检测：若有单元以 ≥4 个连续 'A' 开头或结尾，
-    #      说明可能在 poly-A 晶体区内部截断，每出现一个扣 0.05（上限扣 0.3）
-    #   2) spacer 占比检测：spacer 总长度 / 中央区长度 > 20% 则扣分
+    #   1) poly-A 截断检测（含自然边界白名单豁免机制）
+    #   2) spacer 占比检测
     biology_score = 1.0
-    poly_a_count = 0
+
+    # ---- poly-A 截断检测（含白名单豁免）----
+    anchor_positions = set(anchor_motif_info.get("positions", []))
+    anchor_proximity = 5  # ±5 aa 范围视为锚点附近
+
+    poly_a_total = 0       # 检出 poly-A 的单元总数
+    poly_a_penalized = 0   # 扣分的单元数（排除白名单后）
+    poly_a_exempted = 0    # 被白名单豁免的单元数
 
     for u in refined_units:
         seq = u.get("seq", "")
-        if u.get("type") == "repeat_unit" and len(seq) >= 4:
-            # 检查是否以 poly-A (≥4) 开头或结尾 → 可能截断
-            if seq[:4] == "AAAA" or seq[-4:] == "AAAA":
-                poly_a_count += 1
+        if u.get("type") != "repeat_unit" or len(seq) < 4:
+            continue
+        has_head_poly_a = seq[:4] == "AAAA"
+        has_tail_poly_a = seq[-4:] == "AAAA"
+        if not (has_head_poly_a or has_tail_poly_a):
+            continue
 
-    # poly-A 截断惩罚：每个截断单元扣 0.05，上限 0.3
-    poly_a_penalty = min(poly_a_count * 0.05, 0.3)
+        poly_a_total += 1
+
+        u_start = u.get("start", 0)
+        u_end = u.get("end", 0)
+        near_anchor = False
+        for ap in anchor_positions:
+            if has_head_poly_a and abs(u_start - ap) <= anchor_proximity:
+                near_anchor = True
+                break
+            if has_tail_poly_a and abs(u_end - ap) <= anchor_proximity:
+                near_anchor = True
+                break
+
+        if near_anchor:
+            poly_a_exempted += 1
+        else:
+            poly_a_penalized += 1
+
+    # 逻辑 B: 频率特征豁免 — 超过 50% 的 repeat_unit 都有 poly-A 末端
+    poly_a_frequency_exempt = False
+    if len(rep_units) > 0 and poly_a_total / len(rep_units) > 0.50:
+        poly_a_frequency_exempt = True
+        poly_a_penalized = 0  # 全部豁免
+        poly_a_exempted = poly_a_total
+
+    # poly-A 截断惩罚：每个扣 0.05，上限 0.3
+    poly_a_penalty = min(poly_a_penalized * 0.05, 0.3)
     biology_score -= poly_a_penalty
 
     # spacer 占比惩罚
@@ -1630,9 +2206,20 @@ def evidence_scoring_node(state: AgentState) -> dict[str, Any]:
         },
         "details": {
             "unit_cv": round(cv, 4) if len(rep_lengths) >= 2 else None,
-            "poly_a_truncations": poly_a_count,
+            "poly_a_truncations": poly_a_penalized,
+            "poly_a_total": poly_a_total,
+            "poly_a_exempted": poly_a_exempted,
+            "poly_a_exempt_reason": (
+                f"frequency>50%: {poly_a_total}/{len(rep_units)} units have poly-A"
+                if poly_a_frequency_exempt
+                else (f"anchor_proximity: {poly_a_exempted} units"
+                      if poly_a_exempted > 0 else "none")
+            ),
             "spacer_ratio": round(spacer_ratio, 4),
             "is_fragment": region_conf.get("is_fragment", False),
+            "region_method": method,
+            "region_penalty": region_penalty,
+            "typing_skipped": state.get("typing_skipped", False),
         },
     }
 
@@ -1718,6 +2305,102 @@ def evidence_scoring_node(state: AgentState) -> dict[str, Any]:
     }
 
 
+def _build_unit_subtype_map(state: AgentState) -> dict[int, str]:
+    refined_units = state.get("refined_units", [])
+    architecture = state.get("repeat_types", {}).get("architecture", "")
+    tokens = architecture.split("-") if architecture else []
+    subtype_map: dict[int, str] = {}
+    for idx, unit in enumerate(refined_units):
+        if unit.get("type") == "spacer":
+            subtype_map[idx] = "spacer"
+        elif idx < len(tokens) and tokens[idx]:
+            subtype_map[idx] = tokens[idx]
+        else:
+            subtype_map[idx] = "A"
+    return subtype_map
+
+
+def _export_gff3(state: AgentState, output_dir: str) -> str:
+    seq_id = state.get("sequence_id", "unknown")
+    safe_id = seq_id.replace("/", "_").replace("\\", "_").replace(" ", "_")
+    full_seq_len = len(state.get("full_sequence", ""))
+    ntd_region = state.get("ntd_region", {})
+    central_region = state.get("central_region", {})
+    ctd_region = state.get("ctd_region", {})
+    refined_units = state.get("refined_units", [])
+    unit_confidences = state.get("unit_confidences", [])
+    subtype_map = _build_unit_subtype_map(state)
+
+    confidence_score_map = {"high": "1.0", "medium": "0.6", "low": "0.2"}
+    lines = [
+        "##gff-version 3",
+        f"##sequence-region\t{seq_id}\t1\t{max(full_seq_len, 1)}",
+    ]
+
+    def _coords(start: int, end: int) -> tuple[int, int] | None:
+        if end <= start:
+            return None
+        return start + 1, end
+
+    def _add_feature(feature_type: str, start: int, end: int, score: str, attributes: dict[str, Any]) -> None:
+        coord = _coords(start, end)
+        if not coord:
+            return
+        gff_start, gff_end = coord
+        attr_str = ";".join(
+            f"{key}={str(value).replace(';', ',').replace('=', ':')}"
+            for key, value in attributes.items()
+            if value not in (None, "", [])
+        )
+        lines.append(
+            f"{seq_id}\tSpidroinRepeatAgent\t{feature_type}\t{gff_start}\t{gff_end}\t{score}\t+\t.\t{attr_str}"
+        )
+
+    _add_feature(
+        "spidroin_NTD",
+        int(ntd_region.get("start", 0) or 0),
+        int(ntd_region.get("end", 0) or 0),
+        ".",
+        {"ID": f"{safe_id}_ntd"},
+    )
+    _add_feature(
+        "repeat_region",
+        int(central_region.get("start", 0) or 0),
+        int(central_region.get("end", 0) or 0),
+        ".",
+        {"ID": f"{safe_id}_central"},
+    )
+
+    for idx, unit in enumerate(refined_units):
+        confidence_label = unit_confidences[idx].get("confidence", "") if idx < len(unit_confidences) else ""
+        score = confidence_score_map.get(confidence_label, ".")
+        unit_type = "direct_repeat" if unit.get("type") == "repeat_unit" else "gap"
+        _add_feature(
+            unit_type,
+            int(unit.get("start", 0) or 0),
+            int(unit.get("end", 0) or 0),
+            score,
+            {
+                "ID": f"{safe_id}_unit_{idx}",
+                "subtype": subtype_map.get(idx, "spacer" if unit.get("type") == "spacer" else "A"),
+                "confidence": confidence_label or "n/a",
+            },
+        )
+
+    _add_feature(
+        "spidroin_CTD",
+        int(ctd_region.get("start", 0) or 0),
+        int(ctd_region.get("end", 0) or 0),
+        ".",
+        {"ID": f"{safe_id}_ctd"},
+    )
+
+    gff3_path = os.path.join(output_dir, f"{safe_id}.gff3")
+    with open(gff3_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return gff3_path
+
+
 def export_report_node(state: AgentState) -> dict[str, Any]:
     """
     导出节点（Export Report）。
@@ -1734,6 +2417,7 @@ def export_report_node(state: AgentState) -> dict[str, Any]:
     global_confidence = state.get("global_confidence", {})
     unit_confidences = state.get("unit_confidences", [])
     errors = state.get("errors", [])
+    routing_decisions = state.get("routing_decisions", [])
 
     logger.info("[ExportReport] 开始导出：%s", seq_id)
 
@@ -1766,13 +2450,20 @@ def export_report_node(state: AgentState) -> dict[str, Any]:
                  fasta_path, len(refined_units))
 
     # ---- JSON 导出 ----
-    P = kmer_candidates[0]["period"] if kmer_candidates else 0
+    merged_candidates = state.get("merged_candidates", [])
+    if merged_candidates:
+        P = merged_candidates[0]["period"]
+    elif kmer_candidates:
+        P = kmer_candidates[0]["period"]
+    else:
+        P = 0
     rep_units = [u for u in refined_units if u.get("type") == "repeat_unit"]
     rep_lengths = [len(u["seq"]) for u in rep_units]
 
     json_report = {
         "sequence_id": seq_id,
         "period": P,
+        "dotplot_candidates": state.get("dotplot_candidates", []),
         "total_units": len(refined_units),
         "repeat_unit_count": len(rep_units),
         "spacer_count": len(refined_units) - len(rep_units),
@@ -1783,6 +2474,7 @@ def export_report_node(state: AgentState) -> dict[str, Any]:
         },
         "repeat_types": repeat_types,
         "global_confidence": global_confidence,
+        "routing_log": routing_decisions,
         "units": [
             {
                 "index": idx + 1,
@@ -1803,6 +2495,10 @@ def export_report_node(state: AgentState) -> dict[str, Any]:
         json.dump(json_report, f, indent=2, ensure_ascii=False)
 
     logger.info("[ExportReport] JSON 已写入: %s", json_path)
+    gff3_path = _export_gff3(state, output_dir)
+    logger.info("[ExportReport] GFF3 已写入: %s", gff3_path)
+    html_path = generate_html_report(state, output_dir)
+    logger.info("[ExportReport] HTML 已写入: %s", html_path)
 
     # 节点不修改状态中的核心数据，仅追加导出信息
     return {
@@ -1825,6 +2521,45 @@ def route_after_validator(state: AgentState) -> str:
     else:
         logger.info("[Router] 非蛛丝蛋白，流程终止")
         return END
+
+
+def route_after_parser(state: AgentState) -> str:
+    """根据中央区长度和区域划分方法决定 parser 后路径。"""
+    central = state.get("central_region", {})
+    seq_len = len(central.get("seq", ""))
+    method = state.get("region_confidence", {}).get("method", "")
+
+    if seq_len < 150:
+        return "parser_unanalyzable_node"
+    if method == "fallback_ratio" and seq_len < 400:
+        return "shortcircuit_discovery_node"
+    return "parser_dispatch_node"
+
+
+def route_after_merge(state: AgentState) -> str:
+    """根据候选强度与周期决定 merge 后路径。"""
+    merged = state.get("merged_candidates", [])
+    kmer = state.get("kmer_candidates", [])
+
+    if not merged and not kmer:
+        return "no_period_fallback_node"
+
+    top = merged[0] if merged else kmer[0]
+    top_score = top.get("score", 0)
+    top_period = top.get("period", 0)
+
+    if top_score < 3.0:
+        return "no_period_fallback_node"
+    if top_period > 300:
+        return "merge_to_wide_node"
+    return "merge_to_rough_node"
+
+
+def route_after_refinement(state: AgentState) -> str:
+    """根据 pre_typing_check_node 的结论决定是否跳过 typing。"""
+    if state.get("typing_skipped", False):
+        return "evidence_scoring_node"
+    return "repeat_typing_node"
 
 
 # ============================================================
@@ -1852,11 +2587,19 @@ def build_graph() -> Any:
     # 注册节点
     graph.add_node("validator_node", validator_node)
     graph.add_node("parser_node", parser_node)
+    graph.add_node("parser_dispatch_node", parser_dispatch_node)
+    graph.add_node("shortcircuit_discovery_node", shortcircuit_discovery_node)
+    graph.add_node("parser_unanalyzable_node", parser_unanalyzable_node)
     graph.add_node("kmer_discovery_node", kmer_discovery_node)
     graph.add_node("tandem_repeat_node", tandem_repeat_node)
+    graph.add_node("dotplot_discovery_node", dotplot_discovery_node)
     graph.add_node("candidate_merge_node", candidate_merge_node)
+    graph.add_node("merge_to_rough_node", merge_to_rough_node)
+    graph.add_node("merge_to_wide_node", merge_to_wide_node)
+    graph.add_node("no_period_fallback_node", no_period_fallback_node)
     graph.add_node("rough_segmentation_node", rough_segmentation_node)
     graph.add_node("boundary_refinement_node", boundary_refinement_node)
+    graph.add_node("pre_typing_check_node", pre_typing_check_node)
     graph.add_node("repeat_typing_node", repeat_typing_node)
     graph.add_node("evidence_scoring_node", evidence_scoring_node)
     graph.add_node("export_report_node", export_report_node)
@@ -1874,18 +2617,50 @@ def build_graph() -> Any:
         },
     )
 
-    # Fan-out: parser → [kmer_discovery, tandem_repeat]（并行执行）
-    graph.add_edge("parser_node", "kmer_discovery_node")
-    graph.add_edge("parser_node", "tandem_repeat_node")
+    graph.add_conditional_edges(
+        "parser_node",
+        route_after_parser,
+        {
+            "parser_dispatch_node": "parser_dispatch_node",
+            "shortcircuit_discovery_node": "shortcircuit_discovery_node",
+            "parser_unanalyzable_node": "parser_unanalyzable_node",
+        },
+    )
 
-    # Fan-in: [kmer_discovery, tandem_repeat] → candidate_merge（等待两路完成）
+    # Fan-out: parser_dispatch → [kmer_discovery, tandem_repeat, dotplot]（三路并行）
+    graph.add_edge("parser_dispatch_node", "kmer_discovery_node")
+    graph.add_edge("parser_dispatch_node", "tandem_repeat_node")
+    graph.add_edge("parser_dispatch_node", "dotplot_discovery_node")
+    graph.add_edge("shortcircuit_discovery_node", "rough_segmentation_node")
+    graph.add_edge("parser_unanalyzable_node", "export_report_node")
+
+    # Fan-in: [kmer_discovery, tandem_repeat, dotplot] → candidate_merge（三路屏障合并）
     graph.add_edge("kmer_discovery_node", "candidate_merge_node")
     graph.add_edge("tandem_repeat_node", "candidate_merge_node")
+    graph.add_edge("dotplot_discovery_node", "candidate_merge_node")
 
-    # 后续线性链
-    graph.add_edge("candidate_merge_node", "rough_segmentation_node")
+    graph.add_conditional_edges(
+        "candidate_merge_node",
+        route_after_merge,
+        {
+            "merge_to_rough_node": "merge_to_rough_node",
+            "merge_to_wide_node": "merge_to_wide_node",
+            "no_period_fallback_node": "no_period_fallback_node",
+        },
+    )
+    graph.add_edge("merge_to_rough_node", "rough_segmentation_node")
+    graph.add_edge("merge_to_wide_node", "rough_segmentation_node")
+    graph.add_edge("no_period_fallback_node", "repeat_typing_node")
     graph.add_edge("rough_segmentation_node", "boundary_refinement_node")
-    graph.add_edge("boundary_refinement_node", "repeat_typing_node")
+    graph.add_edge("boundary_refinement_node", "pre_typing_check_node")
+    graph.add_conditional_edges(
+        "pre_typing_check_node",
+        route_after_refinement,
+        {
+            "repeat_typing_node": "repeat_typing_node",
+            "evidence_scoring_node": "evidence_scoring_node",
+        },
+    )
     graph.add_edge("repeat_typing_node", "evidence_scoring_node")
     graph.add_edge("evidence_scoring_node", "export_report_node")
     graph.add_edge("export_report_node", END)
@@ -1915,15 +2690,21 @@ def run_single_sequence(compiled_graph: Any,
         "ntd_region": {},
         "ctd_region": {},
         "region_confidence": {},
+        "region_method": "",
         "kmer_candidates": [],
         "kmer_top_motifs": [],
         "tandem_candidates": [],
+        "dotplot_candidates": [],
         "merged_candidates": [],
         "rough_units": [],
+        "anchor_motif_info": {},
+        "refinement_window": 15,
         "refined_units": [],
         "repeat_types": {},
+        "typing_skipped": False,
         "unit_confidences": [],
         "global_confidence": {},
+        "routing_decisions": [],
         "errors": [],
     }
 
@@ -1961,16 +2742,70 @@ def run_batch_from_json(json_path: str, compiled_graph: Any = None) -> list[dict
 
 
 # ============================================================
-# 6. 主入口（独立运行测试）
+# 6. FASTA 文件批量入口
+# ============================================================
+
+def run_from_fasta(fasta_path: str, output_dir: str = "output_results") -> list[dict]:
+    """
+    从 FASTA 文件批量运行 Agent，返回所有序列的结果列表。
+
+    Args:
+        fasta_path: 多序列或单序列 FASTA 文件路径
+        output_dir: 输出目录（GFF3/HTML/JSON/FASTA 写入此处）
+
+    Returns:
+        list of final_state dicts，每条序列一个
+    """
+    from Bio import SeqIO
+    os.makedirs(output_dir, exist_ok=True)
+
+    graph = build_graph()
+    results = []
+
+    records = list(SeqIO.parse(fasta_path, "fasta"))
+    logger.info("[run_from_fasta] 读取 %d 条序列 from %s", len(records), fasta_path)
+
+    for i, record in enumerate(records):
+        seq_id = record.id
+        seq_str = str(record.seq).upper()
+        logger.info("[run_from_fasta] [%d/%d] %s (len=%d)", i + 1, len(records), seq_id, len(seq_str))
+        state = run_single_sequence(graph, seq_id, seq_str)
+        results.append(state)
+
+    return results
+
+
+# ============================================================
+# 7. 主入口（独立运行测试）
 # ============================================================
 
 if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(message)s",
-        datefmt="%H:%M:%S",
-    )
+    import sys
 
+    _fasta_exts = (".fasta", ".fa", ".aa", ".faa")
+    if len(sys.argv) >= 2 and sys.argv[1].endswith(_fasta_exts):
+        logging.basicConfig(level=logging.WARNING,
+                            format="%(asctime)s | %(levelname)s | %(message)s",
+                            datefmt="%H:%M:%S")
+        _fasta_path = sys.argv[1]
+        _out_dir = sys.argv[2] if len(sys.argv) >= 3 else os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "output_results"
+        )
+        print(f"Processing FASTA: {_fasta_path} → {_out_dir}")
+        _results = run_from_fasta(_fasta_path, _out_dir)
+        print(f"Processed {len(_results)} sequences.")
+        for _s in _results:
+            _gc = _s.get("global_confidence", {})
+            print(f"  {_s['sequence_id']}: is_spidroin={_s.get('is_spidroin')}, "
+                  f"units={len([u for u in _s.get('refined_units',[]) if u.get('type')=='repeat_unit'])}, "
+                  f"conf={_gc.get('level','n/a')}")
+        import sys as _sys; _sys.exit(0)
+
+    # --- 原有冒烟测试逻辑 ---
+    else:
+        logging.basicConfig(level=logging.INFO,
+                            format="%(asctime)s | %(levelname)s | %(message)s",
+                            datefmt="%H:%M:%S")
     # 编译图
     graph = build_graph()
 
