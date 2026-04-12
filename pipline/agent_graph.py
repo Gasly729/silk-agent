@@ -2223,6 +2223,16 @@ def evidence_scoring_node(state: AgentState) -> dict[str, Any]:
         },
     }
 
+    # --- L-2 Fix: CV 硬约束 ---
+    # weighted_total 不变；仅当 CV > 0.35 且当前 level=="high" 时强制降为 medium
+    cv_capped = False
+    if len(rep_lengths) >= 3 and cv > 0.35 and level == "high":
+        level = "medium"
+        cv_capped = True
+        logger.info("[EvidenceScoring] %s: CV=%.3f > 0.35 → level capped to medium", seq_id, cv)
+    global_confidence["cv_capped"] = cv_capped
+    global_confidence["level"] = level
+
     # ================================================================
     # 单元级置信度分配
     # ================================================================

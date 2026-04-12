@@ -75,6 +75,8 @@
 
 置信度映射：`weighted_total ≥ 0.75 → "high"` | `0.5–0.75 → "medium"` | `< 0.5 → "low"`
 
+> **`cv_capped`** (`bool`)：L-2 Fix 硬约束标志。当 `unit_length_cv > 0.35` 且原始 level 为 `"high"` 时，level 被强制下调为 `"medium"`，该字段置为 `true`；否则为 `false`。`weighted_total` 数值保持不变。
+
 ---
 
 ## 四、units 列表元素结构
